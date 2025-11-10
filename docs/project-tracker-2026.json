@@ -1,0 +1,1033 @@
+{
+  "project_overview": {
+    "name": "Sports Court Management System",
+    "project_code": "SCMS-2026",
+    "start_date": "2026-01-01",
+    "end_date": "2026-12-31",
+    "total_duration_days": 365,
+    "total_duration_months": 12,
+    "budget_vnd": "1,200,000,000",
+    "budget_usd": "$50,000",
+    "team_size": 13,
+    "tech_stack": "ASP.NET Core + React TypeScript + PostgreSQL",
+    "target_market": "Vietnam (Hanoi & HCMC)",
+    "business_model": "SaaS Subscription"
+  },
+
+  "team_structure": {
+    "development": {
+      "cto_tech_lead": 1,
+      "backend_developers": 2,
+      "frontend_developers": 2,
+      "mobile_developer": 1,
+      "ui_ux_designer": 1,
+      "qa_engineer": 1,
+      "devops_engineer": 0.5
+    },
+    "business": {
+      "ceo_founder": 1,
+      "product_manager": 1,
+      "sales_team": 2,
+      "customer_success": 2,
+      "marketing": 1
+    },
+    "total_headcount": 13
+  },
+
+  "phases": [
+    {
+      "phase_id": "P1",
+      "phase_name": "Phase 1: MVP Development",
+      "description": "Build core features and launch beta with 10 pilot venues",
+      "start_date": "2026-01-01",
+      "end_date": "2026-03-31",
+      "duration_days": 90,
+      "duration_months": 3,
+      "budget_vnd": "400,000,000",
+      "target_customers": 10,
+      "target_mrr": "30,000,000 VND",
+      "status": "pending"
+    },
+    {
+      "phase_id": "P2",
+      "phase_name": "Phase 2: Full Version 1.0",
+      "description": "Enhanced features, optimization, and public launch with 50 venues",
+      "start_date": "2026-04-01",
+      "end_date": "2026-06-30",
+      "duration_days": 91,
+      "duration_months": 3,
+      "budget_vnd": "400,000,000",
+      "target_customers": 50,
+      "target_mrr": "160,000,000 VND",
+      "status": "pending"
+    },
+    {
+      "phase_id": "P3",
+      "phase_name": "Phase 3: Growth & Expansion",
+      "description": "Advanced features, scaling, and regional expansion pilot",
+      "start_date": "2026-07-01",
+      "end_date": "2026-12-31",
+      "duration_days": 184,
+      "duration_months": 6,
+      "budget_vnd": "400,000,000",
+      "target_customers": 150,
+      "target_mrr": "360,000,000 VND",
+      "status": "pending"
+    }
+  ],
+
+  "gantt_chart": [
+    {
+      "task_id": "T1",
+      "task_name": "Phase 1: MVP Development",
+      "phase": "P1",
+      "start_date": "2026-01-01",
+      "end_date": "2026-03-31",
+      "duration_days": 90,
+      "progress_percent": 0,
+      "status": "pending",
+      "dependencies": [],
+      "assigned_team": ["Full Development Team", "Product Manager"],
+      "deliverables": ["MVP Beta Launch", "10 Pilot Venues Onboarded"],
+      "subtasks": [
+        {
+          "subtask_id": "T1.1",
+          "name": "Month 1: Foundation",
+          "start_date": "2026-01-01",
+          "end_date": "2026-01-31",
+          "duration_days": 31,
+          "progress_percent": 0,
+          "status": "pending",
+          "assigned_team": ["Backend Devs", "DevOps", "Frontend Devs"],
+          "deliverables": [
+            "Project infrastructure setup",
+            "Core backend API with authentication",
+            "Database schema design",
+            "Basic booking system with conflict detection",
+            "CI/CD pipeline"
+          ],
+          "activities": [
+            {
+              "activity_id": "T1.1.1",
+              "name": "Project Setup & Infrastructure",
+              "week": "Week 1-2",
+              "start_date": "2026-01-01",
+              "end_date": "2026-01-14",
+              "duration_days": 14,
+              "assigned_to": ["DevOps", "Tech Lead"],
+              "tasks": [
+                "Repository setup (GitHub)",
+                "CI/CD pipeline (GitHub Actions)",
+                "Development environment configuration",
+                "Database schema design (PostgreSQL)",
+                "AWS infrastructure setup"
+              ]
+            },
+            {
+              "activity_id": "T1.1.2",
+              "name": "Core Backend API",
+              "week": "Week 1-2",
+              "start_date": "2026-01-01",
+              "end_date": "2026-01-14",
+              "duration_days": 14,
+              "assigned_to": ["Backend Devs"],
+              "tasks": [
+                "User authentication (JWT)",
+                "Venue & Court management CRUD",
+                "Basic API endpoints",
+                "API documentation (Swagger)"
+              ]
+            },
+            {
+              "activity_id": "T1.1.3",
+              "name": "Booking System Core",
+              "week": "Week 3-4",
+              "start_date": "2026-01-15",
+              "end_date": "2026-01-31",
+              "duration_days": 17,
+              "assigned_to": ["Backend Devs"],
+              "tasks": [
+                "Real-time availability engine",
+                "Booking creation & validation",
+                "Conflict detection algorithm",
+                "Basic pricing logic",
+                "Time slot management"
+              ]
+            }
+          ]
+        },
+        {
+          "subtask_id": "T1.2",
+          "name": "Month 2: Essential Features",
+          "start_date": "2026-02-01",
+          "end_date": "2026-02-28",
+          "duration_days": 28,
+          "progress_percent": 0,
+          "status": "pending",
+          "assigned_team": ["Backend Devs", "Frontend Devs", "Mobile Dev"],
+          "deliverables": [
+            "Payment integration (MoMo, VNPay)",
+            "Web admin dashboard",
+            "Mobile app MVP"
+          ],
+          "activities": [
+            {
+              "activity_id": "T1.2.1",
+              "name": "Payment Integration",
+              "week": "Week 5-6",
+              "start_date": "2026-02-01",
+              "end_date": "2026-02-14",
+              "duration_days": 14,
+              "assigned_to": ["Backend Devs"],
+              "tasks": [
+                "MoMo SDK integration",
+                "VNPay gateway integration",
+                "Payment processing logic",
+                "Transaction logging & reconciliation",
+                "Payment webhook handlers"
+              ]
+            },
+            {
+              "activity_id": "T1.2.2",
+              "name": "Web Admin Dashboard",
+              "week": "Week 5-6",
+              "start_date": "2026-02-01",
+              "end_date": "2026-02-14",
+              "duration_days": 14,
+              "assigned_to": ["Frontend Devs", "UI/UX Designer"],
+              "tasks": [
+                "Dashboard home layout",
+                "Booking management interface",
+                "POS screen design & implementation",
+                "Basic reporting views",
+                "Real-time booking calendar"
+              ]
+            },
+            {
+              "activity_id": "T1.2.3",
+              "name": "Mobile App MVP",
+              "week": "Week 7-8",
+              "start_date": "2026-02-15",
+              "end_date": "2026-02-28",
+              "duration_days": 14,
+              "assigned_to": ["Mobile Dev", "UI/UX Designer"],
+              "tasks": [
+                "User authentication screens",
+                "Venue browsing & search",
+                "Booking flow implementation",
+                "Payment integration (mobile)",
+                "Basic profile management"
+              ]
+            }
+          ]
+        },
+        {
+          "subtask_id": "T1.3",
+          "name": "Month 3: Polish & Launch",
+          "start_date": "2026-03-01",
+          "end_date": "2026-03-31",
+          "duration_days": 31,
+          "progress_percent": 0,
+          "status": "pending",
+          "assigned_team": ["Full Team"],
+          "deliverables": [
+            "Basic membership system",
+            "Comprehensive testing",
+            "Beta launch with 10 pilot venues"
+          ],
+          "activities": [
+            {
+              "activity_id": "T1.3.1",
+              "name": "Membership System Basic",
+              "week": "Week 9-10",
+              "start_date": "2026-03-01",
+              "end_date": "2026-03-14",
+              "duration_days": 14,
+              "assigned_to": ["Backend Devs", "Frontend Devs"],
+              "tasks": [
+                "Package management",
+                "Purchase flow",
+                "Usage tracking",
+                "Member dashboard"
+              ]
+            },
+            {
+              "activity_id": "T1.3.2",
+              "name": "Testing & Bug Fixes",
+              "week": "Week 9-10",
+              "start_date": "2026-03-01",
+              "end_date": "2026-03-14",
+              "duration_days": 14,
+              "assigned_to": ["QA Engineer", "All Devs"],
+              "tasks": [
+                "Unit tests (80% coverage)",
+                "Integration tests",
+                "E2E tests (Playwright)",
+                "Performance testing",
+                "Bug fixes & optimization"
+              ]
+            },
+            {
+              "activity_id": "T1.3.3",
+              "name": "Beta Launch Preparation",
+              "week": "Week 11-12",
+              "start_date": "2026-03-15",
+              "end_date": "2026-03-31",
+              "duration_days": 17,
+              "assigned_to": ["Product Manager", "Customer Success", "Sales"],
+              "tasks": [
+                "User documentation",
+                "Training materials creation",
+                "Beta user onboarding process",
+                "Support system setup",
+                "Feedback collection mechanism"
+              ]
+            },
+            {
+              "activity_id": "T1.3.4",
+              "name": "MVP Beta Launch",
+              "week": "Week 12",
+              "start_date": "2026-03-25",
+              "end_date": "2026-03-31",
+              "duration_days": 7,
+              "assigned_to": ["Sales", "Customer Success"],
+              "tasks": [
+                "Onboard 10 pilot venues",
+                "Initial training sessions",
+                "Beta feedback collection",
+                "Monitor system performance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "T2",
+      "task_name": "Phase 2: Full Version 1.0",
+      "phase": "P2",
+      "start_date": "2026-04-01",
+      "end_date": "2026-06-30",
+      "duration_days": 91,
+      "progress_percent": 0,
+      "status": "pending",
+      "dependencies": ["T1"],
+      "assigned_team": ["Full Development Team", "Product Manager", "Sales"],
+      "deliverables": ["Version 1.0 Launch", "50 Venues Onboarded", "Public Launch"],
+      "subtasks": [
+        {
+          "subtask_id": "T2.1",
+          "name": "Month 4: Enhanced Features",
+          "start_date": "2026-04-01",
+          "end_date": "2026-04-30",
+          "duration_days": 30,
+          "progress_percent": 0,
+          "status": "pending",
+          "assigned_team": ["Backend Devs", "Frontend Devs"],
+          "deliverables": [
+            "Advanced membership features",
+            "Debt management system",
+            "Marketing automation tools"
+          ],
+          "activities": [
+            {
+              "activity_id": "T2.1.1",
+              "name": "Advanced Membership",
+              "start_date": "2026-04-01",
+              "end_date": "2026-04-15",
+              "duration_days": 15,
+              "assigned_to": ["Backend Devs", "Frontend Devs"],
+              "tasks": [
+                "Auto-renewal system",
+                "Freeze functionality",
+                "Wallet system implementation",
+                "Loyalty points tracking"
+              ]
+            },
+            {
+              "activity_id": "T2.1.2",
+              "name": "Debt Management",
+              "start_date": "2026-04-08",
+              "end_date": "2026-04-22",
+              "duration_days": 15,
+              "assigned_to": ["Backend Devs"],
+              "tasks": [
+                "Automated payment reminders",
+                "Payment plan creation",
+                "Debt tracking & reporting",
+                "Collection workflow"
+              ]
+            },
+            {
+              "activity_id": "T2.1.3",
+              "name": "Marketing Automation",
+              "start_date": "2026-04-16",
+              "end_date": "2026-04-30",
+              "duration_days": 15,
+              "assigned_to": ["Backend Devs", "Frontend Devs"],
+              "tasks": [
+                "Email campaign system",
+                "SMS campaign integration",
+                "Voucher & discount system",
+                "Automated marketing triggers"
+              ]
+            }
+          ]
+        },
+        {
+          "subtask_id": "T2.2",
+          "name": "Month 5: Optimization",
+          "start_date": "2026-05-01",
+          "end_date": "2026-05-31",
+          "duration_days": 31,
+          "progress_percent": 0,
+          "status": "pending",
+          "assigned_team": ["Backend Devs", "Frontend Devs", "DevOps"],
+          "deliverables": [
+            "Performance optimization",
+            "Advanced analytics & reporting",
+            "Basic tournament management"
+          ],
+          "activities": [
+            {
+              "activity_id": "T2.2.1",
+              "name": "Performance Optimization",
+              "start_date": "2026-05-01",
+              "end_date": "2026-05-15",
+              "duration_days": 15,
+              "assigned_to": ["Backend Devs", "DevOps"],
+              "tasks": [
+                "Redis caching layer implementation",
+                "Database query optimization",
+                "CDN setup (CloudFront)",
+                "Load testing & tuning",
+                "API response time optimization (<500ms)"
+              ]
+            },
+            {
+              "activity_id": "T2.2.2",
+              "name": "Analytics & Reporting",
+              "start_date": "2026-05-08",
+              "end_date": "2026-05-22",
+              "duration_days": 15,
+              "assigned_to": ["Backend Devs", "Frontend Devs"],
+              "tasks": [
+                "Advanced report generation",
+                "Data visualization dashboards",
+                "Export functionality (Excel, PDF)",
+                "Custom report builder",
+                "Real-time analytics"
+              ]
+            },
+            {
+              "activity_id": "T2.2.3",
+              "name": "Tournament Management Basic",
+              "start_date": "2026-05-16",
+              "end_date": "2026-05-31",
+              "duration_days": 16,
+              "assigned_to": ["Backend Devs", "Frontend Devs"],
+              "tasks": [
+                "Tournament creation workflow",
+                "Bracket generation (single/double elimination)",
+                "Live scoring interface",
+                "Tournament scheduling"
+              ]
+            }
+          ]
+        },
+        {
+          "subtask_id": "T2.3",
+          "name": "Month 6: Scale & Launch",
+          "start_date": "2026-06-01",
+          "end_date": "2026-06-30",
+          "duration_days": 30,
+          "progress_percent": 0,
+          "status": "pending",
+          "assigned_team": ["Full Team"],
+          "deliverables": [
+            "Multi-location support",
+            "Mobile app enhancements",
+            "Version 1.0 Public Launch (50 venues)"
+          ],
+          "activities": [
+            {
+              "activity_id": "T2.3.1",
+              "name": "Multi-Location Support",
+              "start_date": "2026-06-01",
+              "end_date": "2026-06-15",
+              "duration_days": 15,
+              "assigned_to": ["Backend Devs", "Frontend Devs"],
+              "tasks": [
+                "Chain management system",
+                "Centralized reporting across locations",
+                "Multi-venue booking",
+                "Location-specific settings"
+              ]
+            },
+            {
+              "activity_id": "T2.3.2",
+              "name": "Mobile App Enhancements",
+              "start_date": "2026-06-01",
+              "end_date": "2026-06-20",
+              "duration_days": 20,
+              "assigned_to": ["Mobile Dev", "Backend Devs"],
+              "tasks": [
+                "Push notifications implementation",
+                "Basic offline mode",
+                "Community features (basic)",
+                "App performance optimization",
+                "App store submission preparation"
+              ]
+            },
+            {
+              "activity_id": "T2.3.3",
+              "name": "Version 1.0 Launch Preparation",
+              "start_date": "2026-06-08",
+              "end_date": "2026-06-22",
+              "duration_days": 15,
+              "assigned_to": ["QA", "Product Manager", "Marketing"],
+              "tasks": [
+                "Final testing & QA",
+                "Launch marketing campaign",
+                "Public documentation",
+                "Support team training",
+                "Sales materials preparation"
+              ]
+            },
+            {
+              "activity_id": "T2.3.4",
+              "name": "Public Launch & Customer Acquisition",
+              "start_date": "2026-06-15",
+              "end_date": "2026-06-30",
+              "duration_days": 16,
+              "assigned_to": ["Sales", "Customer Success", "Marketing"],
+              "tasks": [
+                "Version 1.0 public launch",
+                "Onboard 40 new venues (total 50)",
+                "Marketing campaign execution",
+                "Customer success monitoring",
+                "Feedback collection & iteration"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "T3",
+      "task_name": "Phase 3: Growth & Expansion",
+      "phase": "P3",
+      "start_date": "2026-07-01",
+      "end_date": "2026-12-31",
+      "duration_days": 184,
+      "progress_percent": 0,
+      "status": "pending",
+      "dependencies": ["T2"],
+      "assigned_team": ["Full Team"],
+      "deliverables": [
+        "Advanced Features",
+        "150 Venues Target",
+        "Regional Expansion Pilot"
+      ],
+      "subtasks": [
+        {
+          "subtask_id": "T3.1",
+          "name": "Q3 2026: Advanced Features",
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30",
+          "duration_days": 92,
+          "progress_percent": 0,
+          "status": "pending",
+          "assigned_team": ["Development Team"],
+          "deliverables": [
+            "Advanced analytics with AI",
+            "Community features",
+            "Advanced tournament system"
+          ],
+          "activities": [
+            {
+              "activity_id": "T3.1.1",
+              "name": "Advanced Analytics (July)",
+              "start_date": "2026-07-01",
+              "end_date": "2026-07-31",
+              "duration_days": 31,
+              "assigned_to": ["Backend Devs", "Frontend Devs"],
+              "tasks": [
+                "Predictive analytics implementation",
+                "AI-powered insights",
+                "Custom dashboard builder",
+                "Revenue forecasting",
+                "Customer behavior analysis"
+              ]
+            },
+            {
+              "activity_id": "T3.1.2",
+              "name": "Community Features (August)",
+              "start_date": "2026-08-01",
+              "end_date": "2026-08-31",
+              "duration_days": 31,
+              "assigned_to": ["Backend Devs", "Mobile Dev", "Frontend Devs"],
+              "tasks": [
+                "Find partners feature",
+                "Player profiles & ratings",
+                "Social feed implementation",
+                "In-app messaging system",
+                "Player matching algorithm"
+              ]
+            },
+            {
+              "activity_id": "T3.1.3",
+              "name": "Advanced Tournament (September)",
+              "start_date": "2026-09-01",
+              "end_date": "2026-09-30",
+              "duration_days": 30,
+              "assigned_to": ["Backend Devs", "Frontend Devs"],
+              "tasks": [
+                "Multiple tournament formats (round-robin, swiss)",
+                "Live streaming integration",
+                "Leaderboards & rankings",
+                "Prizes & rewards system",
+                "Tournament analytics"
+              ]
+            }
+          ]
+        },
+        {
+          "subtask_id": "T3.2",
+          "name": "Q4 2026: Scale & Optimize",
+          "start_date": "2026-10-01",
+          "end_date": "2026-12-31",
+          "duration_days": 92,
+          "progress_percent": 0,
+          "status": "pending",
+          "assigned_team": ["Full Team"],
+          "deliverables": [
+            "White-label solution",
+            "Public API platform",
+            "150 venues achieved",
+            "Regional expansion pilot (Thailand/Philippines)"
+          ],
+          "activities": [
+            {
+              "activity_id": "T3.2.1",
+              "name": "White-Label Solution (October)",
+              "start_date": "2026-10-01",
+              "end_date": "2026-10-31",
+              "duration_days": 31,
+              "assigned_to": ["Full Dev Team"],
+              "tasks": [
+                "Custom branding system",
+                "Custom domain setup",
+                "White-label mobile apps",
+                "Custom feature configuration",
+                "Multi-tenant architecture enhancement"
+              ]
+            },
+            {
+              "activity_id": "T3.2.2",
+              "name": "API Platform (November)",
+              "start_date": "2026-11-01",
+              "end_date": "2026-11-30",
+              "duration_days": 30,
+              "assigned_to": ["Backend Devs"],
+              "tasks": [
+                "Public REST API development",
+                "API documentation (OpenAPI)",
+                "Webhook system",
+                "Third-party integration framework",
+                "API rate limiting & security",
+                "Developer portal"
+              ]
+            },
+            {
+              "activity_id": "T3.2.3",
+              "name": "Scale to 150 Venues",
+              "start_date": "2026-10-01",
+              "end_date": "2026-12-31",
+              "duration_days": 92,
+              "assigned_to": ["Sales", "Customer Success", "Marketing"],
+              "tasks": [
+                "Aggressive sales campaign",
+                "Partner program launch",
+                "Referral incentives",
+                "Customer success optimization",
+                "Onboard 100 new venues (Q3-Q4)"
+              ]
+            },
+            {
+              "activity_id": "T3.2.4",
+              "name": "Regional Expansion Pilot (December)",
+              "start_date": "2026-12-01",
+              "end_date": "2026-12-31",
+              "duration_days": 31,
+              "assigned_to": ["Product Manager", "Sales", "Backend Devs"],
+              "tasks": [
+                "Market research (Thailand/Philippines)",
+                "Localization (Thai/Filipino language)",
+                "Payment gateway integration (regional)",
+                "Pilot launch (5-10 venues)",
+                "Feedback collection for 2027 expansion"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+
+  "milestones": [
+    {
+      "milestone_id": "M1",
+      "name": "Project Kickoff",
+      "date": "2026-01-01",
+      "phase": "P1",
+      "type": "project_start",
+      "deliverables": [
+        "Team assembled",
+        "Infrastructure ready",
+        "Development begins"
+      ],
+      "success_criteria": ["All team members onboarded", "Development environment setup"]
+    },
+    {
+      "milestone_id": "M2",
+      "name": "Backend API & Booking System Complete",
+      "date": "2026-01-31",
+      "phase": "P1",
+      "type": "technical",
+      "deliverables": [
+        "Core API functional",
+        "Booking engine operational",
+        "Database schema finalized"
+      ],
+      "success_criteria": [
+        "API endpoints tested",
+        "Booking conflict detection working",
+        "Real-time availability functional"
+      ]
+    },
+    {
+      "milestone_id": "M3",
+      "name": "Payment Integration Complete",
+      "date": "2026-02-14",
+      "phase": "P1",
+      "type": "technical",
+      "deliverables": [
+        "MoMo integration live",
+        "VNPay integration live",
+        "Payment reconciliation working"
+      ],
+      "success_criteria": [
+        "Successful test transactions",
+        "Webhook handlers functional",
+        "Transaction logging operational"
+      ]
+    },
+    {
+      "milestone_id": "M4",
+      "name": "MVP Beta Launch",
+      "date": "2026-03-31",
+      "phase": "P1",
+      "type": "business_milestone",
+      "deliverables": [
+        "Web admin dashboard live",
+        "Mobile app (iOS + Android) live",
+        "10 pilot venues onboarded"
+      ],
+      "success_criteria": [
+        "10 venues using system daily",
+        "Beta feedback collected",
+        "System stability >95% uptime",
+        "CSAT >4.0/5"
+      ],
+      "kpis": {
+        "customers": 10,
+        "mrr_vnd": "30,000,000",
+        "uptime_percent": 95,
+        "csat_score": 4.0
+      }
+    },
+    {
+      "milestone_id": "M5",
+      "name": "Advanced Features Complete",
+      "date": "2026-04-30",
+      "phase": "P2",
+      "type": "technical",
+      "deliverables": [
+        "Advanced membership system",
+        "Debt management system",
+        "Marketing automation tools"
+      ],
+      "success_criteria": [
+        "Auto-renewal functional",
+        "Email/SMS campaigns operational",
+        "Debt tracking accurate"
+      ]
+    },
+    {
+      "milestone_id": "M6",
+      "name": "Performance Optimization Complete",
+      "date": "2026-05-31",
+      "phase": "P2",
+      "type": "technical",
+      "deliverables": [
+        "Redis caching implemented",
+        "CDN configured",
+        "Advanced analytics live"
+      ],
+      "success_criteria": [
+        "Page load <2s (95th percentile)",
+        "API response <500ms",
+        "Advanced reports functional"
+      ]
+    },
+    {
+      "milestone_id": "M7",
+      "name": "Version 1.0 Public Launch",
+      "date": "2026-06-30",
+      "phase": "P2",
+      "type": "business_milestone",
+      "deliverables": [
+        "Multi-location support",
+        "Mobile app enhancements",
+        "50 venues onboarded"
+      ],
+      "success_criteria": [
+        "50 venues using system",
+        "App store rating >4.3/5",
+        "NPS >50",
+        "80% bookings online"
+      ],
+      "kpis": {
+        "customers": 50,
+        "mrr_vnd": "160,000,000",
+        "arr_vnd": "1,920,000,000",
+        "uptime_percent": 99.5,
+        "nps": 50,
+        "online_booking_percent": 80
+      }
+    },
+    {
+      "milestone_id": "M8",
+      "name": "Advanced Analytics & Community Features Live",
+      "date": "2026-09-30",
+      "phase": "P3",
+      "type": "technical",
+      "deliverables": [
+        "Predictive analytics",
+        "Community features",
+        "Advanced tournament system"
+      ],
+      "success_criteria": [
+        "AI insights functional",
+        "Player matching working",
+        "Tournament formats complete"
+      ]
+    },
+    {
+      "milestone_id": "M9",
+      "name": "White-Label & API Platform Complete",
+      "date": "2026-11-30",
+      "phase": "P3",
+      "type": "technical",
+      "deliverables": [
+        "White-label solution",
+        "Public API platform",
+        "Developer portal"
+      ],
+      "success_criteria": [
+        "Custom branding functional",
+        "API documentation complete",
+        "Webhook system operational"
+      ]
+    },
+    {
+      "milestone_id": "M10",
+      "name": "Year-End Target Achievement",
+      "date": "2026-12-31",
+      "phase": "P3",
+      "type": "business_milestone",
+      "deliverables": [
+        "150 venues achieved",
+        "Regional expansion pilot launched",
+        "Year 1 revenue target met"
+      ],
+      "success_criteria": [
+        "150 venues using system",
+        "Pilot in Thailand/Philippines (5-10 venues)",
+        "ARR $180K achieved",
+        "Churn rate <10%",
+        "NPS >50"
+      ],
+      "kpis": {
+        "customers": 150,
+        "mrr_vnd": "360,000,000",
+        "arr_usd": "$180,000",
+        "arr_vnd": "4,320,000,000",
+        "uptime_percent": 99.5,
+        "churn_percent": 10,
+        "nps": 50,
+        "csat": 4.5,
+        "market_share_percent": 30
+      }
+    }
+  ],
+
+  "critical_path": [
+    "Project Kickoff (M1)",
+    "→ Backend API & Booking System (T1.1)",
+    "→ Payment Integration (T1.2.1)",
+    "→ Web Admin Dashboard (T1.2.2)",
+    "→ Mobile App MVP (T1.2.3)",
+    "→ Membership System (T1.3.1)",
+    "→ Testing & QA (T1.3.2)",
+    "→ MVP Beta Launch (M4)",
+    "→ Advanced Membership (T2.1.1)",
+    "→ Debt Management (T2.1.2)",
+    "→ Marketing Automation (T2.1.3)",
+    "→ Performance Optimization (T2.2.1)",
+    "→ Analytics & Reporting (T2.2.2)",
+    "→ Multi-Location Support (T2.3.1)",
+    "→ Mobile Enhancements (T2.3.2)",
+    "→ Version 1.0 Launch (M7)",
+    "→ Advanced Analytics (T3.1.1)",
+    "→ Community Features (T3.1.2)",
+    "→ Advanced Tournament (T3.1.3)",
+    "→ White-Label Solution (T3.2.1)",
+    "→ API Platform (T3.2.2)",
+    "→ Regional Expansion Pilot (T3.2.4)",
+    "→ Year-End Target Achievement (M10)"
+  ],
+
+  "dependencies_matrix": {
+    "T1.2": ["T1.1"],
+    "T1.3": ["T1.2"],
+    "M4": ["T1.3"],
+    "T2.1": ["M4"],
+    "T2.2": ["T2.1"],
+    "T2.3": ["T2.2"],
+    "M7": ["T2.3"],
+    "T3.1": ["M7"],
+    "T3.2": ["T3.1"],
+    "M10": ["T3.2"]
+  },
+
+  "risks_and_mitigation": [
+    {
+      "risk_id": "R1",
+      "category": "technical",
+      "description": "Payment gateway integration delays",
+      "probability": "medium",
+      "impact": "high",
+      "mitigation": "Start integration early, have backup payment providers, thorough testing",
+      "contingency": "Use manual payment reconciliation temporarily"
+    },
+    {
+      "risk_id": "R2",
+      "category": "business",
+      "description": "Customer acquisition slower than expected",
+      "probability": "medium",
+      "impact": "high",
+      "mitigation": "Early pilot program, strong referral incentives, competitive pricing",
+      "contingency": "Increase marketing budget, offer promotional discounts"
+    },
+    {
+      "risk_id": "R3",
+      "category": "technical",
+      "description": "Performance issues at scale",
+      "probability": "medium",
+      "impact": "medium",
+      "mitigation": "Load testing early, caching strategy, database optimization",
+      "contingency": "Scale infrastructure, implement CDN, optimize queries"
+    },
+    {
+      "risk_id": "R4",
+      "category": "team",
+      "description": "Key developer departure",
+      "probability": "low",
+      "impact": "high",
+      "mitigation": "Competitive compensation, code documentation, knowledge sharing",
+      "contingency": "Hire replacement quickly, temporary contractor support"
+    },
+    {
+      "risk_id": "R5",
+      "category": "market",
+      "description": "Competitor launches similar product",
+      "probability": "medium",
+      "impact": "medium",
+      "mitigation": "Fast execution, unique features, strong customer relationships",
+      "contingency": "Accelerate feature development, competitive pricing"
+    }
+  ],
+
+  "key_success_factors": [
+    "Fast execution: Launch MVP in Q1 2026",
+    "Customer-centric: Beta feedback drives iteration",
+    "Localization: Vietnamese payment, language, support",
+    "Quality: >99.5% uptime, <2s load time, <500ms API",
+    "Competitive pricing: 60% cheaper than international competitors",
+    "Strong support: <2hr response time, Vietnamese team"
+  ],
+
+  "quarterly_targets": {
+    "Q1_2026": {
+      "customers": 10,
+      "mrr_vnd": "30,000,000",
+      "arr_vnd": "360,000,000",
+      "focus": "MVP Development & Beta Launch"
+    },
+    "Q2_2026": {
+      "customers": 50,
+      "mrr_vnd": "160,000,000",
+      "arr_vnd": "1,920,000,000",
+      "focus": "Version 1.0 Public Launch"
+    },
+    "Q3_2026": {
+      "customers": 90,
+      "mrr_vnd": "270,000,000",
+      "arr_vnd": "3,240,000,000",
+      "focus": "Advanced Features & Growth"
+    },
+    "Q4_2026": {
+      "customers": 150,
+      "mrr_vnd": "360,000,000",
+      "arr_vnd": "4,320,000,000",
+      "focus": "Scale & Regional Expansion"
+    }
+  },
+
+  "performance_metrics": {
+    "product_kpis": {
+      "page_load_time_target": "<2 seconds (95th percentile)",
+      "api_response_time_target": "<500ms (95th percentile)",
+      "uptime_target": "99.5% (4 hours downtime/year)",
+      "mobile_crash_rate_target": "<1%",
+      "online_booking_percent_target": "80%",
+      "online_payment_percent_target": "70%"
+    },
+    "business_kpis": {
+      "year_1_arr_target": "$180,000",
+      "year_1_customers_target": 150,
+      "mrr_growth_rate_target": "20% MoM",
+      "churn_rate_target": "<10% annually",
+      "nps_target": ">50",
+      "csat_target": ">4.5/5",
+      "ltv_cac_ratio_target": ">3:1"
+    },
+    "operational_kpis": {
+      "support_response_time_target": "<2 hours",
+      "customer_onboarding_time_target": "<3 days",
+      "deployment_frequency_target": "Weekly releases",
+      "mean_time_to_recovery_target": "<1 hour"
+    }
+  },
+
+  "change_log": [
+    {
+      "version": "1.0",
+      "date": "2026-01-01",
+      "author": "Project Team",
+      "changes": "Initial project tracker created based on PRD roadmap"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+DB_HOST=103.57.221.139
+DB_PORT=5432
+DB_NAME=Court_Management
+DB_USER=postgres
+DB_PASSWORD=@abcd1234

@@ -1,0 +1,2427 @@
+{
+  "project_info": {
+    "project_name": "Hệ thống Quản lý Cụm Sân Thể thao",
+    "duration_months": 12,
+    "start_date": "2026-01-01",
+    "end_date": "2026-12-31",
+    "total_team_size": 13,
+    "currency": "VND"
+  },
+
+  "team_structure": {
+    "engineering": {
+      "backend": [
+        {
+          "id": "BE-001",
+          "role": "Senior Backend Developer (Lead)",
+          "name": "Backend Lead",
+          "seniority": "Senior",
+          "hourly_rate": "500,000 VND/day",
+          "daily_rate": 500000,
+          "monthly_rate": 11000000,
+          "availability": "100%",
+          "skills": ["ASP.NET Core", "PostgreSQL", "Redis", "JWT", "API Design"],
+          "responsibilities": [
+            "Backend architecture design",
+            "Core API development",
+            "Database design & optimization",
+            "Code review & mentoring",
+            "Performance optimization"
+          ]
+        },
+        {
+          "id": "BE-002",
+          "role": "Mid Backend Developer",
+          "name": "Backend Dev 1",
+          "seniority": "Mid",
+          "hourly_rate": "400,000 VND/day",
+          "daily_rate": 400000,
+          "monthly_rate": 8800000,
+          "availability": "100%",
+          "skills": ["ASP.NET Core", "PostgreSQL", "Payment Integration", "RESTful API"],
+          "responsibilities": [
+            "API endpoint implementation",
+            "Payment gateway integration",
+            "Database operations",
+            "Unit testing",
+            "Documentation"
+          ]
+        },
+        {
+          "id": "BE-003",
+          "role": "Junior Backend Developer",
+          "name": "Backend Dev 2",
+          "seniority": "Junior",
+          "hourly_rate": "300,000 VND/day",
+          "daily_rate": 300000,
+          "monthly_rate": 6600000,
+          "availability": "100%",
+          "skills": ["ASP.NET Core", "PostgreSQL", "C#", "Git"],
+          "responsibilities": [
+            "CRUD operations implementation",
+            "Bug fixes",
+            "Testing support",
+            "Documentation",
+            "Learning & growth"
+          ]
+        }
+      ],
+      "frontend": [
+        {
+          "id": "FE-001",
+          "role": "Senior Frontend Developer (Lead)",
+          "name": "Frontend Lead",
+          "seniority": "Senior",
+          "hourly_rate": "450,000 VND/day",
+          "daily_rate": 450000,
+          "monthly_rate": 9900000,
+          "availability": "100%",
+          "skills": ["React", "TypeScript", "Redux", "Material-UI", "Responsive Design"],
+          "responsibilities": [
+            "Frontend architecture",
+            "Admin dashboard development",
+            "Component library setup",
+            "Code review",
+            "Performance optimization"
+          ]
+        },
+        {
+          "id": "FE-002",
+          "role": "Mid Frontend Developer",
+          "name": "Frontend Dev 1",
+          "seniority": "Mid",
+          "hourly_rate": "380,000 VND/day",
+          "daily_rate": 380000,
+          "monthly_rate": 8360000,
+          "availability": "100%",
+          "skills": ["React", "TypeScript", "CSS", "UI/UX Implementation"],
+          "responsibilities": [
+            "UI component development",
+            "Feature implementation",
+            "Integration with backend APIs",
+            "Cross-browser testing",
+            "Documentation"
+          ]
+        }
+      ],
+      "mobile": [
+        {
+          "id": "MB-001",
+          "role": "Senior Mobile Developer",
+          "name": "Mobile Lead",
+          "seniority": "Senior",
+          "hourly_rate": "480,000 VND/day",
+          "daily_rate": 480000,
+          "monthly_rate": 10560000,
+          "availability": "100%",
+          "skills": ["React Native", "iOS", "Android", "TypeScript", "Mobile UI/UX"],
+          "responsibilities": [
+            "Mobile app architecture",
+            "iOS & Android development",
+            "Push notification setup",
+            "App store deployment",
+            "Performance optimization"
+          ]
+        },
+        {
+          "id": "MB-002",
+          "role": "Mid Mobile Developer",
+          "name": "Mobile Dev 1",
+          "seniority": "Mid",
+          "hourly_rate": "400,000 VND/day",
+          "daily_rate": 400000,
+          "monthly_rate": 8800000,
+          "availability": "100%",
+          "skills": ["React Native", "JavaScript", "Mobile UI", "API Integration"],
+          "responsibilities": [
+            "Feature implementation",
+            "UI component development",
+            "API integration",
+            "Testing & debugging",
+            "Documentation"
+          ]
+        }
+      ],
+      "devops": [
+        {
+          "id": "DO-001",
+          "role": "DevOps Engineer",
+          "name": "DevOps Lead",
+          "seniority": "Senior",
+          "hourly_rate": "500,000 VND/day",
+          "daily_rate": 500000,
+          "monthly_rate": 11000000,
+          "availability": "80%",
+          "skills": ["Docker", "Kubernetes", "CI/CD", "AWS", "PostgreSQL", "Redis", "Monitoring"],
+          "responsibilities": [
+            "Infrastructure setup",
+            "CI/CD pipeline",
+            "Database administration",
+            "Monitoring & logging",
+            "Security & backup"
+          ]
+        }
+      ],
+      "qa": [
+        {
+          "id": "QA-001",
+          "role": "QA Engineer",
+          "name": "QA Lead",
+          "seniority": "Mid",
+          "hourly_rate": "350,000 VND/day",
+          "daily_rate": 350000,
+          "monthly_rate": 7700000,
+          "availability": "100%",
+          "skills": ["Manual Testing", "Automation Testing", "Test Planning", "Bug Tracking"],
+          "responsibilities": [
+            "Test strategy & planning",
+            "Manual & automated testing",
+            "Bug reporting & tracking",
+            "Quality assurance",
+            "UAT coordination"
+          ]
+        }
+      ]
+    },
+    "product_design": {
+      "product": [
+        {
+          "id": "PM-001",
+          "role": "Product Manager",
+          "name": "Product Manager",
+          "seniority": "Senior",
+          "hourly_rate": "600,000 VND/day",
+          "daily_rate": 600000,
+          "monthly_rate": 13200000,
+          "availability": "100%",
+          "skills": ["Product Strategy", "User Research", "Roadmap Planning", "Stakeholder Management"],
+          "responsibilities": [
+            "Product vision & strategy",
+            "Requirements gathering",
+            "Roadmap planning",
+            "Stakeholder communication",
+            "Feature prioritization"
+          ]
+        }
+      ],
+      "design": [
+        {
+          "id": "UI-001",
+          "role": "UI/UX Designer",
+          "name": "UI/UX Designer",
+          "seniority": "Mid",
+          "hourly_rate": "400,000 VND/day",
+          "daily_rate": 400000,
+          "monthly_rate": 8800000,
+          "availability": "100%",
+          "skills": ["Figma", "UI Design", "UX Research", "Prototyping", "Design Systems"],
+          "responsibilities": [
+            "UI/UX design",
+            "User flow design",
+            "Prototyping",
+            "Design system creation",
+            "User testing"
+          ]
+        }
+      ]
+    },
+    "business": {
+      "operations": [
+        {
+          "id": "BIZ-001",
+          "role": "Business Analyst",
+          "name": "Business Analyst",
+          "seniority": "Mid",
+          "hourly_rate": "450,000 VND/day",
+          "daily_rate": 450000,
+          "monthly_rate": 9900000,
+          "availability": "100%",
+          "skills": ["Business Analysis", "Requirements Documentation", "Process Mapping", "Data Analysis"],
+          "responsibilities": [
+            "Business requirements analysis",
+            "Process documentation",
+            "Data analysis",
+            "User acceptance testing",
+            "Training & support"
+          ]
+        }
+      ]
+    }
+  },
+
+  "team_summary": {
+    "total_members": 13,
+    "by_role": {
+      "Backend Development": 3,
+      "Frontend Development": 2,
+      "Mobile Development": 2,
+      "DevOps": 1,
+      "QA": 1,
+      "Product Management": 1,
+      "UI/UX Design": 1,
+      "Business Analysis": 1
+    },
+    "by_seniority": {
+      "Senior": 6,
+      "Mid": 6,
+      "Junior": 1
+    },
+    "monthly_burn_rate": 114620000,
+    "annual_budget": 1375440000
+  },
+
+  "allocation_by_phase": [
+    {
+      "phase": "Phase 1: MVP",
+      "phase_code": "P1",
+      "duration": "Q1 2026",
+      "months": [1, 2, 3],
+      "start_date": "2026-01-01",
+      "end_date": "2026-03-31",
+      "objectives": [
+        "Build core platform foundation",
+        "Implement essential booking & payment features",
+        "Launch beta with 10 pilot venues"
+      ],
+      "allocation": {
+        "backend": {
+          "team_size": 3,
+          "hours_per_week": 120,
+          "allocation_percentage": 100,
+          "focus_areas": [
+            "Project setup & infrastructure",
+            "Core API development",
+            "Authentication & authorization",
+            "Booking system core",
+            "Payment integration (MoMo, VNPay)",
+            "Database design & implementation",
+            "Basic membership system"
+          ],
+          "sprint_capacity_points": 60,
+          "key_deliverables": [
+            "RESTful API endpoints",
+            "JWT authentication",
+            "Real-time booking system",
+            "Payment gateway integration",
+            "PostgreSQL database"
+          ]
+        },
+        "frontend": {
+          "team_size": 2,
+          "hours_per_week": 80,
+          "allocation_percentage": 100,
+          "focus_areas": [
+            "Admin dashboard setup",
+            "Component library creation",
+            "Dashboard home page",
+            "Booking management UI",
+            "POS screen",
+            "Basic reporting UI",
+            "Payment integration UI"
+          ],
+          "sprint_capacity_points": 40,
+          "key_deliverables": [
+            "Web admin dashboard",
+            "Booking interface",
+            "POS terminal UI",
+            "Basic reports"
+          ]
+        },
+        "mobile": {
+          "team_size": 2,
+          "hours_per_week": 80,
+          "allocation_percentage": 100,
+          "focus_areas": [
+            "React Native setup",
+            "User authentication flow",
+            "Venue browsing",
+            "Booking flow",
+            "Payment integration",
+            "Profile management"
+          ],
+          "sprint_capacity_points": 40,
+          "key_deliverables": [
+            "iOS & Android app (MVP)",
+            "User authentication",
+            "Booking functionality",
+            "Payment integration"
+          ]
+        },
+        "devops": {
+          "team_size": 1,
+          "hours_per_week": 32,
+          "allocation_percentage": 80,
+          "focus_areas": [
+            "Infrastructure setup (AWS/GCP)",
+            "CI/CD pipeline setup",
+            "Database hosting & configuration",
+            "Environment setup (dev, staging, prod)",
+            "Monitoring & logging setup"
+          ],
+          "sprint_capacity_points": 15,
+          "key_deliverables": [
+            "Cloud infrastructure",
+            "CI/CD pipeline",
+            "Database setup",
+            "Monitoring tools"
+          ]
+        },
+        "qa": {
+          "team_size": 1,
+          "hours_per_week": 40,
+          "allocation_percentage": 100,
+          "focus_areas": [
+            "Test plan creation",
+            "Manual testing",
+            "Test case development",
+            "Bug tracking & reporting",
+            "UAT preparation"
+          ],
+          "sprint_capacity_points": 20,
+          "key_deliverables": [
+            "Test plans",
+            "Test cases",
+            "Bug reports",
+            "UAT documentation"
+          ]
+        },
+        "product": {
+          "team_size": 1,
+          "hours_per_week": 40,
+          "allocation_percentage": 100,
+          "focus_areas": [
+            "Product roadmap refinement",
+            "User story creation",
+            "Sprint planning",
+            "Stakeholder management",
+            "Feature prioritization"
+          ],
+          "sprint_capacity_points": 20,
+          "key_deliverables": [
+            "Product backlog",
+            "Sprint plans",
+            "User stories",
+            "MVP scope"
+          ]
+        },
+        "design": {
+          "team_size": 1,
+          "hours_per_week": 40,
+          "allocation_percentage": 100,
+          "focus_areas": [
+            "Design system creation",
+            "Admin dashboard UI/UX",
+            "Mobile app UI/UX",
+            "User flow design",
+            "Prototyping"
+          ],
+          "sprint_capacity_points": 20,
+          "key_deliverables": [
+            "Design system",
+            "UI mockups",
+            "Prototypes",
+            "User flows"
+          ]
+        },
+        "business": {
+          "team_size": 1,
+          "hours_per_week": 40,
+          "allocation_percentage": 100,
+          "focus_areas": [
+            "Business requirements documentation",
+            "Process mapping",
+            "Pilot venue onboarding",
+            "Training material creation",
+            "UAT coordination"
+          ],
+          "sprint_capacity_points": 20,
+          "key_deliverables": [
+            "Requirements docs",
+            "Process flows",
+            "Training materials",
+            "Onboarding plan"
+          ]
+        }
+      },
+      "total_sprint_capacity": 235,
+      "estimated_cost": 343860000
+    },
+    {
+      "phase": "Phase 2: Full Version 1.0",
+      "phase_code": "P2",
+      "duration": "Q2 2026",
+      "months": [4, 5, 6],
+      "start_date": "2026-04-01",
+      "end_date": "2026-06-30",
+      "objectives": [
+        "Enhance membership & payment features",
+        "Add marketing automation",
+        "Optimize performance & analytics",
+        "Launch to 50 venues"
+      ],
+      "allocation": {
+        "backend": {
+          "team_size": 3,
+          "hours_per_week": 120,
+          "allocation_percentage": 100,
+          "focus_areas": [
+            "Advanced membership features",
+            "Auto-renewal system",
+            "Debt management",
+            "Marketing automation backend",
+            "Performance optimization",
+            "Analytics engine",
+            "Tournament management backend",
+            "Multi-location support"
+          ],
+          "sprint_capacity_points": 60,
+          "key_deliverables": [
+            "Auto-renewal system",
+            "Debt tracking",
+            "Email/SMS API integration",
+            "Analytics engine",
+            "Tournament API"
+          ]
+        },
+        "frontend": {
+          "team_size": 2,
+          "hours_per_week": 80,
+          "allocation_percentage": 100,
+          "focus_areas": [
+            "Advanced membership UI",
+            "Debt management dashboard",
+            "Marketing campaign UI",
+            "Analytics dashboard",
+            "Tournament management UI",
+            "Multi-location UI"
+          ],
+          "sprint_capacity_points": 40,
+          "key_deliverables": [
+            "Membership management UI",
+            "Marketing dashboard",
+            "Analytics reports",
+            "Tournament UI"
+          ]
+        },
+        "mobile": {
+          "team_size": 2,
+          "hours_per_week": 80,
+          "allocation_percentage": 100,
+          "focus_areas": [
+            "Push notifications",
+            "Offline mode implementation",
+            "Community features (basic)",
+            "Enhanced payment options",
+            "Tournament participation"
+          ],
+          "sprint_capacity_points": 40,
+          "key_deliverables": [
+            "Push notifications",
+            "Offline booking",
+            "Community features",
+            "Tournament features"
+          ]
+        },
+        "devops": {
+          "team_size": 1,
+          "hours_per_week": 32,
+          "allocation_percentage": 80,
+          "focus_areas": [
+            "Redis caching setup",
+            "Database optimization",
+            "CDN configuration",
+            "Performance monitoring",
+            "Auto-scaling setup"
+          ],
+          "sprint_capacity_points": 15,
+          "key_deliverables": [
+            "Redis cache",
+            "CDN setup",
+            "Performance monitoring",
+            "Auto-scaling"
+          ]
+        },
+        "qa": {
+          "team_size": 1,
+          "hours_per_week": 40,
+          "allocation_percentage": 100,
+          "focus_areas": [
+            "Regression testing",
+            "Performance testing",
+            "Load testing",
+            "Security testing",
+            "User acceptance testing"
+          ],
+          "sprint_capacity_points": 20,
+          "key_deliverables": [
+            "Test automation suite",
+            "Performance reports",
+            "Security audit",
+            "UAT results"
+          ]
+        },
+        "product": {
+          "team_size": 1,
+          "hours_per_week": 40,
+          "allocation_percentage": 100,
+          "focus_areas": [
+            "Feature refinement",
+            "User feedback analysis",
+            "Growth strategy",
+            "Venue onboarding",
+            "Success metrics tracking"
+          ],
+          "sprint_capacity_points": 20,
+          "key_deliverables": [
+            "Feature roadmap",
+            "Growth plan",
+            "User feedback reports",
+            "Metrics dashboard"
+          ]
+        },
+        "design": {
+          "team_size": 1,
+          "hours_per_week": 40,
+          "allocation_percentage": 100,
+          "focus_areas": [
+            "UI refinement",
+            "UX optimization",
+            "Mobile app enhancements",
+            "Marketing material design",
+            "User testing"
+          ],
+          "sprint_capacity_points": 20,
+          "key_deliverables": [
+            "Refined UI/UX",
+            "Mobile improvements",
+            "Marketing assets",
+            "User test results"
+          ]
+        },
+        "business": {
+          "team_size": 1,
+          "hours_per_week": 40,
+          "allocation_percentage": 100,
+          "focus_areas": [
+            "Venue expansion strategy",
+            "Training & support",
+            "Process optimization",
+            "Customer success",
+            "Documentation"
+          ],
+          "sprint_capacity_points": 20,
+          "key_deliverables": [
+            "Expansion plan",
+            "Training programs",
+            "Support documentation",
+            "Success metrics"
+          ]
+        }
+      },
+      "total_sprint_capacity": 235,
+      "estimated_cost": 343860000
+    },
+    {
+      "phase": "Phase 3: Growth & Expansion",
+      "phase_code": "P3",
+      "duration": "Q3-Q4 2026",
+      "months": [7, 8, 9, 10, 11, 12],
+      "start_date": "2026-07-01",
+      "end_date": "2026-12-31",
+      "objectives": [
+        "Build advanced features (AI analytics, community)",
+        "White-label solution",
+        "API platform & integrations",
+        "Scale to 150 venues",
+        "Regional expansion pilot"
+      ],
+      "allocation": {
+        "backend": {
+          "team_size": 3,
+          "hours_per_week": 120,
+          "allocation_percentage": 100,
+          "focus_areas": [
+            "AI-powered analytics",
+            "Predictive insights engine",
+            "Community features backend",
+            "Advanced tournament system",
+            "White-label architecture",
+            "Public API development",
+            "Webhooks system",
+            "Third-party integrations"
+          ],
+          "sprint_capacity_points": 60,
+          "key_deliverables": [
+            "AI analytics engine",
+            "Community platform",
+            "Public API",
+            "White-label system",
+            "Integration platform"
+          ]
+        },
+        "frontend": {
+          "team_size": 2,
+          "hours_per_week": 80,
+          "allocation_percentage": 100,
+          "focus_areas": [
+            "Advanced analytics UI",
+            "Custom dashboard builder",
+            "White-label customization UI",
+            "API documentation portal",
+            "Community management UI"
+          ],
+          "sprint_capacity_points": 40,
+          "key_deliverables": [
+            "Analytics dashboard",
+            "Custom dashboards",
+            "White-label UI",
+            "API portal"
+          ]
+        },
+        "mobile": {
+          "team_size": 2,
+          "hours_per_week": 80,
+          "allocation_percentage": 100,
+          "focus_areas": [
+            "Find partners feature",
+            "Player profiles",
+            "Social feed",
+            "In-app messaging",
+            "Advanced tournament features",
+            "Live streaming integration"
+          ],
+          "sprint_capacity_points": 40,
+          "key_deliverables": [
+            "Partner matching",
+            "Social features",
+            "Messaging system",
+            "Tournament features"
+          ]
+        },
+        "devops": {
+          "team_size": 1,
+          "hours_per_week": 32,
+          "allocation_percentage": 80,
+          "focus_areas": [
+            "Scalability optimization",
+            "Multi-region deployment",
+            "Advanced monitoring",
+            "Security hardening",
+            "Disaster recovery"
+          ],
+          "sprint_capacity_points": 15,
+          "key_deliverables": [
+            "Multi-region setup",
+            "Advanced monitoring",
+            "Security improvements",
+            "DR plan"
+          ]
+        },
+        "qa": {
+          "team_size": 1,
+          "hours_per_week": 40,
+          "allocation_percentage": 100,
+          "focus_areas": [
+            "Advanced testing automation",
+            "Continuous testing",
+            "Performance benchmarking",
+            "Security testing",
+            "API testing"
+          ],
+          "sprint_capacity_points": 20,
+          "key_deliverables": [
+            "Automated test suite",
+            "Performance benchmarks",
+            "Security reports",
+            "API test suite"
+          ]
+        },
+        "product": {
+          "team_size": 1,
+          "hours_per_week": 40,
+          "allocation_percentage": 100,
+          "focus_areas": [
+            "Growth strategy execution",
+            "Regional expansion planning",
+            "Partnership development",
+            "Product optimization",
+            "Market research"
+          ],
+          "sprint_capacity_points": 20,
+          "key_deliverables": [
+            "Growth reports",
+            "Expansion plan",
+            "Partnership pipeline",
+            "Market analysis"
+          ]
+        },
+        "design": {
+          "team_size": 1,
+          "hours_per_week": 40,
+          "allocation_percentage": 100,
+          "focus_areas": [
+            "Advanced UI features",
+            "White-label design templates",
+            "Brand customization",
+            "Marketing assets",
+            "User research"
+          ],
+          "sprint_capacity_points": 20,
+          "key_deliverables": [
+            "Advanced UI",
+            "Design templates",
+            "Brand guidelines",
+            "Research insights"
+          ]
+        },
+        "business": {
+          "team_size": 1,
+          "hours_per_week": 40,
+          "allocation_percentage": 100,
+          "focus_areas": [
+            "Enterprise sales support",
+            "Customer success scaling",
+            "Regional market entry",
+            "Partnership management",
+            "Training & certification"
+          ],
+          "sprint_capacity_points": 20,
+          "key_deliverables": [
+            "Sales materials",
+            "Success programs",
+            "Market entry plan",
+            "Certification program"
+          ]
+        }
+      },
+      "total_sprint_capacity": 235,
+      "estimated_cost": 687720000
+    }
+  ],
+
+  "resource_calendar": [
+    {
+      "month": "2026-01",
+      "month_name": "January",
+      "phase": "P1 - MVP Foundation",
+      "sprint": "Sprint 1-2",
+      "total_planned_hours": 512,
+      "total_actual_hours": 0,
+      "backend_team": {
+        "planned_hours": 192,
+        "actual_hours": 0,
+        "tasks": [
+          "T1.1.1: Project setup & repository configuration",
+          "T1.1.2: CI/CD pipeline setup",
+          "T1.1.3: Database schema design",
+          "T1.2.1: User authentication API (JWT)",
+          "T1.2.2: Venue management API",
+          "T1.2.3: Court management API",
+          "T1.2.4: Basic CRUD operations"
+        ],
+        "deliverables": [
+          "Development environment",
+          "Database schema",
+          "Authentication API",
+          "Venue & Court APIs"
+        ]
+      },
+      "frontend_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T1.3.1: React project setup",
+          "T1.3.2: Component library setup (Material-UI)",
+          "T1.3.3: Authentication UI",
+          "T1.3.4: Dashboard layout",
+          "T1.3.5: Venue management UI (basic)"
+        ],
+        "deliverables": [
+          "Project structure",
+          "Component library",
+          "Login/signup UI",
+          "Dashboard shell"
+        ]
+      },
+      "mobile_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T1.4.1: React Native project setup",
+          "T1.4.2: Navigation setup",
+          "T1.4.3: Authentication screens",
+          "T1.4.4: Basic UI components"
+        ],
+        "deliverables": [
+          "RN project structure",
+          "Navigation flow",
+          "Auth screens"
+        ]
+      },
+      "devops_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T1.5.1: Cloud infrastructure setup (AWS/GCP)",
+          "T1.5.2: PostgreSQL hosting setup",
+          "T1.5.3: CI/CD pipeline (GitHub Actions)"
+        ],
+        "deliverables": [
+          "Cloud environment",
+          "Database hosting",
+          "CI/CD pipeline"
+        ]
+      },
+      "qa_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T1.6.1: Test plan creation",
+          "T1.6.2: Test case documentation",
+          "T1.6.3: Testing environment setup"
+        ],
+        "deliverables": [
+          "Test plan document",
+          "Initial test cases"
+        ]
+      },
+      "product_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T1.7.1: Sprint planning",
+          "T1.7.2: User story refinement",
+          "T1.7.3: Backlog grooming"
+        ],
+        "deliverables": [
+          "Sprint backlog",
+          "User stories"
+        ]
+      },
+      "design_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T1.8.1: Design system creation",
+          "T1.8.2: Admin dashboard mockups",
+          "T1.8.3: Mobile app mockups"
+        ],
+        "deliverables": [
+          "Design system",
+          "UI mockups"
+        ]
+      },
+      "business_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T1.9.1: Requirements documentation",
+          "T1.9.2: Process flow mapping"
+        ],
+        "deliverables": [
+          "BRD document",
+          "Process flows"
+        ]
+      },
+      "monthly_cost": 114620000,
+      "completion_percentage": 0
+    },
+    {
+      "month": "2026-02",
+      "month_name": "February",
+      "phase": "P1 - Essential Features",
+      "sprint": "Sprint 3-4",
+      "total_planned_hours": 512,
+      "total_actual_hours": 0,
+      "backend_team": {
+        "planned_hours": 192,
+        "actual_hours": 0,
+        "tasks": [
+          "T2.1.1: Real-time booking availability API",
+          "T2.1.2: Booking creation & validation",
+          "T2.1.3: Conflict detection algorithm",
+          "T2.1.4: Dynamic pricing engine",
+          "T2.2.1: MoMo payment integration",
+          "T2.2.2: VNPay payment integration",
+          "T2.2.3: Payment webhook handlers",
+          "T2.2.4: Transaction logging"
+        ],
+        "deliverables": [
+          "Booking API",
+          "Payment gateway integration",
+          "Transaction system"
+        ]
+      },
+      "frontend_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T2.3.1: Booking management interface",
+          "T2.3.2: Calendar view component",
+          "T2.3.3: POS screen development",
+          "T2.3.4: Payment integration UI",
+          "T2.3.5: Basic reporting dashboard"
+        ],
+        "deliverables": [
+          "Booking UI",
+          "POS terminal",
+          "Payment UI",
+          "Reports UI"
+        ]
+      },
+      "mobile_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T2.4.1: Venue browsing screens",
+          "T2.4.2: Booking flow implementation",
+          "T2.4.3: Payment integration",
+          "T2.4.4: Profile management"
+        ],
+        "deliverables": [
+          "Venue browser",
+          "Booking flow",
+          "Payment integration"
+        ]
+      },
+      "devops_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T2.5.1: Staging environment setup",
+          "T2.5.2: Monitoring tools setup (CloudWatch/Prometheus)",
+          "T2.5.3: Backup & recovery setup"
+        ],
+        "deliverables": [
+          "Staging environment",
+          "Monitoring system"
+        ]
+      },
+      "qa_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T2.6.1: Booking system testing",
+          "T2.6.2: Payment integration testing",
+          "T2.6.3: Bug tracking & reporting"
+        ],
+        "deliverables": [
+          "Test results",
+          "Bug reports"
+        ]
+      },
+      "product_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T2.7.1: Feature prioritization",
+          "T2.7.2: Stakeholder demos",
+          "T2.7.3: Feedback collection"
+        ],
+        "deliverables": [
+          "Priority list",
+          "Demo recordings"
+        ]
+      },
+      "design_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T2.8.1: UI refinement",
+          "T2.8.2: Mobile UX optimization",
+          "T2.8.3: User flow testing"
+        ],
+        "deliverables": [
+          "Refined designs",
+          "UX improvements"
+        ]
+      },
+      "business_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T2.9.1: Pilot venue selection",
+          "T2.9.2: Training material preparation"
+        ],
+        "deliverables": [
+          "Pilot list",
+          "Training docs"
+        ]
+      },
+      "monthly_cost": 114620000,
+      "completion_percentage": 0
+    },
+    {
+      "month": "2026-03",
+      "month_name": "March",
+      "phase": "P1 - Polish & Launch",
+      "sprint": "Sprint 5-6",
+      "total_planned_hours": 512,
+      "total_actual_hours": 0,
+      "backend_team": {
+        "planned_hours": 192,
+        "actual_hours": 0,
+        "tasks": [
+          "T3.1.1: Membership package management API",
+          "T3.1.2: Membership purchase flow",
+          "T3.1.3: Usage tracking system",
+          "T3.1.4: API optimization",
+          "T3.1.5: Security audit & fixes",
+          "T3.1.6: Performance optimization"
+        ],
+        "deliverables": [
+          "Membership API",
+          "Optimized backend",
+          "Security improvements"
+        ]
+      },
+      "frontend_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T3.2.1: Membership management UI",
+          "T3.2.2: UI polish & refinement",
+          "T3.2.3: Bug fixes",
+          "T3.2.4: Performance optimization"
+        ],
+        "deliverables": [
+          "Membership UI",
+          "Polished admin dashboard"
+        ]
+      },
+      "mobile_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T3.3.1: Membership features",
+          "T3.3.2: UI/UX polish",
+          "T3.3.3: Bug fixes",
+          "T3.3.4: App store preparation"
+        ],
+        "deliverables": [
+          "Membership features",
+          "App store ready builds"
+        ]
+      },
+      "devops_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T3.4.1: Production environment setup",
+          "T3.4.2: SSL certificates",
+          "T3.4.3: Production deployment",
+          "T3.4.4: Launch checklist"
+        ],
+        "deliverables": [
+          "Production environment",
+          "Launch ready infrastructure"
+        ]
+      },
+      "qa_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T3.5.1: Full regression testing",
+          "T3.5.2: UAT coordination",
+          "T3.5.3: Final bug fixes verification",
+          "T3.5.4: Launch readiness testing"
+        ],
+        "deliverables": [
+          "UAT results",
+          "Launch approval"
+        ]
+      },
+      "product_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T3.6.1: Beta launch planning",
+          "T3.6.2: Pilot venue onboarding",
+          "T3.6.3: Launch metrics setup"
+        ],
+        "deliverables": [
+          "Launch plan",
+          "Onboarding materials"
+        ]
+      },
+      "design_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T3.7.1: Marketing assets",
+          "T3.7.2: User documentation design",
+          "T3.7.3: Final UI review"
+        ],
+        "deliverables": [
+          "Marketing materials",
+          "Documentation"
+        ]
+      },
+      "business_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T3.8.1: Pilot venue training",
+          "T3.8.2: Support process setup",
+          "T3.8.3: Beta launch coordination"
+        ],
+        "deliverables": [
+          "Trained venues",
+          "Support documentation",
+          "MVP LAUNCH"
+        ]
+      },
+      "monthly_cost": 114620000,
+      "completion_percentage": 0,
+      "milestone": "MVP Beta Launch - 10 Pilot Venues"
+    },
+    {
+      "month": "2026-04",
+      "month_name": "April",
+      "phase": "P2 - Enhanced Features",
+      "sprint": "Sprint 7-8",
+      "total_planned_hours": 512,
+      "total_actual_hours": 0,
+      "backend_team": {
+        "planned_hours": 192,
+        "actual_hours": 0,
+        "tasks": [
+          "T4.1.1: Auto-renewal system",
+          "T4.1.2: Membership freeze functionality",
+          "T4.1.3: Wallet system implementation",
+          "T4.2.1: Debt tracking system",
+          "T4.2.2: Automated reminder system",
+          "T4.2.3: Payment plan management"
+        ],
+        "deliverables": [
+          "Auto-renewal system",
+          "Wallet system",
+          "Debt management API"
+        ]
+      },
+      "frontend_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T4.3.1: Advanced membership UI",
+          "T4.3.2: Debt management dashboard",
+          "T4.3.3: Wallet management UI"
+        ],
+        "deliverables": [
+          "Membership dashboard",
+          "Debt tracking UI"
+        ]
+      },
+      "mobile_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T4.4.1: Wallet feature",
+          "T4.4.2: Auto-renewal management",
+          "T4.4.3: Payment reminders"
+        ],
+        "deliverables": [
+          "Wallet feature",
+          "Enhanced membership"
+        ]
+      },
+      "devops_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T4.5.1: Performance monitoring",
+          "T4.5.2: Database optimization",
+          "T4.5.3: Scaling preparation"
+        ],
+        "deliverables": [
+          "Performance metrics",
+          "Optimized database"
+        ]
+      },
+      "qa_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T4.6.1: Advanced feature testing",
+          "T4.6.2: Integration testing",
+          "T4.6.3: Regression testing"
+        ],
+        "deliverables": [
+          "Test results",
+          "Quality reports"
+        ]
+      },
+      "product_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T4.7.1: User feedback analysis",
+          "T4.7.2: Feature refinement",
+          "T4.7.3: Growth planning"
+        ],
+        "deliverables": [
+          "Feedback report",
+          "Growth strategy"
+        ]
+      },
+      "design_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T4.8.1: UI improvements",
+          "T4.8.2: UX optimization",
+          "T4.8.3: User testing"
+        ],
+        "deliverables": [
+          "Improved UI",
+          "UX insights"
+        ]
+      },
+      "business_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T4.9.1: Venue expansion",
+          "T4.9.2: Training updates",
+          "T4.9.3: Success tracking"
+        ],
+        "deliverables": [
+          "New venues onboarded",
+          "Training materials"
+        ]
+      },
+      "monthly_cost": 114620000,
+      "completion_percentage": 0
+    },
+    {
+      "month": "2026-05",
+      "month_name": "May",
+      "phase": "P2 - Optimization",
+      "sprint": "Sprint 9-10",
+      "total_planned_hours": 512,
+      "total_actual_hours": 0,
+      "backend_team": {
+        "planned_hours": 192,
+        "actual_hours": 0,
+        "tasks": [
+          "T5.1.1: Redis caching implementation",
+          "T5.1.2: Database query optimization",
+          "T5.1.3: API response time optimization",
+          "T5.2.1: Analytics engine development",
+          "T5.2.2: Data aggregation system",
+          "T5.2.3: Export functionality"
+        ],
+        "deliverables": [
+          "Caching layer",
+          "Analytics API",
+          "Optimized performance"
+        ]
+      },
+      "frontend_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T5.3.1: Analytics dashboard",
+          "T5.3.2: Data visualization",
+          "T5.3.3: Report builder",
+          "T5.3.4: Export features"
+        ],
+        "deliverables": [
+          "Analytics dashboard",
+          "Visualization components"
+        ]
+      },
+      "mobile_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T5.4.1: Performance optimization",
+          "T5.4.2: Offline mode improvements",
+          "T5.4.3: Analytics view"
+        ],
+        "deliverables": [
+          "Optimized app",
+          "Offline features"
+        ]
+      },
+      "devops_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T5.5.1: CDN setup",
+          "T5.5.2: Load balancing",
+          "T5.5.3: Auto-scaling configuration"
+        ],
+        "deliverables": [
+          "CDN integration",
+          "Scalable infrastructure"
+        ]
+      },
+      "qa_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T5.6.1: Performance testing",
+          "T5.6.2: Load testing",
+          "T5.6.3: Security audit"
+        ],
+        "deliverables": [
+          "Performance reports",
+          "Security assessment"
+        ]
+      },
+      "product_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T5.7.1: Metrics review",
+          "T5.7.2: Feature prioritization",
+          "T5.7.3: Roadmap adjustment"
+        ],
+        "deliverables": [
+          "Metrics dashboard",
+          "Updated roadmap"
+        ]
+      },
+      "design_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T5.8.1: Analytics UI design",
+          "T5.8.2: Data visualization design",
+          "T5.8.3: User research"
+        ],
+        "deliverables": [
+          "Analytics designs",
+          "Research insights"
+        ]
+      },
+      "business_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T5.9.1: Customer success programs",
+          "T5.9.2: Support optimization",
+          "T5.9.3: Process improvements"
+        ],
+        "deliverables": [
+          "Success programs",
+          "Optimized processes"
+        ]
+      },
+      "monthly_cost": 114620000,
+      "completion_percentage": 0
+    },
+    {
+      "month": "2026-06",
+      "month_name": "June",
+      "phase": "P2 - Scale & Launch",
+      "sprint": "Sprint 11-12",
+      "total_planned_hours": 512,
+      "total_actual_hours": 0,
+      "backend_team": {
+        "planned_hours": 192,
+        "actual_hours": 0,
+        "tasks": [
+          "T6.1.1: Multi-location architecture",
+          "T6.1.2: Centralized reporting system",
+          "T6.1.3: Chain management features",
+          "T6.2.1: Marketing automation backend",
+          "T6.2.2: Email/SMS integration",
+          "T6.2.3: Voucher system"
+        ],
+        "deliverables": [
+          "Multi-location support",
+          "Marketing automation",
+          "Launch-ready V1.0"
+        ]
+      },
+      "frontend_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T6.3.1: Multi-location UI",
+          "T6.3.2: Chain management dashboard",
+          "T6.3.3: Marketing campaign builder",
+          "T6.3.4: Final polish"
+        ],
+        "deliverables": [
+          "Multi-location UI",
+          "Marketing dashboard",
+          "V1.0 ready frontend"
+        ]
+      },
+      "mobile_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T6.4.1: Push notifications",
+          "T6.4.2: Community features (basic)",
+          "T6.4.3: Multi-venue support",
+          "T6.4.4: App store optimization"
+        ],
+        "deliverables": [
+          "Push notifications",
+          "Community features",
+          "V1.0 mobile app"
+        ]
+      },
+      "devops_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T6.5.1: Production scaling",
+          "T6.5.2: Launch preparation",
+          "T6.5.3: Monitoring enhancement"
+        ],
+        "deliverables": [
+          "Scaled infrastructure",
+          "Launch-ready systems"
+        ]
+      },
+      "qa_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T6.6.1: Final regression testing",
+          "T6.6.2: UAT for new features",
+          "T6.6.3: Launch readiness"
+        ],
+        "deliverables": [
+          "UAT approval",
+          "Launch certification"
+        ]
+      },
+      "product_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T6.7.1: V1.0 launch planning",
+          "T6.7.2: Marketing coordination",
+          "T6.7.3: Success metrics setup"
+        ],
+        "deliverables": [
+          "Launch plan",
+          "Marketing campaign"
+        ]
+      },
+      "design_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T6.8.1: Launch assets",
+          "T6.8.2: Marketing materials",
+          "T6.8.3: Documentation design"
+        ],
+        "deliverables": [
+          "Launch materials",
+          "Marketing assets"
+        ]
+      },
+      "business_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T6.9.1: Sales enablement",
+          "T6.9.2: Customer onboarding scale",
+          "T6.9.3: Support scaling"
+        ],
+        "deliverables": [
+          "Sales materials",
+          "Onboarding automation",
+          "VERSION 1.0 LAUNCH"
+        ]
+      },
+      "monthly_cost": 114620000,
+      "completion_percentage": 0,
+      "milestone": "Version 1.0 Public Launch - Target 50 Venues"
+    },
+    {
+      "month": "2026-07",
+      "month_name": "July",
+      "phase": "P3 - Advanced Features",
+      "sprint": "Sprint 13-14",
+      "total_planned_hours": 512,
+      "total_actual_hours": 0,
+      "backend_team": {
+        "planned_hours": 192,
+        "actual_hours": 0,
+        "tasks": [
+          "T7.1.1: AI analytics engine foundation",
+          "T7.1.2: Predictive models development",
+          "T7.1.3: Custom dashboard backend",
+          "T7.2.1: Community platform backend",
+          "T7.2.2: Player profile system",
+          "T7.2.3: Matching algorithm"
+        ],
+        "deliverables": [
+          "AI analytics engine",
+          "Community platform API"
+        ]
+      },
+      "frontend_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T7.3.1: AI insights dashboard",
+          "T7.3.2: Custom dashboard builder",
+          "T7.3.3: Community management UI"
+        ],
+        "deliverables": [
+          "AI dashboard",
+          "Community UI"
+        ]
+      },
+      "mobile_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T7.4.1: Find partners feature",
+          "T7.4.2: Player profile UI",
+          "T7.4.3: Match history"
+        ],
+        "deliverables": [
+          "Partner matching",
+          "Player profiles"
+        ]
+      },
+      "devops_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T7.5.1: AI infrastructure setup",
+          "T7.5.2: Performance optimization",
+          "T7.5.3: Advanced monitoring"
+        ],
+        "deliverables": [
+          "AI infrastructure",
+          "Enhanced monitoring"
+        ]
+      },
+      "qa_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T7.6.1: AI feature testing",
+          "T7.6.2: Community testing",
+          "T7.6.3: Performance testing"
+        ],
+        "deliverables": [
+          "Test results",
+          "Quality reports"
+        ]
+      },
+      "product_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T7.7.1: Advanced feature planning",
+          "T7.7.2: User research",
+          "T7.7.3: Growth metrics"
+        ],
+        "deliverables": [
+          "Feature roadmap",
+          "Research insights"
+        ]
+      },
+      "design_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T7.8.1: AI dashboard design",
+          "T7.8.2: Community UX",
+          "T7.8.3: User testing"
+        ],
+        "deliverables": [
+          "Advanced UI",
+          "UX improvements"
+        ]
+      },
+      "business_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T7.9.1: Growth acceleration",
+          "T7.9.2: Partnership development",
+          "T7.9.3: Market expansion"
+        ],
+        "deliverables": [
+          "Growth plan",
+          "Partnership pipeline"
+        ]
+      },
+      "monthly_cost": 114620000,
+      "completion_percentage": 0
+    },
+    {
+      "month": "2026-08",
+      "month_name": "August",
+      "phase": "P3 - Community & Social",
+      "sprint": "Sprint 15-16",
+      "total_planned_hours": 512,
+      "total_actual_hours": 0,
+      "backend_team": {
+        "planned_hours": 192,
+        "actual_hours": 0,
+        "tasks": [
+          "T8.1.1: Social feed backend",
+          "T8.1.2: In-app messaging system",
+          "T8.1.3: Notification engine",
+          "T8.2.1: Advanced tournament backend",
+          "T8.2.2: Bracket generation",
+          "T8.2.3: Live scoring API"
+        ],
+        "deliverables": [
+          "Social platform",
+          "Messaging system",
+          "Tournament API"
+        ]
+      },
+      "frontend_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T8.3.1: Social feed UI",
+          "T8.3.2: Messaging interface",
+          "T8.3.3: Tournament management UI",
+          "T8.3.4: Live scoring dashboard"
+        ],
+        "deliverables": [
+          "Social features",
+          "Tournament UI"
+        ]
+      },
+      "mobile_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T8.4.1: Social feed app",
+          "T8.4.2: In-app chat",
+          "T8.4.3: Tournament features",
+          "T8.4.4: Live scoring"
+        ],
+        "deliverables": [
+          "Social app features",
+          "Tournament participation"
+        ]
+      },
+      "devops_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T8.5.1: Real-time infrastructure",
+          "T8.5.2: WebSocket setup",
+          "T8.5.3: Scaling optimization"
+        ],
+        "deliverables": [
+          "Real-time infrastructure",
+          "Optimized systems"
+        ]
+      },
+      "qa_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T8.6.1: Social feature testing",
+          "T8.6.2: Messaging testing",
+          "T8.6.3: Tournament testing"
+        ],
+        "deliverables": [
+          "Test results",
+          "Quality certification"
+        ]
+      },
+      "product_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T8.7.1: Community engagement",
+          "T8.7.2: Tournament planning",
+          "T8.7.3: User feedback"
+        ],
+        "deliverables": [
+          "Engagement metrics",
+          "Tournament strategy"
+        ]
+      },
+      "design_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T8.8.1: Social UI design",
+          "T8.8.2: Tournament UX",
+          "T8.8.3: User research"
+        ],
+        "deliverables": [
+          "Social designs",
+          "Research insights"
+        ]
+      },
+      "business_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T8.9.1: Community management",
+          "T8.9.2: Event planning",
+          "T8.9.3: Growth tracking"
+        ],
+        "deliverables": [
+          "Community programs",
+          "Event calendar"
+        ]
+      },
+      "monthly_cost": 114620000,
+      "completion_percentage": 0
+    },
+    {
+      "month": "2026-09",
+      "month_name": "September",
+      "phase": "P3 - Tournament & Leaderboards",
+      "sprint": "Sprint 17-18",
+      "total_planned_hours": 512,
+      "total_actual_hours": 0,
+      "backend_team": {
+        "planned_hours": 192,
+        "actual_hours": 0,
+        "tasks": [
+          "T9.1.1: Multiple tournament formats",
+          "T9.1.2: Leaderboard system",
+          "T9.1.3: Prize & reward system",
+          "T9.1.4: Live streaming integration prep"
+        ],
+        "deliverables": [
+          "Advanced tournament system",
+          "Leaderboards",
+          "Rewards system"
+        ]
+      },
+      "frontend_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T9.3.1: Tournament format UI",
+          "T9.3.2: Leaderboard displays",
+          "T9.3.3: Prize management UI"
+        ],
+        "deliverables": [
+          "Tournament UI",
+          "Leaderboard views"
+        ]
+      },
+      "mobile_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T9.4.1: Tournament registration",
+          "T9.4.2: Leaderboard views",
+          "T9.4.3: Live updates",
+          "T9.4.4: Prize tracking"
+        ],
+        "deliverables": [
+          "Tournament app features",
+          "Leaderboard integration"
+        ]
+      },
+      "devops_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T9.5.1: Live data infrastructure",
+          "T9.5.2: Performance optimization",
+          "T9.5.3: Scalability prep"
+        ],
+        "deliverables": [
+          "Live data system",
+          "Optimized infrastructure"
+        ]
+      },
+      "qa_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T9.6.1: Tournament testing",
+          "T9.6.2: Load testing",
+          "T9.6.3: Security testing"
+        ],
+        "deliverables": [
+          "Test results",
+          "Security certification"
+        ]
+      },
+      "product_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T9.7.1: Tournament strategy",
+          "T9.7.2: Competitive analysis",
+          "T9.7.3: Feature optimization"
+        ],
+        "deliverables": [
+          "Tournament roadmap",
+          "Competitive report"
+        ]
+      },
+      "design_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T9.8.1: Tournament UX",
+          "T9.8.2: Gamification design",
+          "T9.8.3: User testing"
+        ],
+        "deliverables": [
+          "Tournament designs",
+          "UX improvements"
+        ]
+      },
+      "business_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T9.9.1: Tournament partnerships",
+          "T9.9.2: Sponsor coordination",
+          "T9.9.3: Event management"
+        ],
+        "deliverables": [
+          "Partnership agreements",
+          "Event calendar"
+        ]
+      },
+      "monthly_cost": 114620000,
+      "completion_percentage": 0
+    },
+    {
+      "month": "2026-10",
+      "month_name": "October",
+      "phase": "P3 - White-label Solution",
+      "sprint": "Sprint 19-20",
+      "total_planned_hours": 512,
+      "total_actual_hours": 0,
+      "backend_team": {
+        "planned_hours": 192,
+        "actual_hours": 0,
+        "tasks": [
+          "T10.1.1: White-label architecture",
+          "T10.1.2: Multi-tenant system",
+          "T10.1.3: Custom branding backend",
+          "T10.1.4: Custom domain support",
+          "T10.1.5: Feature toggle system"
+        ],
+        "deliverables": [
+          "White-label platform",
+          "Multi-tenancy",
+          "Custom features"
+        ]
+      },
+      "frontend_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T10.3.1: White-label admin UI",
+          "T10.3.2: Branding customization UI",
+          "T10.3.3: Theme builder",
+          "T10.3.4: Feature management UI"
+        ],
+        "deliverables": [
+          "White-label UI",
+          "Customization tools"
+        ]
+      },
+      "mobile_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T10.4.1: Dynamic branding",
+          "T10.4.2: Custom theme support",
+          "T10.4.3: Feature flags"
+        ],
+        "deliverables": [
+          "Customizable app",
+          "Dynamic theming"
+        ]
+      },
+      "devops_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T10.5.1: Multi-tenant infrastructure",
+          "T10.5.2: Isolation & security",
+          "T10.5.3: Custom domain routing"
+        ],
+        "deliverables": [
+          "Multi-tenant system",
+          "Secure isolation"
+        ]
+      },
+      "qa_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T10.6.1: White-label testing",
+          "T10.6.2: Multi-tenant testing",
+          "T10.6.3: Security audit"
+        ],
+        "deliverables": [
+          "Test certification",
+          "Security approval"
+        ]
+      },
+      "product_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T10.7.1: Enterprise strategy",
+          "T10.7.2: Pricing model",
+          "T10.7.3: Sales enablement"
+        ],
+        "deliverables": [
+          "Enterprise plan",
+          "Pricing strategy"
+        ]
+      },
+      "design_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T10.8.1: White-label templates",
+          "T10.8.2: Branding guidelines",
+          "T10.8.3: Theme library"
+        ],
+        "deliverables": [
+          "Design templates",
+          "Brand guidelines"
+        ]
+      },
+      "business_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T10.9.1: Enterprise sales",
+          "T10.9.2: Custom onboarding",
+          "T10.9.3: Account management"
+        ],
+        "deliverables": [
+          "Enterprise pipeline",
+          "Onboarding programs"
+        ]
+      },
+      "monthly_cost": 114620000,
+      "completion_percentage": 0
+    },
+    {
+      "month": "2026-11",
+      "month_name": "November",
+      "phase": "P3 - API Platform",
+      "sprint": "Sprint 21-22",
+      "total_planned_hours": 512,
+      "total_actual_hours": 0,
+      "backend_team": {
+        "planned_hours": 192,
+        "actual_hours": 0,
+        "tasks": [
+          "T11.1.1: Public API development",
+          "T11.1.2: API authentication (OAuth2)",
+          "T11.1.3: Rate limiting",
+          "T11.1.4: Webhook system",
+          "T11.1.5: API versioning",
+          "T11.2.1: Third-party integrations",
+          "T11.2.2: Integration marketplace prep"
+        ],
+        "deliverables": [
+          "Public API",
+          "Webhook system",
+          "Integration platform"
+        ]
+      },
+      "frontend_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T11.3.1: API documentation portal",
+          "T11.3.2: Developer console",
+          "T11.3.3: Integration management UI",
+          "T11.3.4: API key management"
+        ],
+        "deliverables": [
+          "Developer portal",
+          "API documentation",
+          "Integration UI"
+        ]
+      },
+      "mobile_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T11.4.1: Third-party integration support",
+          "T11.4.2: SDK improvements",
+          "T11.4.3: Performance optimization"
+        ],
+        "deliverables": [
+          "Integration support",
+          "Optimized app"
+        ]
+      },
+      "devops_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T11.5.1: API gateway setup",
+          "T11.5.2: Rate limiting infrastructure",
+          "T11.5.3: API monitoring"
+        ],
+        "deliverables": [
+          "API gateway",
+          "Monitoring system"
+        ]
+      },
+      "qa_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T11.6.1: API testing suite",
+          "T11.6.2: Integration testing",
+          "T11.6.3: Security testing"
+        ],
+        "deliverables": [
+          "API test suite",
+          "Security certification"
+        ]
+      },
+      "product_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T11.7.1: API strategy",
+          "T11.7.2: Partner program",
+          "T11.7.3: Developer relations"
+        ],
+        "deliverables": [
+          "API roadmap",
+          "Partner program"
+        ]
+      },
+      "design_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T11.8.1: Developer portal design",
+          "T11.8.2: Documentation design",
+          "T11.8.3: Integration UX"
+        ],
+        "deliverables": [
+          "Portal design",
+          "Documentation UI"
+        ]
+      },
+      "business_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T11.9.1: Partnership development",
+          "T11.9.2: Integration partnerships",
+          "T11.9.3: Developer community"
+        ],
+        "deliverables": [
+          "Partnership pipeline",
+          "Developer community"
+        ]
+      },
+      "monthly_cost": 114620000,
+      "completion_percentage": 0
+    },
+    {
+      "month": "2026-12",
+      "month_name": "December",
+      "phase": "P3 - Scale & Regional Expansion",
+      "sprint": "Sprint 23-24",
+      "total_planned_hours": 512,
+      "total_actual_hours": 0,
+      "backend_team": {
+        "planned_hours": 192,
+        "actual_hours": 0,
+        "tasks": [
+          "T12.1.1: Multi-region support",
+          "T12.1.2: Localization backend",
+          "T12.1.3: Multi-currency support",
+          "T12.1.4: Regional payment gateways",
+          "T12.1.5: Performance optimization",
+          "T12.1.6: Year-end optimization"
+        ],
+        "deliverables": [
+          "Multi-region platform",
+          "Localization system",
+          "Regional integrations"
+        ]
+      },
+      "frontend_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T12.3.1: Localization UI",
+          "T12.3.2: Multi-currency UI",
+          "T12.3.3: Regional features",
+          "T12.3.4: Year-end polish"
+        ],
+        "deliverables": [
+          "Localized UI",
+          "Regional features",
+          "Polished platform"
+        ]
+      },
+      "mobile_team": {
+        "planned_hours": 128,
+        "actual_hours": 0,
+        "tasks": [
+          "T12.4.1: Multi-language support",
+          "T12.4.2: Regional features",
+          "T12.4.3: Performance optimization",
+          "T12.4.4: Year-end updates"
+        ],
+        "deliverables": [
+          "Localized app",
+          "Regional support",
+          "Optimized performance"
+        ]
+      },
+      "devops_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T12.5.1: Multi-region deployment",
+          "T12.5.2: Global CDN",
+          "T12.5.3: Disaster recovery",
+          "T12.5.4: Year-end maintenance"
+        ],
+        "deliverables": [
+          "Global infrastructure",
+          "DR system",
+          "Stable platform"
+        ]
+      },
+      "qa_team": {
+        "planned_hours": 32,
+        "actual_hours": 0,
+        "tasks": [
+          "T12.6.1: Regional testing",
+          "T12.6.2: Localization testing",
+          "T12.6.3: Final regression",
+          "T12.6.4: Year-end certification"
+        ],
+        "deliverables": [
+          "Test certification",
+          "Quality approval",
+          "Year-end report"
+        ]
+      },
+      "product_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T12.7.1: Regional strategy",
+          "T12.7.2: 2027 roadmap",
+          "T12.7.3: Year-end review",
+          "T12.7.4: Success metrics"
+        ],
+        "deliverables": [
+          "Expansion plan",
+          "2027 roadmap",
+          "Year-end report"
+        ]
+      },
+      "design_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T12.8.1: Regional design adaptation",
+          "T12.8.2: Cultural localization",
+          "T12.8.3: Year-end review"
+        ],
+        "deliverables": [
+          "Regional designs",
+          "Localized assets",
+          "Design review"
+        ]
+      },
+      "business_team": {
+        "planned_hours": 0,
+        "actual_hours": 0,
+        "tasks": [
+          "T12.9.1: Regional market entry",
+          "T12.9.2: Partnership expansion",
+          "T12.9.3: Year-end review",
+          "T12.9.4: 2027 planning"
+        ],
+        "deliverables": [
+          "Market entry plan",
+          "Expansion report",
+          "2027 strategy",
+          "TARGET: 150 VENUES"
+        ]
+      },
+      "monthly_cost": 114620000,
+      "completion_percentage": 0,
+      "milestone": "Year-End Review - Target 150 Venues & Regional Expansion Pilot"
+    }
+  ],
+
+  "sprint_breakdown": {
+    "sprint_duration_weeks": 2,
+    "total_sprints": 24,
+    "sprints_per_phase": {
+      "Phase 1": 6,
+      "Phase 2": 6,
+      "Phase 3": 12
+    },
+    "sprint_capacity_points_total": 235,
+    "velocity_tracking": {
+      "target_velocity": 235,
+      "buffer": "20%",
+      "minimum_velocity": 188
+    }
+  },
+
+  "cost_breakdown": {
+    "monthly_burn_rate": 114620000,
+    "quarterly_burn_rate": 343860000,
+    "annual_budget": 1375440000,
+    "by_phase": [
+      {
+        "phase": "Phase 1: MVP",
+        "duration_months": 3,
+        "total_cost": 343860000,
+        "cost_per_month": 114620000,
+        "breakdown": {
+          "backend_team": 78300000,
+          "frontend_team": 36520000,
+          "mobile_team": 39360000,
+          "devops_team": 8800000,
+          "qa_team": 7700000,
+          "product_team": 13200000,
+          "design_team": 8800000,
+          "business_team": 9900000
+        }
+      },
+      {
+        "phase": "Phase 2: Full Version 1.0",
+        "duration_months": 3,
+        "total_cost": 343860000,
+        "cost_per_month": 114620000,
+        "breakdown": {
+          "backend_team": 78300000,
+          "frontend_team": 36520000,
+          "mobile_team": 39360000,
+          "devops_team": 8800000,
+          "qa_team": 7700000,
+          "product_team": 13200000,
+          "design_team": 8800000,
+          "business_team": 9900000
+        }
+      },
+      {
+        "phase": "Phase 3: Growth & Expansion",
+        "duration_months": 6,
+        "total_cost": 687720000,
+        "cost_per_month": 114620000,
+        "breakdown": {
+          "backend_team": 156600000,
+          "frontend_team": 73040000,
+          "mobile_team": 78720000,
+          "devops_team": 17600000,
+          "qa_team": 15400000,
+          "product_team": 26400000,
+          "design_team": 17600000,
+          "business_team": 19800000
+        }
+      }
+    ],
+    "total_cost_by_role": {
+      "backend_development": 313200000,
+      "frontend_development": 146080000,
+      "mobile_development": 157440000,
+      "devops": 35200000,
+      "qa": 30800000,
+      "product_management": 52800000,
+      "ui_ux_design": 35200000,
+      "business_analysis": 39600000
+    },
+    "cost_per_deliverable": {
+      "mvp_launch": 343860000,
+      "version_1_0": 343860000,
+      "growth_features": 687720000
+    }
+  },
+
+  "risk_management": {
+    "resource_risks": [
+      {
+        "risk": "Key developer unavailability",
+        "probability": "Medium",
+        "impact": "High",
+        "mitigation": "Cross-training, documentation, backup resources"
+      },
+      {
+        "risk": "Scope creep affecting timeline",
+        "probability": "High",
+        "impact": "Medium",
+        "mitigation": "Strict change control, prioritization framework"
+      },
+      {
+        "risk": "Budget overrun",
+        "probability": "Medium",
+        "impact": "High",
+        "mitigation": "Monthly burn rate monitoring, 20% buffer"
+      },
+      {
+        "risk": "Technical debt accumulation",
+        "probability": "Medium",
+        "impact": "Medium",
+        "mitigation": "Dedicated refactoring sprints, code review process"
+      }
+    ],
+    "contingency_plan": {
+      "budget_buffer": "20%",
+      "resource_backup": "Contract developers on standby",
+      "timeline_buffer": "2 weeks per phase"
+    }
+  },
+
+  "success_metrics": {
+    "delivery_metrics": {
+      "sprint_velocity": "Target 235 points/sprint",
+      "on_time_delivery": "≥90%",
+      "bug_escape_rate": "<5%",
+      "code_review_coverage": "100%"
+    },
+    "quality_metrics": {
+      "code_coverage": "≥80%",
+      "technical_debt_ratio": "<5%",
+      "performance_benchmarks": "API <200ms, UI <3s load"
+    },
+    "team_metrics": {
+      "team_satisfaction": "≥4/5",
+      "retention_rate": "≥90%",
+      "knowledge_sharing": "Weekly tech talks"
+    }
+  },
+
+  "communication_plan": {
+    "daily": {
+      "standup": "15 min team sync",
+      "time": "9:00 AM",
+      "platform": "Slack/Teams"
+    },
+    "weekly": {
+      "sprint_review": "1 hour demo & retrospective",
+      "tech_sync": "30 min technical discussion",
+      "stakeholder_update": "30 min progress report"
+    },
+    "biweekly": {
+      "sprint_planning": "2 hours",
+      "backlog_grooming": "1 hour"
+    },
+    "monthly": {
+      "all_hands": "1 hour company update",
+      "metrics_review": "30 min KPI review"
+    }
+  }
+}

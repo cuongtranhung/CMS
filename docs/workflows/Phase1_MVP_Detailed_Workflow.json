@@ -1,0 +1,1912 @@
+{
+  "phase": "Phase 1: MVP",
+  "duration": "3 months (Q1 2026)",
+  "timeline": "January 2026 - March 2026",
+  "objective": "Launch MVP with 10 pilot venues, achieving 30M VND MRR",
+  "team_allocation": {
+    "backend": {
+      "count": 2,
+      "members": ["Senior Backend Dev", "Mid Backend Dev"],
+      "tech_stack": ["ASP.NET Core", "PostgreSQL", "Redis", "JWT"]
+    },
+    "frontend": {
+      "count": 2,
+      "members": ["Senior Frontend Dev", "Mid Frontend Dev"],
+      "tech_stack": ["React", "TypeScript", "Tailwind CSS", "Zustand"]
+    },
+    "mobile": {
+      "count": 2,
+      "members": ["Senior Mobile Dev", "Mid Mobile Dev"],
+      "tech_stack": ["React Native", "TypeScript", "Expo"]
+    },
+    "devops": {
+      "count": 1,
+      "members": ["DevOps Engineer"],
+      "tech_stack": ["AWS", "Docker", "GitHub Actions", "Terraform"]
+    },
+    "qa": {
+      "count": 1,
+      "members": ["QA Engineer"],
+      "tech_stack": ["Jest", "Playwright", "Postman", "K6"]
+    },
+    "design": {
+      "count": 1,
+      "members": ["UI/UX Designer"],
+      "tech_stack": ["Figma", "Design System"]
+    }
+  },
+  "sprints": [
+    {
+      "sprint_number": 1,
+      "name": "Sprint 1: Foundation & Infrastructure",
+      "duration": "Week 1-2",
+      "dates": "Jan 1-14, 2026",
+      "focus": "Project setup, infrastructure, and core backend foundation",
+      "sprint_goals": [
+        "Complete project setup and development environment",
+        "Deploy CI/CD pipeline",
+        "Design and implement database schema",
+        "Build core authentication system"
+      ],
+      "epics": [
+        {
+          "epic_id": "E1.1",
+          "epic_name": "Project Setup & Infrastructure",
+          "description": "Set up development environment, repository, CI/CD pipeline, and cloud infrastructure",
+          "business_value": "Foundation for all development work",
+          "stories": [
+            {
+              "story_id": "US1.1.1",
+              "title": "Repository Setup and Branching Strategy",
+              "description": "As a Developer, I want a well-organized repository with clear branching strategy so that the team can collaborate efficiently",
+              "acceptance_criteria": [
+                "GitHub repository created with monorepo structure",
+                "Branch protection rules configured (main, develop, feature/*)",
+                "README.md with setup instructions",
+                "CONTRIBUTING.md with git workflow",
+                ".gitignore configured for all platforms",
+                "Code owners file (CODEOWNERS) defined"
+              ],
+              "story_points": 3,
+              "priority": "Critical",
+              "dependencies": [],
+              "assigned_to": "DevOps Engineer",
+              "technical_notes": {
+                "repo_structure": "/backend, /frontend, /mobile, /docs, /infrastructure",
+                "branching": "GitFlow with main, develop, feature/*, release/*, hotfix/*"
+              }
+            },
+            {
+              "story_id": "US1.1.2",
+              "title": "CI/CD Pipeline Setup",
+              "description": "As a Developer, I want automated CI/CD pipeline so that code is automatically tested and deployed",
+              "acceptance_criteria": [
+                "GitHub Actions workflows configured for backend, frontend, mobile",
+                "Automated testing on PR creation",
+                "Automated build on merge to develop",
+                "Automated deployment to staging environment",
+                "Build status badges in README",
+                "Slack notifications for build status"
+              ],
+              "story_points": 8,
+              "priority": "Critical",
+              "dependencies": ["US1.1.1"],
+              "assigned_to": "DevOps Engineer",
+              "technical_notes": {
+                "workflows": [".github/workflows/backend.yml", ".github/workflows/frontend.yml", ".github/workflows/mobile.yml"],
+                "environments": ["development", "staging", "production"]
+              }
+            },
+            {
+              "story_id": "US1.1.3",
+              "title": "Development Environment Setup",
+              "description": "As a Developer, I want a consistent development environment so that everyone can start coding quickly",
+              "acceptance_criteria": [
+                "Docker Compose for local development (PostgreSQL, Redis)",
+                "Environment variables template (.env.example)",
+                "Setup scripts for Windows, macOS, Linux",
+                "Database seeding scripts with sample data",
+                "Development documentation updated",
+                "All developers can run locally within 30 minutes"
+              ],
+              "story_points": 5,
+              "priority": "High",
+              "dependencies": ["US1.1.1"],
+              "assigned_to": "DevOps Engineer",
+              "technical_notes": {
+                "docker_services": ["postgres:15", "redis:7", "pgadmin"],
+                "sample_data": "2 venues, 10 courts, 5 users, 20 bookings"
+              }
+            },
+            {
+              "story_id": "US1.1.4",
+              "title": "AWS Infrastructure Setup",
+              "description": "As a DevOps Engineer, I want cloud infrastructure provisioned so that applications can be deployed",
+              "acceptance_criteria": [
+                "VPC with public and private subnets configured",
+                "RDS PostgreSQL instance (t3.micro for staging)",
+                "ElastiCache Redis instance (cache.t3.micro)",
+                "S3 buckets for static assets and backups",
+                "CloudFront CDN configured",
+                "IAM roles and policies defined",
+                "Infrastructure as Code (Terraform) committed"
+              ],
+              "story_points": 8,
+              "priority": "Critical",
+              "dependencies": ["US1.1.1"],
+              "assigned_to": "DevOps Engineer",
+              "technical_notes": {
+                "region": "ap-southeast-1 (Singapore)",
+                "terraform_modules": ["vpc", "rds", "elasticache", "s3", "cloudfront"],
+                "cost_estimate": "~$150/month for staging"
+              }
+            }
+          ]
+        },
+        {
+          "epic_id": "E1.2",
+          "epic_name": "Database Schema Design",
+          "description": "Design and implement comprehensive database schema for all core entities",
+          "business_value": "Data foundation for entire application",
+          "stories": [
+            {
+              "story_id": "US1.2.1",
+              "title": "Core Database Schema Design",
+              "description": "As a Backend Developer, I want a well-designed database schema so that data is efficiently stored and queried",
+              "acceptance_criteria": [
+                "ER diagram created and reviewed",
+                "All tables defined with proper relationships",
+                "Indexes created for performance",
+                "Migration scripts created (Entity Framework)",
+                "Database documentation in /docs/database",
+                "Schema supports multi-tenancy (venue isolation)"
+              ],
+              "story_points": 8,
+              "priority": "Critical",
+              "dependencies": ["US1.1.3"],
+              "assigned_to": "Senior Backend Dev",
+              "technical_notes": {
+                "core_tables": [
+                  "Users", "Venues", "Courts", "Bookings", "Payments", "Memberships",
+                  "Packages", "Transactions", "Settings", "AuditLogs"
+                ],
+                "migrations": "EF Core Code-First approach",
+                "indexes": "Composite indexes on (venue_id, date, court_id)"
+              }
+            },
+            {
+              "story_id": "US1.2.2",
+              "title": "Seed Data for Development",
+              "description": "As a Developer, I want realistic seed data so that I can develop and test features",
+              "acceptance_criteria": [
+                "Seed script creates 5 sample venues (Hanoi + HCM)",
+                "Each venue has 5-10 courts with different types",
+                "50+ sample users (customers, staff, admins)",
+                "100+ sample bookings (past, current, future)",
+                "Sample membership packages and transactions",
+                "Seed data reflects Vietnamese context (names, addresses, phone)"
+              ],
+              "story_points": 3,
+              "priority": "Medium",
+              "dependencies": ["US1.2.1"],
+              "assigned_to": "Mid Backend Dev",
+              "technical_notes": {
+                "libraries": "Bogus for fake data generation",
+                "vietnamese_data": "Use Vietnamese names, Hanoi/HCM addresses, VN phone format"
+              }
+            }
+          ]
+        },
+        {
+          "epic_id": "E1.3",
+          "epic_name": "Core Backend API - Authentication",
+          "description": "Implement secure authentication and authorization system",
+          "business_value": "Security foundation for all API access",
+          "stories": [
+            {
+              "story_id": "US1.3.1",
+              "title": "User Registration API",
+              "description": "As a User, I want to register an account so that I can use the system",
+              "acceptance_criteria": [
+                "POST /api/auth/register endpoint",
+                "Email validation (unique, format)",
+                "Password validation (min 8 chars, complexity)",
+                "Phone number validation (Vietnamese format)",
+                "Email verification flow (send verification code)",
+                "Rate limiting (5 requests per 15 minutes per IP)",
+                "Returns JWT token upon successful registration"
+              ],
+              "story_points": 5,
+              "priority": "Critical",
+              "dependencies": ["US1.2.1"],
+              "assigned_to": "Senior Backend Dev",
+              "technical_notes": {
+                "validation": "FluentValidation library",
+                "password_hash": "BCrypt with salt rounds = 12",
+                "jwt_expiry": "Access token: 15m, Refresh token: 7d",
+                "email_service": "SendGrid (free tier initially)"
+              }
+            },
+            {
+              "story_id": "US1.3.2",
+              "title": "User Login API",
+              "description": "As a User, I want to login to my account so that I can access the system",
+              "acceptance_criteria": [
+                "POST /api/auth/login endpoint",
+                "Login with email or phone number",
+                "Password verification",
+                "Returns access token and refresh token",
+                "Login attempt tracking (max 5 failed attempts, 15 min lockout)",
+                "Audit log for login events",
+                "Support for 'Remember me' functionality"
+              ],
+              "story_points": 5,
+              "priority": "Critical",
+              "dependencies": ["US1.3.1"],
+              "assigned_to": "Senior Backend Dev",
+              "technical_notes": {
+                "lockout_strategy": "Redis cache for attempt tracking",
+                "jwt_claims": "user_id, email, roles, venue_id (for staff)",
+                "refresh_token": "Store in database with expiry"
+              }
+            },
+            {
+              "story_id": "US1.3.3",
+              "title": "JWT Token Management",
+              "description": "As a System, I want secure token management so that API access is properly controlled",
+              "acceptance_criteria": [
+                "POST /api/auth/refresh-token endpoint",
+                "POST /api/auth/logout endpoint (blacklist token)",
+                "Token validation middleware",
+                "Role-based authorization attributes [Authorize(Roles = \"Admin\")]",
+                "Token blacklist using Redis",
+                "Automatic token cleanup job"
+              ],
+              "story_points": 5,
+              "priority": "High",
+              "dependencies": ["US1.3.2"],
+              "assigned_to": "Senior Backend Dev",
+              "technical_notes": {
+                "jwt_library": "Microsoft.AspNetCore.Authentication.JwtBearer",
+                "roles": ["SuperAdmin", "VenueOwner", "VenueStaff", "Customer"],
+                "redis_ttl": "Match token expiry time"
+              }
+            },
+            {
+              "story_id": "US1.3.4",
+              "title": "Password Reset Flow",
+              "description": "As a User, I want to reset my password if I forget it",
+              "acceptance_criteria": [
+                "POST /api/auth/forgot-password endpoint (send reset code)",
+                "POST /api/auth/verify-reset-code endpoint",
+                "POST /api/auth/reset-password endpoint",
+                "6-digit reset code sent via email/SMS",
+                "Code expires after 15 minutes",
+                "Rate limiting on forgot password requests",
+                "Password history (can't reuse last 3 passwords)"
+              ],
+              "story_points": 5,
+              "priority": "Medium",
+              "dependencies": ["US1.3.2"],
+              "assigned_to": "Mid Backend Dev",
+              "technical_notes": {
+                "code_generation": "Cryptographically secure random 6-digit",
+                "storage": "Redis with 15-minute TTL",
+                "notification": "Email (primary), SMS (backup)"
+              }
+            }
+          ]
+        },
+        {
+          "epic_id": "E1.4",
+          "epic_name": "Core Backend API - Venue & Court Management",
+          "description": "CRUD operations for venues and courts",
+          "business_value": "Foundation for booking system",
+          "stories": [
+            {
+              "story_id": "US1.4.1",
+              "title": "Venue Management API",
+              "description": "As a Venue Owner, I want to manage my venue information so that customers can find and book",
+              "acceptance_criteria": [
+                "GET /api/venues (list all, public)",
+                "GET /api/venues/{id} (single venue details)",
+                "POST /api/venues (create - VenueOwner only)",
+                "PUT /api/venues/{id} (update - VenueOwner only)",
+                "DELETE /api/venues/{id} (soft delete - SuperAdmin only)",
+                "Venue includes: name, address, coordinates, amenities, images, hours",
+                "Multi-language support (vi, en) for name and description",
+                "Search and filter by location, sport type, amenities"
+              ],
+              "story_points": 8,
+              "priority": "Critical",
+              "dependencies": ["US1.3.3"],
+              "assigned_to": "Senior Backend Dev",
+              "technical_notes": {
+                "multi_tenancy": "Each venue is isolated tenant",
+                "images": "S3 upload, CloudFront delivery",
+                "geolocation": "PostGIS for location-based queries",
+                "search": "Full-text search on name, address (PostgreSQL)"
+              }
+            },
+            {
+              "story_id": "US1.4.2",
+              "title": "Court Management API",
+              "description": "As a Venue Owner, I want to manage courts so that customers can book specific courts",
+              "acceptance_criteria": [
+                "GET /api/venues/{venueId}/courts (list courts for venue)",
+                "GET /api/courts/{id} (single court details)",
+                "POST /api/courts (create - VenueOwner/VenueStaff)",
+                "PUT /api/courts/{id} (update - VenueOwner/VenueStaff)",
+                "DELETE /api/courts/{id} (soft delete - VenueOwner)",
+                "Court includes: name, type, surface, hourly_rate, images, is_active",
+                "Support court types: Badminton, Tennis, Football (5v5, 7v7), Basketball",
+                "Bulk operations (activate/deactivate multiple courts)"
+              ],
+              "story_points": 5,
+              "priority": "Critical",
+              "dependencies": ["US1.4.1"],
+              "assigned_to": "Mid Backend Dev",
+              "technical_notes": {
+                "court_types": "Enum: Badminton, Tennis, Football5, Football7, Basketball",
+                "pricing": "Hourly rate, different rates for peak/off-peak",
+                "validation": "Court must belong to venue"
+              }
+            },
+            {
+              "story_id": "US1.4.3",
+              "title": "Operating Hours & Pricing Rules",
+              "description": "As a Venue Owner, I want to set operating hours and pricing rules so that booking is properly controlled",
+              "acceptance_criteria": [
+                "Operating hours per day of week",
+                "Peak hours definition (e.g., 6-9 PM weekdays, weekends)",
+                "Different pricing for peak/off-peak hours",
+                "Holiday pricing rules",
+                "Special pricing for specific date ranges",
+                "Validation: bookings only allowed during operating hours"
+              ],
+              "story_points": 5,
+              "priority": "High",
+              "dependencies": ["US1.4.2"],
+              "assigned_to": "Mid Backend Dev",
+              "technical_notes": {
+                "pricing_model": "Time-based pricing with rules engine",
+                "holidays": "Vietnamese public holidays hardcoded + custom dates",
+                "validation": "Check operating hours before booking creation"
+              }
+            }
+          ]
+        }
+      ],
+      "deliverables": [
+        "✅ GitHub repository with CI/CD pipeline",
+        "✅ AWS infrastructure provisioned (staging environment)",
+        "✅ Database schema designed and migrated",
+        "✅ Authentication API (register, login, JWT, password reset)",
+        "✅ Venue & Court Management API",
+        "✅ API documentation (Swagger)",
+        "✅ Development environment setup guide"
+      ],
+      "milestones": [
+        {
+          "name": "Infrastructure Complete",
+          "date": "Jan 7, 2026",
+          "criteria": "All developers can run locally, CI/CD pipeline working"
+        },
+        {
+          "name": "Sprint 1 Review",
+          "date": "Jan 14, 2026",
+          "criteria": "Demo authentication and venue management APIs"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "AWS infrastructure delays",
+          "mitigation": "Start with local PostgreSQL, migrate to RDS later",
+          "severity": "Medium"
+        },
+        {
+          "risk": "Database schema changes mid-sprint",
+          "mitigation": "Thorough ER diagram review before implementation",
+          "severity": "Low"
+        }
+      ]
+    },
+    {
+      "sprint_number": 2,
+      "name": "Sprint 2: Booking System Core",
+      "duration": "Week 3-4",
+      "dates": "Jan 15-28, 2026",
+      "focus": "Real-time booking system with conflict detection and pricing",
+      "sprint_goals": [
+        "Implement real-time availability checking",
+        "Build booking creation and management",
+        "Implement conflict detection and validation",
+        "Dynamic pricing calculation"
+      ],
+      "epics": [
+        {
+          "epic_id": "E2.1",
+          "epic_name": "Booking System Core",
+          "description": "Core booking functionality with real-time availability and conflict detection",
+          "business_value": "Enable customers to book courts online",
+          "stories": [
+            {
+              "story_id": "US2.1.1",
+              "title": "Real-time Court Availability API",
+              "description": "As a Customer, I want to see real-time court availability so that I can choose the best time",
+              "acceptance_criteria": [
+                "GET /api/courts/availability endpoint",
+                "Query parameters: venueId, date, courtType (optional)",
+                "Returns available time slots for each court",
+                "Real-time check against existing bookings",
+                "Show availability in 30-minute or 1-hour blocks",
+                "Mark peak/off-peak hours visually",
+                "Cache availability for 1 minute (Redis)"
+              ],
+              "story_points": 8,
+              "priority": "Critical",
+              "dependencies": ["US1.4.2"],
+              "assigned_to": "Senior Backend Dev",
+              "technical_notes": {
+                "algorithm": "Generate time slots, filter out booked periods",
+                "caching": "Redis cache key: availability:{venueId}:{date}, TTL: 60s",
+                "performance": "Query optimization with indexes on (court_id, start_time, end_time)"
+              }
+            },
+            {
+              "story_id": "US2.1.2",
+              "title": "Booking Creation API",
+              "description": "As a Customer, I want to create a booking so that I can reserve a court",
+              "acceptance_criteria": [
+                "POST /api/bookings endpoint",
+                "Required: courtId, date, startTime, endTime, customerInfo",
+                "Validate time slot availability (atomic check)",
+                "Calculate total price based on duration and pricing rules",
+                "Support recurring bookings (daily, weekly for X weeks)",
+                "Send confirmation email/SMS",
+                "Booking status: Pending → Confirmed (after payment)",
+                "Pessimistic locking to prevent double-booking"
+              ],
+              "story_points": 8,
+              "priority": "Critical",
+              "dependencies": ["US2.1.1"],
+              "assigned_to": "Senior Backend Dev",
+              "technical_notes": {
+                "locking": "Database row-level locking or distributed lock (Redis)",
+                "validation": "Check operating hours, court availability, pricing",
+                "recurring": "Create multiple booking records with is_recurring flag",
+                "notification": "Queue email/SMS jobs (background worker)"
+              }
+            },
+            {
+              "story_id": "US2.1.3",
+              "title": "Booking Conflict Detection",
+              "description": "As a System, I want to prevent double-booking so that no conflicts occur",
+              "acceptance_criteria": [
+                "Validate no overlapping bookings for same court",
+                "Check for buffer time if configured (e.g., 15 min between bookings)",
+                "Handle edge cases (same start time, same end time, overlaps)",
+                "Return clear error message on conflict",
+                "Support 'hold' period (15 min to complete payment)",
+                "Auto-release held bookings after timeout"
+              ],
+              "story_points": 5,
+              "priority": "Critical",
+              "dependencies": ["US2.1.2"],
+              "assigned_to": "Senior Backend Dev",
+              "technical_notes": {
+                "conflict_query": "WHERE court_id = ? AND NOT (end_time <= ? OR start_time >= ?)",
+                "hold_mechanism": "Booking status = 'Held', expires_at column, background job cleanup",
+                "buffer_time": "Configurable per venue (default: 0)"
+              }
+            },
+            {
+              "story_id": "US2.1.4",
+              "title": "Dynamic Pricing Calculation",
+              "description": "As a Venue Owner, I want flexible pricing so that I can maximize revenue",
+              "acceptance_criteria": [
+                "Calculate price based on court hourly rate",
+                "Apply peak/off-peak multipliers",
+                "Apply holiday pricing if applicable",
+                "Support promotional discounts (percentage or fixed amount)",
+                "Support membership discounts",
+                "Return detailed price breakdown (base, peak surcharge, discount, total)",
+                "GET /api/bookings/calculate-price endpoint for preview"
+              ],
+              "story_points": 5,
+              "priority": "High",
+              "dependencies": ["US1.4.3"],
+              "assigned_to": "Mid Backend Dev",
+              "technical_notes": {
+                "pricing_service": "Separate PricingService class with rules engine",
+                "rules_order": "Base rate → Peak surcharge → Membership discount → Promo code",
+                "preview": "Calculate without creating booking"
+              }
+            },
+            {
+              "story_id": "US2.1.5",
+              "title": "Booking Management API",
+              "description": "As a User, I want to view and manage my bookings",
+              "acceptance_criteria": [
+                "GET /api/bookings (list user's bookings with filters)",
+                "GET /api/bookings/{id} (single booking details)",
+                "PUT /api/bookings/{id} (update - before 24h of booking time)",
+                "DELETE /api/bookings/{id} (cancel - before 24h with refund)",
+                "Filter by: status, date range, venue, court",
+                "Pagination support (page size: 20)",
+                "Staff can view all bookings for their venue"
+              ],
+              "story_points": 5,
+              "priority": "High",
+              "dependencies": ["US2.1.2"],
+              "assigned_to": "Mid Backend Dev",
+              "technical_notes": {
+                "authorization": "Users see own bookings, staff see venue bookings",
+                "cancellation_policy": "Free cancel >24h, 50% refund 12-24h, no refund <12h",
+                "filters": "LINQ queries with IQueryable"
+              }
+            },
+            {
+              "story_id": "US2.1.6",
+              "title": "Booking Status Workflow",
+              "description": "As a System, I want proper booking status workflow so that booking lifecycle is clear",
+              "acceptance_criteria": [
+                "Status flow: Pending → Confirmed → Completed / Cancelled",
+                "Pending: Created but not paid (15 min timeout)",
+                "Confirmed: Paid successfully",
+                "Completed: Booking time passed",
+                "Cancelled: User or staff cancelled",
+                "No-Show: Customer didn't show up (staff marks)",
+                "Background job to auto-complete past bookings",
+                "Status change triggers notifications"
+              ],
+              "story_points": 3,
+              "priority": "Medium",
+              "dependencies": ["US2.1.2"],
+              "assigned_to": "Mid Backend Dev",
+              "technical_notes": {
+                "state_machine": "Stateless library for state management",
+                "background_job": "Hangfire scheduled job runs every hour",
+                "notifications": "Email on status change to Confirmed, Cancelled"
+              }
+            }
+          ]
+        }
+      ],
+      "deliverables": [
+        "✅ Real-time availability checking API",
+        "✅ Booking creation with conflict detection",
+        "✅ Dynamic pricing engine",
+        "✅ Booking management (view, update, cancel)",
+        "✅ Background jobs for booking lifecycle",
+        "✅ Unit tests for booking logic (>80% coverage)"
+      ],
+      "milestones": [
+        {
+          "name": "Availability API Complete",
+          "date": "Jan 21, 2026",
+          "criteria": "Real-time availability working with caching"
+        },
+        {
+          "name": "Sprint 2 Review",
+          "date": "Jan 28, 2026",
+          "criteria": "Demo end-to-end booking flow (check availability → create booking)"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "Double-booking race conditions",
+          "mitigation": "Use database transactions with row-level locking, extensive testing",
+          "severity": "High"
+        },
+        {
+          "risk": "Pricing calculation complexity",
+          "mitigation": "Start with simple rules, iterate based on pilot feedback",
+          "severity": "Medium"
+        }
+      ]
+    },
+    {
+      "sprint_number": 3,
+      "name": "Sprint 3: Payment Integration & Web Admin Foundation",
+      "duration": "Week 5-6",
+      "dates": "Jan 29 - Feb 11, 2026",
+      "focus": "Payment gateway integration (MoMo, VNPay) and web admin dashboard foundation",
+      "sprint_goals": [
+        "Integrate MoMo and VNPay payment gateways",
+        "Build payment processing workflow",
+        "Create web admin dashboard layout and authentication",
+        "Implement basic booking management UI for staff"
+      ],
+      "epics": [
+        {
+          "epic_id": "E3.1",
+          "epic_name": "Payment Integration",
+          "description": "Integrate Vietnamese payment gateways for online payment",
+          "business_value": "Enable cashless transactions and reduce no-shows",
+          "stories": [
+            {
+              "story_id": "US3.1.1",
+              "title": "MoMo Payment Integration",
+              "description": "As a Customer, I want to pay via MoMo so that I can complete my booking easily",
+              "acceptance_criteria": [
+                "POST /api/payments/momo/create endpoint (create payment request)",
+                "Redirect user to MoMo payment page",
+                "POST /api/payments/momo/callback webhook (IPN)",
+                "POST /api/payments/momo/return endpoint (return URL)",
+                "Verify MoMo signature for security",
+                "Update booking status on successful payment",
+                "Handle payment failures gracefully",
+                "Store transaction details in Payments table",
+                "Support refund API (for cancellations)"
+              ],
+              "story_points": 8,
+              "priority": "Critical",
+              "dependencies": ["US2.1.2"],
+              "assigned_to": "Senior Backend Dev",
+              "technical_notes": {
+                "momo_api": "MoMo API v2.0",
+                "environment": "Sandbox for staging, Production keys for prod",
+                "security": "HMAC SHA256 signature verification",
+                "retry": "Webhook retry mechanism with exponential backoff"
+              }
+            },
+            {
+              "story_id": "US3.1.2",
+              "title": "VNPay Payment Integration",
+              "description": "As a Customer, I want to pay via VNPay so that I have multiple payment options",
+              "acceptance_criteria": [
+                "POST /api/payments/vnpay/create endpoint",
+                "Redirect user to VNPay payment page",
+                "GET /api/payments/vnpay/callback endpoint (IPN)",
+                "GET /api/payments/vnpay/return endpoint (return URL)",
+                "Verify VNPay hash for security",
+                "Same payment flow as MoMo (unified interface)",
+                "Support all VNPay payment methods (cards, QR, banking)",
+                "Refund support via VNPay API"
+              ],
+              "story_points": 8,
+              "priority": "Critical",
+              "dependencies": ["US3.1.1"],
+              "assigned_to": "Senior Backend Dev",
+              "technical_notes": {
+                "vnpay_api": "VNPay API v2.1.0",
+                "hash_algorithm": "HMAC SHA512",
+                "unified_interface": "IPaymentGateway interface for abstraction"
+              }
+            },
+            {
+              "story_id": "US3.1.3",
+              "title": "Payment Processing Workflow",
+              "description": "As a System, I want robust payment workflow so that all payment scenarios are handled",
+              "acceptance_criteria": [
+                "Payment status: Pending → Processing → Success / Failed",
+                "Idempotency: Prevent duplicate payments for same booking",
+                "Timeout handling: Auto-cancel booking if payment not completed in 15 min",
+                "Refund workflow: Full refund on cancellation >24h",
+                "Transaction logging for audit (all API calls, responses)",
+                "Email notification on payment success/failure",
+                "Admin dashboard to view all transactions"
+              ],
+              "story_points": 5,
+              "priority": "High",
+              "dependencies": ["US3.1.2"],
+              "assigned_to": "Mid Backend Dev",
+              "technical_notes": {
+                "idempotency": "Use booking_id + payment_method as unique key",
+                "state_machine": "Payment state machine with rollback logic",
+                "audit": "Store raw request/response in JSON column",
+                "refund_queue": "Background job processes refunds asynchronously"
+              }
+            },
+            {
+              "story_id": "US3.1.4",
+              "title": "Payment Reconciliation System",
+              "description": "As a Finance Staff, I want to reconcile payments so that accounting is accurate",
+              "acceptance_criteria": [
+                "Daily payment summary report (total, success rate, refunds)",
+                "Match internal transactions with gateway reports",
+                "Flag mismatches for investigation",
+                "Export transactions to CSV/Excel",
+                "Support date range filtering",
+                "Background job runs daily reconciliation"
+              ],
+              "story_points": 5,
+              "priority": "Medium",
+              "dependencies": ["US3.1.3"],
+              "assigned_to": "Mid Backend Dev",
+              "technical_notes": {
+                "reconciliation": "Compare transaction amounts and counts",
+                "mismatch_detection": "Flag if difference > 0.01%",
+                "export": "EPPlus library for Excel export"
+              }
+            }
+          ]
+        },
+        {
+          "epic_id": "E3.2",
+          "epic_name": "Web Admin Dashboard Foundation",
+          "description": "Build web admin dashboard for venue staff to manage operations",
+          "business_value": "Enable staff to manage bookings and view reports",
+          "stories": [
+            {
+              "story_id": "US3.2.1",
+              "title": "Admin Dashboard Layout & Navigation",
+              "description": "As a Staff Member, I want a clean dashboard layout so that I can navigate easily",
+              "acceptance_criteria": [
+                "Responsive sidebar navigation (desktop) and hamburger menu (mobile)",
+                "Top bar with user profile, notifications, logout",
+                "Navigation items: Dashboard, Bookings, Courts, Customers, Payments, Reports, Settings",
+                "Breadcrumb navigation",
+                "Loading states and error boundaries",
+                "Support for light/dark theme (toggle)",
+                "Vietnamese language by default, English toggle"
+              ],
+              "story_points": 8,
+              "priority": "High",
+              "dependencies": ["US1.3.3"],
+              "assigned_to": "Senior Frontend Dev",
+              "technical_notes": {
+                "framework": "React + TypeScript",
+                "ui_library": "Tailwind CSS + Headless UI",
+                "state": "Zustand for global state",
+                "routing": "React Router v6",
+                "i18n": "react-i18next"
+              }
+            },
+            {
+              "story_id": "US3.2.2",
+              "title": "Admin Authentication & Authorization",
+              "description": "As a Staff Member, I want to login securely to the admin dashboard",
+              "acceptance_criteria": [
+                "Login page with email/password",
+                "JWT token storage in httpOnly cookie",
+                "Auto-redirect to dashboard on successful login",
+                "Auto-logout on token expiry",
+                "Protected routes (redirect to login if not authenticated)",
+                "Role-based access control (hide menu items based on role)",
+                "Remember me functionality"
+              ],
+              "story_points": 5,
+              "priority": "Critical",
+              "dependencies": ["US3.2.1", "US1.3.2"],
+              "assigned_to": "Senior Frontend Dev",
+              "technical_notes": {
+                "auth_library": "Custom hook useAuth() with Zustand",
+                "token_storage": "httpOnly cookie (more secure than localStorage)",
+                "rbac": "Permission-based component rendering"
+              }
+            },
+            {
+              "story_id": "US3.2.3",
+              "title": "Dashboard Home Page",
+              "description": "As a Staff Member, I want to see key metrics at a glance",
+              "acceptance_criteria": [
+                "Today's bookings count and revenue",
+                "This week's bookings trend (chart)",
+                "Court utilization rate (percentage)",
+                "Top 5 customers (by revenue)",
+                "Upcoming bookings list (next 10)",
+                "Quick actions: Create booking, View all bookings",
+                "Real-time updates (poll every 30 seconds)"
+              ],
+              "story_points": 8,
+              "priority": "High",
+              "dependencies": ["US3.2.2"],
+              "assigned_to": "Senior Frontend Dev",
+              "technical_notes": {
+                "charts": "Recharts library",
+                "polling": "React Query with refetchInterval",
+                "metrics_api": "GET /api/dashboard/metrics"
+              }
+            },
+            {
+              "story_id": "US3.2.4",
+              "title": "Booking Management UI (List & Details)",
+              "description": "As a Staff Member, I want to view and manage bookings efficiently",
+              "acceptance_criteria": [
+                "Bookings list page with table view",
+                "Columns: ID, Customer, Court, Date/Time, Status, Amount, Actions",
+                "Filter by: Status, Date range, Court, Customer name",
+                "Search by customer name, phone, booking ID",
+                "Pagination (20 per page)",
+                "Click row to view booking details modal",
+                "Actions: View, Edit, Cancel, Mark as No-Show",
+                "Export to Excel button"
+              ],
+              "story_points": 8,
+              "priority": "Critical",
+              "dependencies": ["US3.2.3", "US2.1.5"],
+              "assigned_to": "Mid Frontend Dev",
+              "technical_notes": {
+                "table": "TanStack Table (React Table v8)",
+                "filters": "URL query params for shareable filters",
+                "modal": "Headless UI Dialog component",
+                "export": "Client-side Excel export using SheetJS"
+              }
+            },
+            {
+              "story_id": "US3.2.5",
+              "title": "POS Terminal Screen (Quick Booking)",
+              "description": "As a Receptionist, I want a POS screen to quickly create walk-in bookings",
+              "acceptance_criteria": [
+                "Simple, fast UI for quick booking creation",
+                "Select court from visual grid (shows availability)",
+                "Select time slot (default: current time, 1 hour duration)",
+                "Customer info: Quick search existing or create new",
+                "Payment method: Cash, Card, Transfer, Online",
+                "Print receipt option (thermal printer support)",
+                "Keyboard shortcuts for common actions (F1-F12)",
+                "Large touch-friendly buttons for tablet use"
+              ],
+              "story_points": 8,
+              "priority": "High",
+              "dependencies": ["US3.2.4", "US2.1.2"],
+              "assigned_to": "Mid Frontend Dev",
+              "technical_notes": {
+                "layout": "Optimized for 1024x768 tablet screen",
+                "shortcuts": "react-hotkeys-hook library",
+                "print": "window.print() for receipt, thermal printer CSS",
+                "court_grid": "Visual calendar-like grid showing real-time availability"
+              }
+            }
+          ]
+        }
+      ],
+      "deliverables": [
+        "✅ MoMo and VNPay payment integration working",
+        "✅ Payment processing workflow with refunds",
+        "✅ Web admin dashboard with authentication",
+        "✅ Dashboard home page with key metrics",
+        "✅ Booking management UI (list, details, filters)",
+        "✅ POS terminal screen for quick booking"
+      ],
+      "milestones": [
+        {
+          "name": "Payment Integration Complete",
+          "date": "Feb 4, 2026",
+          "criteria": "Both MoMo and VNPay working in sandbox, refunds tested"
+        },
+        {
+          "name": "Sprint 3 Review",
+          "date": "Feb 11, 2026",
+          "criteria": "Demo payment flow and admin dashboard with POS screen"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "Payment gateway API downtime during development",
+          "mitigation": "Use mock servers for development, test with real API only in staging",
+          "severity": "Medium"
+        },
+        {
+          "risk": "POS screen UX complexity",
+          "mitigation": "User testing with pilot venue staff before final implementation",
+          "severity": "Low"
+        }
+      ]
+    },
+    {
+      "sprint_number": 4,
+      "name": "Sprint 4: Mobile App MVP & Web Admin Enhancements",
+      "duration": "Week 7-8",
+      "dates": "Feb 12-25, 2026",
+      "focus": "React Native mobile app MVP for customers and enhance web admin with reports",
+      "sprint_goals": [
+        "Build mobile app authentication and navigation",
+        "Implement venue browsing and court booking flow",
+        "Integrate mobile payment",
+        "Add basic reporting to web admin"
+      ],
+      "epics": [
+        {
+          "epic_id": "E4.1",
+          "epic_name": "Mobile App MVP - Core Features",
+          "description": "Customer-facing mobile app for browsing venues and booking courts",
+          "business_value": "Primary channel for customers to book courts",
+          "stories": [
+            {
+              "story_id": "US4.1.1",
+              "title": "Mobile App Project Setup",
+              "description": "As a Mobile Developer, I want a well-configured React Native project so that development is efficient",
+              "acceptance_criteria": [
+                "Expo managed workflow initialized",
+                "TypeScript configured",
+                "Navigation setup (React Navigation v6)",
+                "State management (Zustand)",
+                "API client with interceptors (Axios)",
+                "Environment variables (.env)",
+                "Folder structure: /screens, /components, /services, /hooks, /utils",
+                "Splash screen and app icon configured"
+              ],
+              "story_points": 5,
+              "priority": "Critical",
+              "dependencies": ["US1.1.1"],
+              "assigned_to": "Senior Mobile Dev",
+              "technical_notes": {
+                "expo_sdk": "SDK 50",
+                "navigation": "Stack + Bottom Tabs + Drawer",
+                "styling": "NativeWind (Tailwind for React Native)",
+                "icon_font": "Expo Vector Icons"
+              }
+            },
+            {
+              "story_id": "US4.1.2",
+              "title": "Mobile Authentication Flow",
+              "description": "As a Customer, I want to login/register via mobile app",
+              "acceptance_criteria": [
+                "Onboarding screens (3 slides explaining app features)",
+                "Login screen (email/phone + password)",
+                "Register screen (full name, email, phone, password)",
+                "OTP verification for phone number",
+                "Forgot password flow",
+                "Biometric login (Face ID, Touch ID) after first login",
+                "Auto-login if valid token exists",
+                "Logout functionality"
+              ],
+              "story_points": 8,
+              "priority": "Critical",
+              "dependencies": ["US4.1.1", "US1.3.2"],
+              "assigned_to": "Senior Mobile Dev",
+              "technical_notes": {
+                "biometric": "expo-local-authentication",
+                "secure_storage": "expo-secure-store for tokens",
+                "otp": "SMS via backend API (integration with SMS gateway)",
+                "onboarding": "AsyncStorage to track first-time user"
+              }
+            },
+            {
+              "story_id": "US4.1.3",
+              "title": "Venue Browsing & Search",
+              "description": "As a Customer, I want to browse and search venues so that I can find courts near me",
+              "acceptance_criteria": [
+                "Home screen with venue list (nearby first, based on location)",
+                "Venue cards showing: image, name, address, rating, distance, sports",
+                "Search bar (by name, address, sport type)",
+                "Filter: Sport type, Distance, Price range, Amenities",
+                "Sort: Distance, Rating, Price (low to high)",
+                "Map view toggle (show venues on map)",
+                "Pull-to-refresh",
+                "Infinite scroll pagination"
+              ],
+              "story_points": 8,
+              "priority": "Critical",
+              "dependencies": ["US4.1.2", "US1.4.1"],
+              "assigned_to": "Senior Mobile Dev",
+              "technical_notes": {
+                "location": "expo-location for GPS",
+                "map": "react-native-maps",
+                "list": "FlatList with optimized rendering",
+                "images": "Lazy loading with expo-image"
+              }
+            },
+            {
+              "story_id": "US4.1.4",
+              "title": "Venue Details & Court Selection",
+              "description": "As a Customer, I want to view venue details and select a court to book",
+              "acceptance_criteria": [
+                "Venue details screen: gallery, description, amenities, hours, location map",
+                "Court list with filters (sport type, availability)",
+                "Court card: name, type, hourly rate, availability indicator",
+                "Tap court to see detailed availability calendar",
+                "Calendar view: date picker + time slot grid",
+                "Time slots color-coded: Available (green), Booked (gray), Peak hours (orange)",
+                "Select multiple time slots for longer duration",
+                "Price preview updates dynamically"
+              ],
+              "story_points": 8,
+              "priority": "Critical",
+              "dependencies": ["US4.1.3", "US2.1.1"],
+              "assigned_to": "Mid Mobile Dev",
+              "technical_notes": {
+                "calendar": "react-native-calendars",
+                "image_gallery": "react-native-image-viewing",
+                "map": "Open Google Maps/Apple Maps for directions",
+                "price_calculation": "Real-time API call to /api/bookings/calculate-price"
+              }
+            },
+            {
+              "story_id": "US4.1.5",
+              "title": "Booking Flow & Payment",
+              "description": "As a Customer, I want to complete booking and payment via mobile app",
+              "acceptance_criteria": [
+                "Booking summary screen: court, date/time, duration, price breakdown",
+                "Customer info confirmation (pre-filled, editable)",
+                "Add notes (optional)",
+                "Select payment method: MoMo, VNPay, Pay at venue",
+                "Terms and conditions checkbox",
+                "Tap 'Confirm & Pay' to proceed",
+                "Redirect to payment gateway (in-app webview)",
+                "Handle payment callback (success, failure)",
+                "Show booking confirmation screen with QR code",
+                "Send confirmation email/SMS"
+              ],
+              "story_points": 8,
+              "priority": "Critical",
+              "dependencies": ["US4.1.4", "US3.1.2"],
+              "assigned_to": "Mid Mobile Dev",
+              "technical_notes": {
+                "webview": "react-native-webview for payment pages",
+                "deep_linking": "Handle payment return URL",
+                "qr_code": "react-native-qrcode-svg for check-in QR",
+                "notification": "Push notification on booking confirmation"
+              }
+            },
+            {
+              "story_id": "US4.1.6",
+              "title": "My Bookings & Profile",
+              "description": "As a Customer, I want to view my bookings and manage my profile",
+              "acceptance_criteria": [
+                "My Bookings tab: Upcoming, Past, Cancelled tabs",
+                "Booking card: court, venue, date/time, status, amount",
+                "Tap to view booking details (with QR code for check-in)",
+                "Cancel booking button (if >24h before booking time)",
+                "Profile tab: name, email, phone, avatar",
+                "Edit profile functionality",
+                "Change password",
+                "App settings: Language, Notifications, Theme",
+                "Logout button"
+              ],
+              "story_points": 5,
+              "priority": "High",
+              "dependencies": ["US4.1.5", "US2.1.5"],
+              "assigned_to": "Mid Mobile Dev",
+              "technical_notes": {
+                "tabs": "React Navigation Material Top Tabs",
+                "image_picker": "expo-image-picker for avatar upload",
+                "settings": "AsyncStorage for app preferences"
+              }
+            }
+          ]
+        },
+        {
+          "epic_id": "E4.2",
+          "epic_name": "Web Admin - Reporting",
+          "description": "Basic reporting features for venue owners and staff",
+          "business_value": "Enable data-driven decision making",
+          "stories": [
+            {
+              "story_id": "US4.2.1",
+              "title": "Revenue Reports",
+              "description": "As a Venue Owner, I want to see revenue reports so that I can track financial performance",
+              "acceptance_criteria": [
+                "Revenue summary: Today, This week, This month, Custom range",
+                "Revenue by payment method (Cash, MoMo, VNPay, etc.)",
+                "Revenue by court type (Badminton, Tennis, etc.)",
+                "Daily revenue trend chart (last 30 days)",
+                "Top 10 customers by revenue",
+                "Export to CSV/Excel",
+                "Filter by date range, payment method, court"
+              ],
+              "story_points": 8,
+              "priority": "High",
+              "dependencies": ["US3.2.3"],
+              "assigned_to": "Senior Frontend Dev",
+              "technical_notes": {
+                "api": "GET /api/reports/revenue",
+                "charts": "Recharts (Line, Bar, Pie charts)",
+                "export": "SheetJS for Excel export"
+              }
+            },
+            {
+              "story_id": "US4.2.2",
+              "title": "Booking Reports",
+              "description": "As a Venue Manager, I want booking analytics so that I can optimize operations",
+              "acceptance_criteria": [
+                "Total bookings: Today, This week, This month",
+                "Booking status breakdown (Confirmed, Cancelled, No-Show, Completed)",
+                "Peak hours analysis (heatmap showing booking density)",
+                "Court utilization rate (% of available time slots booked)",
+                "Average booking duration",
+                "Cancellation rate trend",
+                "Booking source (Mobile app, Web, Walk-in)",
+                "Export to CSV/Excel"
+              ],
+              "story_points": 8,
+              "priority": "High",
+              "dependencies": ["US4.2.1"],
+              "assigned_to": "Senior Frontend Dev",
+              "technical_notes": {
+                "api": "GET /api/reports/bookings",
+                "heatmap": "Recharts HeatMap or custom D3.js visualization",
+                "utilization": "Calculate: (booked_hours / total_available_hours) * 100"
+              }
+            },
+            {
+              "story_id": "US4.2.3",
+              "title": "Customer Reports",
+              "description": "As a Marketing Manager, I want customer insights so that I can improve retention",
+              "acceptance_criteria": [
+                "Total customers and new customers this month",
+                "Customer segmentation: New, Active, Inactive, VIP",
+                "Top customers by booking frequency and revenue",
+                "Customer lifetime value (CLTV)",
+                "Retention rate (% of customers who book again)",
+                "Customer acquisition trend",
+                "Export customer list to CSV"
+              ],
+              "story_points": 5,
+              "priority": "Medium",
+              "dependencies": ["US4.2.2"],
+              "assigned_to": "Mid Frontend Dev",
+              "technical_notes": {
+                "api": "GET /api/reports/customers",
+                "segmentation": "Active: booked in last 30 days, Inactive: >90 days, VIP: >10 bookings or >10M revenue",
+                "cltv": "Simple calculation: avg_booking_value * avg_bookings_per_year * avg_customer_lifespan"
+              }
+            }
+          ]
+        }
+      ],
+      "deliverables": [
+        "✅ Mobile app with authentication and navigation",
+        "✅ Venue browsing and search with map view",
+        "✅ Court booking flow with payment integration",
+        "✅ My Bookings and Profile screens",
+        "✅ Revenue, Booking, and Customer reports in web admin",
+        "✅ Mobile app ready for TestFlight/Internal Testing"
+      ],
+      "milestones": [
+        {
+          "name": "Mobile App Booking Flow Complete",
+          "date": "Feb 18, 2026",
+          "criteria": "End-to-end booking flow working on mobile app"
+        },
+        {
+          "name": "Sprint 4 Review",
+          "date": "Feb 25, 2026",
+          "criteria": "Demo mobile app and web admin reports to stakeholders"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "Mobile app performance issues on low-end devices",
+          "mitigation": "Test on variety of devices, optimize image loading and list rendering",
+          "severity": "Medium"
+        },
+        {
+          "risk": "Payment webview integration complexity",
+          "mitigation": "Use tested libraries, handle all edge cases (back button, timeout)",
+          "severity": "Medium"
+        }
+      ]
+    },
+    {
+      "sprint_number": 5,
+      "name": "Sprint 5: Membership System & Testing",
+      "duration": "Week 9-10",
+      "dates": "Feb 26 - Mar 11, 2026",
+      "focus": "Basic membership system and comprehensive testing",
+      "sprint_goals": [
+        "Implement membership package management",
+        "Build membership purchase and usage tracking",
+        "Comprehensive unit and integration testing",
+        "Bug fixes and performance optimization"
+      ],
+      "epics": [
+        {
+          "epic_id": "E5.1",
+          "epic_name": "Membership System (Basic)",
+          "description": "Membership packages for regular customers with prepaid credits",
+          "business_value": "Increase customer retention and predictable revenue",
+          "stories": [
+            {
+              "story_id": "US5.1.1",
+              "title": "Membership Package Management",
+              "description": "As a Venue Owner, I want to create membership packages so that I can offer prepaid options",
+              "acceptance_criteria": [
+                "GET /api/packages (list all packages for venue)",
+                "POST /api/packages (create - VenueOwner only)",
+                "PUT /api/packages/{id} (update)",
+                "DELETE /api/packages/{id} (soft delete)",
+                "Package includes: name, description, duration (days), credits/hours, price, discount_rate",
+                "Package types: Time-based (X hours), Credit-based (X credits), Unlimited (within duration)",
+                "Support for multiple packages per venue",
+                "Display packages in mobile app and web"
+              ],
+              "story_points": 5,
+              "priority": "High",
+              "dependencies": ["US1.4.1"],
+              "assigned_to": "Senior Backend Dev",
+              "technical_notes": {
+                "package_types": "Enum: TimeBased, CreditBased, Unlimited",
+                "pricing": "Base price + discount percentage off normal rates",
+                "validation": "Duration: 30, 90, 180, 365 days"
+              }
+            },
+            {
+              "story_id": "US5.1.2",
+              "title": "Membership Purchase Flow",
+              "description": "As a Customer, I want to purchase a membership package",
+              "acceptance_criteria": [
+                "GET /api/packages (public, filter by venue)",
+                "POST /api/memberships/purchase (create membership)",
+                "Payment integration (MoMo, VNPay, Cash)",
+                "Upon successful payment: create membership record, set start/end date",
+                "Email/SMS confirmation with membership details",
+                "Membership card in mobile app (virtual card with QR code)",
+                "Web admin: manual membership creation (for cash payments)"
+              ],
+              "story_points": 8,
+              "priority": "High",
+              "dependencies": ["US5.1.1", "US3.1.2"],
+              "assigned_to": "Senior Backend Dev",
+              "technical_notes": {
+                "membership_table": "customer_id, package_id, start_date, end_date, remaining_credits, status",
+                "status": "Active, Expired, Cancelled, Frozen",
+                "activation": "Starts immediately or on first use (configurable)"
+              }
+            },
+            {
+              "story_id": "US5.1.3",
+              "title": "Membership Usage Tracking",
+              "description": "As a System, I want to track membership usage so that credits are properly deducted",
+              "acceptance_criteria": [
+                "On booking creation: check if customer has active membership",
+                "Auto-apply membership discount to booking",
+                "Deduct credits/hours from membership balance",
+                "Show remaining balance to customer (mobile app, web)",
+                "Usage history (all bookings using membership)",
+                "Prevent usage if membership expired or balance insufficient",
+                "Handle edge case: booking spans membership expiry"
+              ],
+              "story_points": 8,
+              "priority": "High",
+              "dependencies": ["US5.1.2"],
+              "assigned_to": "Mid Backend Dev",
+              "technical_notes": {
+                "usage_table": "membership_id, booking_id, credits_used, timestamp",
+                "calculation": "TimeBased: deduct booking hours, CreditBased: deduct credits, Unlimited: no deduction",
+                "validation": "Check remaining balance before confirming booking"
+              }
+            },
+            {
+              "story_id": "US5.1.4",
+              "title": "Membership Dashboard (Mobile & Web)",
+              "description": "As a Customer, I want to view my membership details and usage",
+              "acceptance_criteria": [
+                "Mobile app: My Membership tab showing active membership",
+                "Display: package name, start/end date, remaining credits, usage percentage",
+                "Usage history list (last 20 transactions)",
+                "Renew membership button (if expired or near expiry)",
+                "Web admin: membership management page (staff can view customer memberships)",
+                "Web admin: membership reports (total active, expiring soon, revenue)"
+              ],
+              "story_points": 5,
+              "priority": "Medium",
+              "dependencies": ["US5.1.3"],
+              "assigned_to": "Mid Mobile Dev, Mid Frontend Dev",
+              "technical_notes": {
+                "mobile_ui": "Card-style display with progress bar for remaining balance",
+                "web_admin": "Table with filters (status, package type, expiring soon)",
+                "api": "GET /api/memberships/my, GET /api/memberships (admin)"
+              }
+            }
+          ]
+        },
+        {
+          "epic_id": "E5.2",
+          "epic_name": "Comprehensive Testing & QA",
+          "description": "Unit, integration, and E2E testing for quality assurance",
+          "business_value": "Ensure stability and reliability before launch",
+          "stories": [
+            {
+              "story_id": "US5.2.1",
+              "title": "Backend Unit Tests",
+              "description": "As a Developer, I want comprehensive unit tests so that code is reliable",
+              "acceptance_criteria": [
+                "Unit tests for all service classes (AuthService, BookingService, PaymentService, etc.)",
+                "Test coverage >80% for critical business logic",
+                "Mock external dependencies (database, Redis, payment gateways)",
+                "Test edge cases and error scenarios",
+                "Tests run in CI/CD pipeline",
+                "Code coverage report generated"
+              ],
+              "story_points": 8,
+              "priority": "Critical",
+              "dependencies": [],
+              "assigned_to": "Senior Backend Dev, Mid Backend Dev",
+              "technical_notes": {
+                "framework": "xUnit for .NET",
+                "mocking": "Moq library",
+                "coverage": "Coverlet for code coverage",
+                "ci": "Run tests on every PR"
+              }
+            },
+            {
+              "story_id": "US5.2.2",
+              "title": "Backend Integration Tests",
+              "description": "As a Developer, I want integration tests so that API endpoints work correctly",
+              "acceptance_criteria": [
+                "Integration tests for all API endpoints",
+                "Test full request-response cycle with test database",
+                "Test authentication and authorization",
+                "Test booking conflict scenarios",
+                "Test payment webhook handling",
+                "Tests run against in-memory database or Docker container"
+              ],
+              "story_points": 8,
+              "priority": "High",
+              "dependencies": ["US5.2.1"],
+              "assigned_to": "Senior Backend Dev",
+              "technical_notes": {
+                "framework": "WebApplicationFactory for ASP.NET Core",
+                "database": "PostgreSQL test container (Testcontainers library)",
+                "cleanup": "Reset database after each test"
+              }
+            },
+            {
+              "story_id": "US5.2.3",
+              "title": "Frontend Unit & Component Tests",
+              "description": "As a Frontend Developer, I want tests for React components",
+              "acceptance_criteria": [
+                "Unit tests for utility functions and hooks",
+                "Component tests for key UI components (booking form, payment flow, etc.)",
+                "Test user interactions (button clicks, form submissions)",
+                "Test error states and loading states",
+                "Test coverage >70% for frontend",
+                "Tests run in CI/CD"
+              ],
+              "story_points": 5,
+              "priority": "Medium",
+              "dependencies": [],
+              "assigned_to": "Senior Frontend Dev, Mid Frontend Dev",
+              "technical_notes": {
+                "framework": "Jest + React Testing Library",
+                "mocking": "MSW (Mock Service Worker) for API mocking",
+                "coverage": "Jest coverage report"
+              }
+            },
+            {
+              "story_id": "US5.2.4",
+              "title": "E2E Tests (Web & Mobile)",
+              "description": "As a QA Engineer, I want E2E tests so that critical user flows are validated",
+              "acceptance_criteria": [
+                "E2E tests for critical flows: registration, login, booking, payment",
+                "Web: Use Playwright for browser testing",
+                "Mobile: Use Detox for React Native testing",
+                "Run tests in CI/CD (nightly builds)",
+                "Generate test reports with screenshots on failure",
+                "Cover happy path and critical error scenarios"
+              ],
+              "story_points": 8,
+              "priority": "High",
+              "dependencies": ["US5.2.2"],
+              "assigned_to": "QA Engineer",
+              "technical_notes": {
+                "web_framework": "Playwright with TypeScript",
+                "mobile_framework": "Detox",
+                "ci": "Run on every merge to develop, nightly full suite",
+                "reporting": "Allure report or built-in Playwright HTML report"
+              }
+            },
+            {
+              "story_id": "US5.2.5",
+              "title": "Performance Testing",
+              "description": "As a QA Engineer, I want to ensure system performs well under load",
+              "acceptance_criteria": [
+                "Load testing: 100 concurrent users on booking API",
+                "Stress testing: Identify breaking point",
+                "Performance benchmarks: API response time <500ms (p95)",
+                "Database query optimization (identify slow queries)",
+                "Caching effectiveness validation",
+                "Performance test report with recommendations"
+              ],
+              "story_points": 5,
+              "priority": "Medium",
+              "dependencies": ["US5.2.4"],
+              "assigned_to": "QA Engineer",
+              "technical_notes": {
+                "tool": "k6 for load testing",
+                "scenarios": "Booking creation, availability check, payment processing",
+                "monitoring": "Use AWS CloudWatch during tests",
+                "optimization": "Add indexes, optimize queries based on results"
+              }
+            },
+            {
+              "story_id": "US5.2.6",
+              "title": "Bug Fixing & Optimization",
+              "description": "As a Team, I want to fix all critical bugs before launch",
+              "acceptance_criteria": [
+                "All P0 (critical) bugs fixed and verified",
+                "All P1 (high priority) bugs fixed or documented for post-launch",
+                "Performance optimizations applied based on testing results",
+                "Code review for all critical modules",
+                "Security audit completed (OWASP top 10 check)",
+                "Documentation updated (API docs, user guides)"
+              ],
+              "story_points": 8,
+              "priority": "Critical",
+              "dependencies": ["US5.2.5"],
+              "assigned_to": "All Team",
+              "technical_notes": {
+                "bug_tracking": "GitHub Issues with priority labels",
+                "security": "Manual code review + automated tools (SonarQube)",
+                "optimization": "Focus on booking API, payment processing, database queries"
+              }
+            }
+          ]
+        }
+      ],
+      "deliverables": [
+        "✅ Membership package management (create, view, purchase)",
+        "✅ Membership usage tracking and dashboard",
+        "✅ Backend unit tests (>80% coverage)",
+        "✅ Backend integration tests",
+        "✅ Frontend component tests",
+        "✅ E2E tests for critical flows",
+        "✅ Performance testing report",
+        "✅ All critical bugs fixed"
+      ],
+      "milestones": [
+        {
+          "name": "Membership System Complete",
+          "date": "Mar 4, 2026",
+          "criteria": "Membership purchase and usage working end-to-end"
+        },
+        {
+          "name": "Sprint 5 Review & Testing Complete",
+          "date": "Mar 11, 2026",
+          "criteria": "All tests passing, performance benchmarks met, critical bugs resolved"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "Testing reveals critical performance issues",
+          "mitigation": "Allocate buffer time for optimization, prioritize critical paths",
+          "severity": "Medium"
+        },
+        {
+          "risk": "Membership logic complexity (edge cases)",
+          "mitigation": "Thorough unit tests, pilot user testing before wide rollout",
+          "severity": "Low"
+        }
+      ]
+    },
+    {
+      "sprint_number": 6,
+      "name": "Sprint 6: Beta Launch Preparation & MVP Launch",
+      "duration": "Week 11-12",
+      "dates": "Mar 12-25, 2026",
+      "focus": "Beta launch preparation, documentation, training, and go-live with 10 pilot venues",
+      "sprint_goals": [
+        "Complete all documentation (user guides, API docs, admin manual)",
+        "Prepare training materials for pilot venues",
+        "Conduct beta user onboarding",
+        "Launch MVP with 10 pilot venues",
+        "Set up feedback collection system"
+      ],
+      "epics": [
+        {
+          "epic_id": "E6.1",
+          "epic_name": "Documentation & Training",
+          "description": "Comprehensive documentation and training materials for successful launch",
+          "business_value": "Enable smooth onboarding and reduce support burden",
+          "stories": [
+            {
+              "story_id": "US6.1.1",
+              "title": "API Documentation",
+              "description": "As a Developer/Partner, I want complete API documentation so that I can integrate easily",
+              "acceptance_criteria": [
+                "Swagger/OpenAPI documentation for all endpoints",
+                "Interactive API explorer (Swagger UI)",
+                "Authentication guide with examples",
+                "Webhook documentation (payment callbacks)",
+                "Code examples in multiple languages (C#, JavaScript, Python)",
+                "Error code reference",
+                "Rate limiting documentation",
+                "Hosted at docs.sportcourt.vn"
+              ],
+              "story_points": 5,
+              "priority": "High",
+              "dependencies": [],
+              "assigned_to": "Senior Backend Dev",
+              "technical_notes": {
+                "tool": "Swashbuckle for ASP.NET Core",
+                "hosting": "GitHub Pages or ReadTheDocs",
+                "versioning": "API version in URL (/api/v1/...)"
+              }
+            },
+            {
+              "story_id": "US6.1.2",
+              "title": "User Guides (Web Admin)",
+              "description": "As a Venue Staff, I want a user guide so that I can learn to use the system",
+              "acceptance_criteria": [
+                "Web admin user manual (PDF + online)",
+                "Step-by-step guides for common tasks: create booking, manage courts, view reports",
+                "Screenshots and annotated images",
+                "Video tutorials (5-10 minutes each) for key features",
+                "Troubleshooting section (FAQ)",
+                "Available in Vietnamese and English",
+                "Hosted in-app (Help menu) and website"
+              ],
+              "story_points": 5,
+              "priority": "High",
+              "dependencies": [],
+              "assigned_to": "Senior Frontend Dev, UI/UX Designer",
+              "technical_notes": {
+                "format": "Markdown → PDF via Pandoc, HTML for web",
+                "video": "Screen recording with Loom or Camtasia",
+                "hosting": "In-app iframe + docs.sportcourt.vn"
+              }
+            },
+            {
+              "story_id": "US6.1.3",
+              "title": "Mobile App User Guide",
+              "description": "As a Customer, I want to understand how to use the mobile app",
+              "acceptance_criteria": [
+                "In-app onboarding tutorial (first launch)",
+                "Help section in app with FAQs",
+                "Video tutorials embedded (how to book, how to pay, etc.)",
+                "Contact support button (email, phone, chat)",
+                "App store screenshots with descriptive text",
+                "App store description optimized for ASO (App Store Optimization)"
+              ],
+              "story_points": 3,
+              "priority": "Medium",
+              "dependencies": [],
+              "assigned_to": "Mid Mobile Dev, UI/UX Designer",
+              "technical_notes": {
+                "onboarding": "React Native App Intro Slider",
+                "faq": "Collapsible accordion in app",
+                "support": "In-app email link + phone dialer + optional Intercom chat"
+              }
+            },
+            {
+              "story_id": "US6.1.4",
+              "title": "Training Materials for Pilot Venues",
+              "description": "As a Pilot Venue Owner, I want training so that my staff can use the system effectively",
+              "acceptance_criteria": [
+                "Training presentation (PowerPoint/Google Slides)",
+                "Hands-on training checklist (tasks to complete during training)",
+                "Quick reference cards (printed, 1-page cheat sheet)",
+                "Training videos (10 videos, 3-5 min each)",
+                "Practice environment (sandbox with sample data)",
+                "Post-training quiz to assess understanding"
+              ],
+              "story_points": 5,
+              "priority": "Critical",
+              "dependencies": ["US6.1.2"],
+              "assigned_to": "Product Manager, Senior Frontend Dev",
+              "technical_notes": {
+                "presentation": "Focus on POS flow, booking management, reports",
+                "videos": "Screen recording with voiceover",
+                "sandbox": "Staging environment with reset script"
+              }
+            }
+          ]
+        },
+        {
+          "epic_id": "E6.2",
+          "epic_name": "Beta User Onboarding",
+          "description": "Onboard 10 pilot venues and ensure successful adoption",
+          "business_value": "Validate product-market fit and gather feedback",
+          "stories": [
+            {
+              "story_id": "US6.2.1",
+              "title": "Pilot Venue Selection & Outreach",
+              "description": "As a Sales Team, I want to select and onboard pilot venues",
+              "acceptance_criteria": [
+                "Identify 10 pilot venues (5 Hanoi, 5 HCM)",
+                "Mix of venue types (badminton, tennis, football) and sizes",
+                "Sign pilot agreement (6-month commitment, discounted pricing)",
+                "Schedule onboarding sessions (1 per venue)",
+                "Set expectations (feedback required, bugs expected)",
+                "Prepare welcome kits (branded materials, setup checklist)"
+              ],
+              "story_points": 5,
+              "priority": "Critical",
+              "dependencies": [],
+              "assigned_to": "Product Manager, Sales Team",
+              "technical_notes": {
+                "criteria": "Active venues with >5 courts, tech-savvy owners, willingness to provide feedback",
+                "pricing": "50% discount for first 3 months, free setup"
+              }
+            },
+            {
+              "story_id": "US6.2.2",
+              "title": "Venue Data Migration",
+              "description": "As a Customer Success Team, I want to migrate venue data so that they can start using immediately",
+              "acceptance_criteria": [
+                "Data migration script for venue info (name, address, hours, courts)",
+                "Import existing customer data (if available)",
+                "Import past booking history (last 3 months, optional)",
+                "Validate data integrity after migration",
+                "Generate migration report for each venue",
+                "Backup original data before migration"
+              ],
+              "story_points": 5,
+              "priority": "High",
+              "dependencies": ["US6.2.1"],
+              "assigned_to": "Mid Backend Dev, Customer Success",
+              "technical_notes": {
+                "input_format": "Excel template for data collection",
+                "script": "C# console app for bulk import",
+                "validation": "Check duplicates, missing required fields"
+              }
+            },
+            {
+              "story_id": "US6.2.3",
+              "title": "On-site Training Sessions",
+              "description": "As a Customer Success Manager, I want to conduct training so that staff can use the system",
+              "acceptance_criteria": [
+                "2-hour on-site training per venue (2 sessions for different shifts)",
+                "Cover: Login, POS booking, booking management, reports, mobile app demo",
+                "Hands-on practice with real data",
+                "Q&A session at the end",
+                "Distribute training materials and quick reference cards",
+                "Collect feedback on training effectiveness"
+              ],
+              "story_points": 8,
+              "priority": "Critical",
+              "dependencies": ["US6.2.2", "US6.1.4"],
+              "assigned_to": "Customer Success Team, Product Manager",
+              "technical_notes": {
+                "schedule": "Week 11-12, 2 venues per day",
+                "trainers": "2 trainers per session (1 lead, 1 assistant)",
+                "equipment": "Bring laptop, tablet for demo"
+              }
+            },
+            {
+              "story_id": "US6.2.4",
+              "title": "Go-Live Support & Monitoring",
+              "description": "As a Support Team, I want to provide intensive support during go-live",
+              "acceptance_criteria": [
+                "Dedicated support channel (Slack, WhatsApp group) for pilot venues",
+                "On-call support during first week (8 AM - 10 PM)",
+                "Daily check-in calls with each venue (first 3 days)",
+                "Monitor system performance and errors in real-time",
+                "Quick bug fix process (hotfix within 24 hours for critical issues)",
+                "Collect daily feedback and issues log"
+              ],
+              "story_points": 8,
+              "priority": "Critical",
+              "dependencies": ["US6.2.3"],
+              "assigned_to": "Customer Success Team, DevOps, All Developers",
+              "technical_notes": {
+                "monitoring": "AWS CloudWatch alarms, error tracking (Sentry)",
+                "support_rotation": "2-person team on-call each day",
+                "escalation": "Critical issues → Dev team within 1 hour"
+              }
+            }
+          ]
+        },
+        {
+          "epic_id": "E6.3",
+          "epic_name": "MVP Launch & Feedback Collection",
+          "description": "Official MVP launch and systematic feedback gathering",
+          "business_value": "Validate MVP and inform future development",
+          "stories": [
+            {
+              "story_id": "US6.3.1",
+              "title": "MVP Launch Announcement",
+              "description": "As a Marketing Team, I want to announce MVP launch to create awareness",
+              "acceptance_criteria": [
+                "Press release prepared and distributed",
+                "Social media posts (Facebook, LinkedIn, Instagram)",
+                "Email announcement to warm leads",
+                "Website updated with case studies and testimonials (after first week)",
+                "Launch event (online webinar) for stakeholders",
+                "Blog post: 'SportCourt MVP Journey'"
+              ],
+              "story_points": 3,
+              "priority": "Medium",
+              "dependencies": ["US6.2.4"],
+              "assigned_to": "Marketing Team, Product Manager",
+              "technical_notes": {
+                "timing": "March 25, 2026 (end of Sprint 6)",
+                "channels": "LinkedIn (primary for B2B), Facebook groups (venue owners)"
+              }
+            },
+            {
+              "story_id": "US6.3.2",
+              "title": "Feedback Collection System",
+              "description": "As a Product Manager, I want to collect structured feedback from beta users",
+              "acceptance_criteria": [
+                "In-app feedback form (web + mobile)",
+                "Weekly feedback survey (email)",
+                "NPS survey after 2 weeks of usage",
+                "Usage analytics dashboard (track feature adoption)",
+                "Bug reporting system (in-app + email)",
+                "Feedback categorization (bug, feature request, usability, other)",
+                "Weekly feedback summary report"
+              ],
+              "story_points": 5,
+              "priority": "High",
+              "dependencies": ["US6.2.4"],
+              "assigned_to": "Product Manager, Mid Frontend Dev",
+              "technical_notes": {
+                "feedback_tool": "Typeform or Google Forms for surveys",
+                "in_app": "Feedback button in all screens → modal form",
+                "analytics": "Mixpanel or Google Analytics for usage tracking",
+                "nps": "Send via email after 2 weeks"
+              }
+            },
+            {
+              "story_id": "US6.3.3",
+              "title": "Post-Launch Review & Iteration Planning",
+              "description": "As a Product Team, I want to review launch results and plan next iterations",
+              "acceptance_criteria": [
+                "Sprint 6 retrospective (what went well, what to improve)",
+                "Analyze feedback and usage data (first 2 weeks)",
+                "Prioritize bug fixes and feature requests for Phase 2",
+                "Update product roadmap based on learnings",
+                "Prepare Phase 2 plan (Q2 2026)",
+                "Celebrate launch with team (team dinner/event)"
+              ],
+              "story_points": 3,
+              "priority": "Medium",
+              "dependencies": ["US6.3.2"],
+              "assigned_to": "Product Manager, CTO, CEO",
+              "technical_notes": {
+                "metrics": "Track: active venues, daily bookings, MRR, NPS, bug count",
+                "review_meeting": "Full team meeting at end of Sprint 6",
+                "documentation": "Create launch retrospective document"
+              }
+            }
+          ]
+        }
+      ],
+      "deliverables": [
+        "✅ API documentation (Swagger)",
+        "✅ Web admin user guide (PDF + online)",
+        "✅ Mobile app user guide and in-app help",
+        "✅ Training materials (videos, presentations, cheat sheets)",
+        "✅ 10 pilot venues onboarded and trained",
+        "✅ MVP officially launched",
+        "✅ Feedback collection system live",
+        "✅ Post-launch review completed"
+      ],
+      "milestones": [
+        {
+          "name": "All Documentation Complete",
+          "date": "Mar 18, 2026",
+          "criteria": "API docs, user guides, training materials ready"
+        },
+        {
+          "name": "Pilot Venues Go-Live",
+          "date": "Mar 22, 2026",
+          "criteria": "All 10 venues using system, first bookings processed"
+        },
+        {
+          "name": "🚀 MVP Launch",
+          "date": "Mar 25, 2026",
+          "criteria": "Public announcement, 10 venues live, 30M VND MRR achieved"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "Pilot venues not ready to go-live on time",
+          "mitigation": "Start training early, have backup venues ready, stagger go-live dates if needed",
+          "severity": "Medium"
+        },
+        {
+          "risk": "Critical bugs discovered during go-live",
+          "mitigation": "Dedicated on-call team, rollback plan, clear communication with venues",
+          "severity": "High"
+        },
+        {
+          "risk": "Low user adoption or negative feedback",
+          "mitigation": "Close monitoring, quick iteration, regular check-ins with venues",
+          "severity": "Medium"
+        }
+      ]
+    }
+  ],
+  "success_criteria": {
+    "technical": [
+      "✅ All core features working: Auth, Booking, Payment, Membership",
+      "✅ Web admin and mobile app deployed and stable",
+      "✅ Test coverage >80% for backend, >70% for frontend",
+      "✅ API response time <500ms (p95)",
+      "✅ Zero critical bugs in production",
+      "✅ 99% uptime during beta period"
+    ],
+    "business": [
+      "✅ 10 pilot venues successfully onboarded",
+      "✅ 30M VND MRR achieved (3M per venue average)",
+      "✅ >100 bookings processed through the system",
+      "✅ NPS score >50 from pilot venues",
+      "✅ <5% churn rate during beta period",
+      "✅ Positive feedback for product-market fit validation"
+    ],
+    "team": [
+      "✅ All team members completed their assigned stories",
+      "✅ Code quality maintained (SonarQube A rating)",
+      "✅ Documentation complete and up-to-date",
+      "✅ Team velocity stable across sprints (±10%)",
+      "✅ No burnout or major team issues"
+    ]
+  },
+  "key_metrics_to_track": {
+    "product": [
+      "Daily Active Venues (DAV)",
+      "Daily Bookings Count",
+      "Booking Conversion Rate (views → bookings)",
+      "Payment Success Rate",
+      "Average Booking Value (ABV)",
+      "Mobile app downloads and DAU"
+    ],
+    "technical": [
+      "API response time (p50, p95, p99)",
+      "Error rate (%)",
+      "Uptime (%)",
+      "Database query performance",
+      "Cache hit rate",
+      "Deployment frequency"
+    ],
+    "customer": [
+      "NPS (Net Promoter Score)",
+      "Customer Satisfaction Score (CSAT)",
+      "Support ticket volume",
+      "Feature adoption rate",
+      "Churn rate"
+    ]
+  },
+  "dependencies_and_assumptions": {
+    "dependencies": [
+      "AWS infrastructure ready by Week 1",
+      "Payment gateway accounts approved (MoMo, VNPay)",
+      "Pilot venues identified and committed by Week 10",
+      "Design system and UI mockups ready before Sprint 3",
+      "SMS gateway account for OTP (Twilio or local provider)"
+    ],
+    "assumptions": [
+      "Team has access to all required tools and licenses",
+      "No major technical blockers or dependency issues",
+      "Payment gateway APIs are stable and well-documented",
+      "Pilot venues have stable internet and basic hardware (tablets)",
+      "No major scope changes during Phase 1"
+    ]
+  },
+  "risk_mitigation_summary": {
+    "technical_risks": [
+      {
+        "risk": "Payment integration complexity",
+        "probability": "Medium",
+        "impact": "High",
+        "mitigation": "Start early (Sprint 3), use sandbox extensively, dedicated developer assigned"
+      },
+      {
+        "risk": "Database performance issues at scale",
+        "probability": "Low",
+        "impact": "High",
+        "mitigation": "Load testing in Sprint 5, query optimization, proper indexing, Redis caching"
+      },
+      {
+        "risk": "Mobile app approval delays (App Store, Play Store)",
+        "probability": "Medium",
+        "impact": "Medium",
+        "mitigation": "Submit early, use TestFlight/Internal Testing initially, follow guidelines strictly"
+      }
+    ],
+    "business_risks": [
+      {
+        "risk": "Pilot venues back out",
+        "probability": "Low",
+        "impact": "High",
+        "mitigation": "Legal agreements, maintain waitlist of backup venues, strong relationship building"
+      },
+      {
+        "risk": "Negative user feedback",
+        "probability": "Medium",
+        "impact": "Medium",
+        "mitigation": "Close monitoring, quick iteration, over-communicate, set proper expectations"
+      }
+    ],
+    "team_risks": [
+      {
+        "risk": "Key team member leaves",
+        "probability": "Low",
+        "impact": "High",
+        "mitigation": "Knowledge sharing, pair programming, comprehensive documentation, backup assignments"
+      },
+      {
+        "risk": "Burnout from aggressive timeline",
+        "probability": "Medium",
+        "impact": "Medium",
+        "mitigation": "Realistic sprint planning, buffer time, avoid overtime, celebrate milestones"
+      }
+    ]
+  }
+}
