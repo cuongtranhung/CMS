@@ -60,7 +60,9 @@
       "Bash(PGPASSWORD='@abcd1234' psql -h 103.57.221.139 -p 5432 -U postgres -d Court_Management -c \"INSERT INTO users (id, tenant_id, email, phone, password_hash, first_name, last_name, status) VALUES (''99999999-9999-9999-9999-999999999999'', ''11111111-1111-1111-1111-111111111111'', ''cuongtranhung@gmail.com'', ''+84987654321'', ''$2a$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GyYIFx8z.peS'', ''Cường'', ''Trần Hùng'', ''active'') ON CONFLICT (id) DO NOTHING; SELECT * FROM users WHERE email = ''cuongtranhung@gmail.com'';\")",
       "Bash(dotnet add:*)",
       "Bash(dotnet.exe add:*)",
-      "Bash(PGPASSWORD='@abcd1234' psql -h 103.57.221.139 -p 5432 -U postgres -d Court_Management -c \"\\d users\")"
+      "Bash(PGPASSWORD='@abcd1234' psql -h 103.57.221.139 -p 5432 -U postgres -d Court_Management -c \"\\d users\")",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
     ],
     "deny": [],
     "ask": []

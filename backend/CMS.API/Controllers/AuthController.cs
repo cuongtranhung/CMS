@@ -62,8 +62,8 @@ namespace CMS.API.Controllers
                         id = user.Id,
                         email = user.Email,
                         name = user.FullName,
-                        role = user.Role.ToString(),
-                        tenantId = Guid.Empty // TODO: Multi-tenant support
+                        role = "admin", // TODO: Get from user_roles table
+                        tenantId = user.TenantId
                     }
                 });
             }
@@ -94,14 +94,13 @@ namespace CMS.API.Controllers
                 var user = new User
                 {
                     Id = Guid.NewGuid(),
+                    TenantId = Guid.Parse("11111111-1111-1111-1111-111111111111"),
                     Email = request.Email,
                     Phone = request.Phone,
                     PasswordHash = passwordHash,
-                    FullName = $"{request.FirstName} {request.LastName}",
-                    Role = CMS.Core.Enums.UserRole.Customer,
-                    IsActive = true,
-                    EmailConfirmed = false,
-                    PhoneConfirmed = false,
+                    FirstName = request.FirstName,
+                    LastName = request.LastName,
+                    Status = "active",
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
                 };
@@ -143,8 +142,8 @@ namespace CMS.API.Controllers
                     id = user.Id,
                     email = user.Email,
                     name = user.FullName,
-                    role = user.Role.ToString(),
-                    tenantId = Guid.Empty
+                    role = "admin",
+                    tenantId = user.TenantId
                 });
             }
             catch (Exception ex)
