@@ -163,7 +163,7 @@ namespace CMS.API.Controllers
                 new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
                 new Claim(ClaimTypes.Email, user.Email),
                 new Claim(ClaimTypes.Name, user.FullName),
-                new Claim(ClaimTypes.Role, user.Role.ToString())
+                new Claim("tenant_id", user.TenantId.ToString())
             };
 
             var token = new JwtSecurityToken(

@@ -1,0 +1,13 @@
+// CRM module barrel exports
+export { CustomerDirectory } from './CustomerDirectory'
+export { CustomerProfile } from './CustomerProfile'
+export { SegmentsDashboard } from './SegmentsDashboard'
+export { SegmentBuilder } from './SegmentBuilder'
+export { LoyaltyDashboard } from './LoyaltyDashboard'
+export { LoyaltyConfig } from './LoyaltyConfig'
+export { CommunicationCenter } from './CommunicationCenter'
+export { SupportTickets } from './SupportTickets'
+export { CustomerAnalytics } from './CustomerAnalytics'
+export { RFMMatrix } from './RFMMatrix'
+export { ChurnPrediction } from './ChurnPrediction'
+export { CLVReport } from './CLVReport'

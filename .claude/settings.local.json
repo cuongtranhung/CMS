@@ -62,7 +62,21 @@
       "Bash(dotnet.exe add:*)",
       "Bash(PGPASSWORD='@abcd1234' psql -h 103.57.221.139 -p 5432 -U postgres -d Court_Management -c \"\\d users\")",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(PGPASSWORD='@abcd1234' psql -h 103.57.221.139 -p 5432 -U postgres -d Court_Management -c \"UPDATE users SET password_hash = ''$2a$12$zKWYE8kXqJ3RqVZ0OLxEjO7nJxFvYGmNp.YH8QvKGJ6vXqYQE7GWu'', updated_at = CURRENT_TIMESTAMP WHERE email = ''cuongtranhung@gmail.com''; SELECT id, email, first_name, last_name, status FROM users WHERE email = ''cuongtranhung@gmail.com'';\")",
+      "Bash(dotnet.exe clean:*)",
+      "Bash(netstat:*)",
+      "Bash(kill:*)",
+      "Bash(PGPASSWORD='@abcd1234' psql -h 103.57.221.139 -p 5432 -U postgres -d Court_Management -c \"SELECT email, first_name, last_name, status, LENGTH(password_hash) as hash_length FROM users WHERE email = ''cuongtranhung@gmail.com'';\")",
+      "Bash(PGPASSWORD='@abcd1234' psql -h 103.57.221.139 -p 5432 -U postgres -d Court_Management -c \"UPDATE users SET password_hash = ''$2a$12$KIX7qJ9FZV8WGmHfQ0hZxuNYvGLXKYZQJ3fH7yGmK0vQ5xJ9FZV8W'', updated_at = CURRENT_TIMESTAMP WHERE email = ''cuongtranhung@gmail.com''; SELECT email, first_name, last_name, substring(password_hash, 1, 20) as hash_start FROM users WHERE email = ''cuongtranhung@gmail.com'';\")",
+      "Bash(PGPASSWORD='@abcd1234' psql -h 103.57.221.139 -p 5432 -U postgres -d Court_Management -c \"UPDATE users SET password_hash = ''$2a$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GyYIFx8z.peS'', updated_at = CURRENT_TIMESTAMP WHERE email = ''cuongtranhung@gmail.com'';\")",
+      "Bash(PGPASSWORD='@abcd1234' psql -h 103.57.221.139 -p 5432 -U postgres -d Court_Management -c \"\nDELETE FROM users WHERE email = ''cuongtranhung@gmail.com'';\nINSERT INTO users (id, tenant_id, email, phone, password_hash, first_name, last_name, status, created_at, updated_at) \nVALUES (\n  ''99999999-9999-9999-9999-999999999999'',\n  ''11111111-1111-1111-1111-111111111111'',\n  ''cuongtranhung@gmail.com'',\n  ''+84987654321'',\n  ''$2a$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GyYIFx8z.peS'',\n  ''Cuong'',\n  ''Tran'',\n  ''active'',\n  CURRENT_TIMESTAMP,\n  CURRENT_TIMESTAMP\n);\nSELECT email, first_name, last_name FROM users WHERE email = ''cuongtranhung@gmail.com'';\n\")",
+      "Bash(PGPASSWORD='@abcd1234' psql -h 103.57.221.139 -p 5432 -U postgres -d Court_Management -c \"SELECT COUNT(*) FROM users;\")",
+      "Bash(PGPASSWORD='@abcd1234' psql -h 103.57.221.139 -p 5432 -U postgres -d Court_Management -c \"SELECT email, substring(password_hash, 1, 30) as hash FROM users WHERE email = ''cuongtranhung@gmail.com'';\")",
+      "Bash(PGPASSWORD='@abcd1234' psql -h 103.57.221.139 -p 5432 -U postgres -d Court_Management -c \"SELECT password_hash FROM users WHERE email = ''temp@test.com'';\")",
+      "Bash(PGPASSWORD='@abcd1234' psql -h 103.57.221.139 -p 5432 -U postgres -d Court_Management -c \"\nUPDATE users \nSET password_hash = ''$2a$12$v0ARgj9Yh8ZNl2616HoD0O1tgnaWMrQKPsVC2n3YPLXKrjBgGwaSm'',\n    updated_at = CURRENT_TIMESTAMP \nWHERE email = ''cuongtranhung@gmail.com'';\n\nDELETE FROM users WHERE email = ''temp@test.com'';\n\nSELECT email, first_name, last_name, status FROM users WHERE email = ''cuongtranhung@gmail.com'';\n\")",
+      "Bash(/mnt/c/Users/Admin/source/repos/CMS/frontend/src/components/common/PageHeader.tsx)",
+      "Bash(/mnt/c/Users/Admin/source/repos/CMS/frontend/src/components/common/StatCard.tsx)"
     ],
     "deny": [],
     "ask": []

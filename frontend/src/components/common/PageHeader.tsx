@@ -63,3 +63,4 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
     </Box>
   )
 }
+export default PageHeader

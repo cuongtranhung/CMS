@@ -25,10 +25,25 @@ public class ApplicationDbContext : DbContext
         // Apply configurations
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
 
+        // Configure PostgreSQL naming convention (lowercase table names)
+        foreach (var entity in modelBuilder.Model.GetEntityTypes())
+        {
+            // Convert table names to lowercase
+            if (entity.GetTableName() != null)
+            {
+                entity.SetTableName(entity.GetTableName()!.ToLowerInvariant());
+            }
+
+            // Convert column names to snake_case (already handled in UserConfiguration)
+        }
+
         // Global query filter for soft delete
+        // Note: User uses deleted_at instead of is_deleted
+        modelBuilder.Entity<User>().HasQueryFilter(e => e.DeletedAt == null);
+
+        // Other entities use IsDeleted
         modelBuilder.Entity<Venue>().HasQueryFilter(e => !e.IsDeleted);
         modelBuilder.Entity<Court>().HasQueryFilter(e => !e.IsDeleted);
-        modelBuilder.Entity<User>().HasQueryFilter(e => !e.IsDeleted);
         modelBuilder.Entity<Booking>().HasQueryFilter(e => !e.IsDeleted);
         modelBuilder.Entity<Payment>().HasQueryFilter(e => !e.IsDeleted);
         modelBuilder.Entity<Membership>().HasQueryFilter(e => !e.IsDeleted);

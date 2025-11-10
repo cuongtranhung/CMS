@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
   Box,
   Button,
@@ -39,6 +40,7 @@ import { CourtStatus, CourtType } from '@/types'
 import { CourtForm } from './CourtForm'
 
 export const CourtList = () => {
+  const navigate = useNavigate()
   const [courts, setCourts] = useState<CourtDto[]>([])
   const [venues, setVenues] = useState<VenueDto[]>([])
   const [loading, setLoading] = useState(true)
@@ -354,7 +356,10 @@ export const CourtList = () => {
                   </TableCell>
                   <TableCell align="right">
                     <Tooltip title="Xem">
-                      <IconButton size="small">
+                      <IconButton
+                        size="small"
+                        onClick={() => navigate(`/courts/${court.id}`)}
+                      >
                         <Visibility fontSize="small" />
                       </IconButton>
                     </Tooltip>

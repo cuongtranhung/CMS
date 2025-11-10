@@ -39,3 +39,5 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
     </Box>
   )
 }
+
+export default MainLayout
