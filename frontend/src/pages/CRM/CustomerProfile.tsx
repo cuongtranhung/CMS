@@ -34,6 +34,14 @@ import {
   ListItemAvatar,
 } from '@mui/material';
 import {
+  Timeline,
+  TimelineItem,
+  TimelineSeparator,
+  TimelineConnector,
+  TimelineContent,
+  TimelineDot,
+} from '@mui/lab'
+import {
   ArrowBack as BackIcon,
   Edit as EditIcon,
   Email as EmailIcon,
@@ -51,7 +59,7 @@ import {
   MoreVert,
 } from '@mui/icons-material';
 import { useParams, useNavigate } from 'react-router-dom';
-import MainLayout from '../../components/Layout/MainLayout';
+import MainLayout from '../../components/layout/MainLayout';
 import PageHeader from '../../components/Common/PageHeader';
 import crmService, {
   CustomerDto,

@@ -26,13 +26,6 @@ import {
   TableHead,
   TableRow,
   Paper,
-  Timeline,
-  TimelineItem,
-  TimelineSeparator,
-  TimelineConnector,
-  TimelineContent,
-  TimelineDot,
-  TimelineOppositeContent,
   Dialog,
   DialogTitle,
   DialogContent,
@@ -40,6 +33,15 @@ import {
   TextField,
   MenuItem,
 } from '@mui/material';
+import {
+  Timeline,
+  TimelineItem,
+  TimelineSeparator,
+  TimelineConnector,
+  TimelineContent,
+  TimelineDot,
+  TimelineOppositeContent,
+} from '@mui/lab'
 import {
   CheckCircle as CheckCircleIcon,
   Cancel as CancelIcon,
@@ -52,10 +54,9 @@ import {
   Email as EmailIcon,
   CalendarToday as CalendarIcon,
   Payment as PaymentIcon,
-  Timeline as TimelineIcon,
   CardMembership as CardMembershipIcon,
 } from '@mui/icons-material';
-import MainLayout from '../../components/Layout/MainLayout';
+import MainLayout from '../../components/layout/MainLayout';
 import PageHeader from '../../components/Common/PageHeader';
 import { membershipService } from '../../services/membershipService';
 

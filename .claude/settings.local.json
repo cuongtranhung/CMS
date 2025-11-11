@@ -76,7 +76,9 @@
       "Bash(PGPASSWORD='@abcd1234' psql -h 103.57.221.139 -p 5432 -U postgres -d Court_Management -c \"SELECT password_hash FROM users WHERE email = ''temp@test.com'';\")",
       "Bash(PGPASSWORD='@abcd1234' psql -h 103.57.221.139 -p 5432 -U postgres -d Court_Management -c \"\nUPDATE users \nSET password_hash = ''$2a$12$v0ARgj9Yh8ZNl2616HoD0O1tgnaWMrQKPsVC2n3YPLXKrjBgGwaSm'',\n    updated_at = CURRENT_TIMESTAMP \nWHERE email = ''cuongtranhung@gmail.com'';\n\nDELETE FROM users WHERE email = ''temp@test.com'';\n\nSELECT email, first_name, last_name, status FROM users WHERE email = ''cuongtranhung@gmail.com'';\n\")",
       "Bash(/mnt/c/Users/Admin/source/repos/CMS/frontend/src/components/common/PageHeader.tsx)",
-      "Bash(/mnt/c/Users/Admin/source/repos/CMS/frontend/src/components/common/StatCard.tsx)"
+      "Bash(/mnt/c/Users/Admin/source/repos/CMS/frontend/src/components/common/StatCard.tsx)",
+      "Bash(git push:*)",
+      "Bash(for file in /mnt/c/Users/Admin/source/repos/CMS/backend/CMS.API/Controllers/{Customers,Segments,Loyalty,Communication,SupportTickets,CRMAnalytics}Controller.cs)"
     ],
     "deny": [],
     "ask": []

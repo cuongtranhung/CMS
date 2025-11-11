@@ -42,7 +42,7 @@ import {
   Share,
 } from '@mui/icons-material';
 import { useNavigate, useLocation } from 'react-router-dom';
-import QRCode from 'qrcode.react';
+import { QRCode } from '@/components/common/QRCodeWrapper';
 
 const STEPS = ['Chọn gói', 'Thanh toán', 'Hoàn tất'];
 

@@ -52,7 +52,7 @@ import {
   Warning,
 } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
-import QRCode from 'qrcode.react';
+import { QRCode } from '@/components/common/QRCodeWrapper';
 
 interface Membership {
   id: string;

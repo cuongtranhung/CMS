@@ -28,7 +28,7 @@ import {
   ArrowBack as BackIcon,
 } from '@mui/icons-material';
 import { useReactToPrint } from 'react-to-print';
-import MainLayout from '../../components/Layout/MainLayout';
+import MainLayout from '../../components/layout/MainLayout';
 import PageHeader from '../../components/Common/PageHeader';
 
 interface InvoiceLineItem {

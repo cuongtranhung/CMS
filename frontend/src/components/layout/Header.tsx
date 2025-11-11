@@ -66,8 +66,8 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
 
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <Avatar
-              alt={user?.fullName}
-              src={user?.avatarUrl}
+              alt={user?.name}
+              
               sx={{ width: 32, height: 32, cursor: 'pointer' }}
               onClick={handleMenu}
             />
@@ -76,7 +76,7 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
               sx={{ display: { xs: 'none', md: 'block' }, cursor: 'pointer' }}
               onClick={handleMenu}
             >
-              {user?.fullName}
+              {user?.name}
             </Typography>
           </Box>
 

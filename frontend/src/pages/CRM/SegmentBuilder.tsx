@@ -27,7 +27,7 @@ import {
   Preview as PreviewIcon,
 } from '@mui/icons-material';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import MainLayout from '../../components/Layout/MainLayout';
+import MainLayout from '../../components/layout/MainLayout';
 import PageHeader from '../../components/common/PageHeader';
 import crmService from '../../services/crmService';
 

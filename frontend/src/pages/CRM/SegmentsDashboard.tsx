@@ -29,7 +29,7 @@ import {
   Groups as GroupsIcon,
 } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
-import MainLayout from '../../components/Layout/MainLayout';
+import MainLayout from '../../components/layout/MainLayout';
 import PageHeader from '../../components/common/PageHeader';
 import crmService from '../../services/crmService';
 

@@ -55,7 +55,7 @@ import {
   Warning as MediumPriorityIcon,
   Info as LowPriorityIcon,
 } from '@mui/icons-material';
-import MainLayout from '../../components/Layout/MainLayout';
+import MainLayout from '../../components/layout/MainLayout';
 import PageHeader from '../../components/Common/PageHeader';
 import { crmService } from '../../services/crmService';
 

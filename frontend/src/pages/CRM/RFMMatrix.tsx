@@ -27,7 +27,7 @@ import {
   TrendingUp as TrendingUpIcon,
   Info as InfoIcon,
 } from '@mui/icons-material';
-import MainLayout from '../../components/Layout/MainLayout';
+import MainLayout from '../../components/layout/MainLayout';
 import PageHeader from '../../components/Common/PageHeader';
 import { crmService } from '../../services/crmService';
 

@@ -15,3 +15,20 @@ public enum BookingType
     Recurring = 2,
     Group = 3
 }
+
+public enum RecurrencePattern
+{
+    Daily = 1,
+    Weekly = 2,
+    BiWeekly = 3,
+    Monthly = 4
+}
+
+public enum WaitlistStatus
+{
+    Active = 1,
+    Notified = 2,
+    Converted = 3,
+    Expired = 4,
+    Cancelled = 5
+}

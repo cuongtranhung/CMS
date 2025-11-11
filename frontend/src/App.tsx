@@ -1,8 +1,9 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
-import { ThemeProvider, CssBaseline } from '@mui/material'
+import { ThemeProvider, CssBaseline, Box, Typography } from '@mui/material'
 import { theme } from './theme'
 import { AuthProvider } from './contexts/AuthContext'
 import { ProtectedRoute } from './components/ProtectedRoute'
+import { MainLayout } from './components/layout/MainLayout'
 import Login from './pages/Login'
 import { Dashboard } from './pages/Dashboard'
 import { NotFound } from './pages/NotFound'
@@ -75,13 +76,14 @@ import {
 
 // Placeholder pages (will be implemented in future)
 const PlaceholderPage = ({ title }: { title: string }) => {
-  const { MainLayout } = require('./components/layout/MainLayout')
   return (
     <MainLayout>
-      <div>
-        <h1>{title}</h1>
-        <p>Trang này đang được phát triển...</p>
-      </div>
+      <Box sx={{ p: 3 }}>
+        <Typography variant="h4" gutterBottom>{title}</Typography>
+        <Typography variant="body1" color="text.secondary">
+          Trang này đang được phát triển...
+        </Typography>
+      </Box>
     </MainLayout>
   )
 }

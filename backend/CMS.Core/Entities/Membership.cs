@@ -15,6 +15,13 @@ public class Membership : BaseEntity
     public int LoyaltyPoints { get; set; }
     public decimal TotalSpent { get; set; }
     public bool AutoRenew { get; set; }
+    public int TotalFreezeDaysUsed { get; set; }  // Tổng số ngày đã đóng băng
+    public DateTime? FreezeStartDate { get; set; }  // Ngày bắt đầu đóng băng
+    public DateTime? FreezeEndDate { get; set; }  // Ngày kết thúc đóng băng
+    public string? FreezeReason { get; set; }  // Lý do đóng băng
+    public int GuestPassesUsed { get; set; }  // Số lượt mời khách đã sử dụng
+    public int BookingsMade { get; set; }  // Số lượng booking đã tạo
+    public decimal TotalSavings { get; set; }  // Tổng tiết kiệm từ membership
 
     // Navigation properties
     public User User { get; set; } = null!;
@@ -28,11 +35,16 @@ public class MembershipPlan : BaseEntity
 {
     public string Name { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
-    public decimal MonthlyPrice { get; set; }
-    public int DurationMonths { get; set; }
+    public MembershipType Type { get; set; }
+    public MembershipTier Tier { get; set; }
+    public decimal Price { get; set; }
+    public int DurationDays { get; set; }  // Số ngày có hiệu lực
     public int DiscountPercentage { get; set; }
+    public int MaxGuestPasses { get; set; }  // Số lượt mời khách
+    public int MaxFreezeDays { get; set; }  // Số ngày đóng băng tối đa
     public string? Benefits { get; set; } // JSON string
     public bool IsActive { get; set; }
+    public int DisplayOrder { get; set; }  // Thứ tự hiển thị
 
     // Navigation properties
     public ICollection<Membership> Memberships { get; set; } = new List<Membership>();

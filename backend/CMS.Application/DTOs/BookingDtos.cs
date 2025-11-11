@@ -59,3 +59,63 @@ public class BookingQueryDto
     public int PageNumber { get; set; } = 1;
     public int PageSize { get; set; } = 20;
 }
+
+public class BookingCalendarQueryDto
+{
+    public Guid? CourtId { get; set; }
+    public Guid? VenueId { get; set; }
+    public DateTime Date { get; set; }
+}
+
+public class CreateRecurringBookingDto
+{
+    public Guid CourtId { get; set; }
+    public Guid UserId { get; set; }
+    public DateTime StartTime { get; set; }
+    public DateTime EndTime { get; set; }
+    public BookingType Type { get; set; }
+    public int NumberOfPlayers { get; set; }
+    public string? Notes { get; set; }
+    public RecurrencePattern Pattern { get; set; }
+    public int Occurrences { get; set; }
+    public DateTime? RecurrenceEndDate { get; set; }
+}
+
+public class CreateGroupBookingDto
+{
+    public Guid CourtId { get; set; }
+    public Guid MainUserId { get; set; }
+    public List<Guid> ParticipantUserIds { get; set; } = new();
+    public DateTime StartTime { get; set; }
+    public DateTime EndTime { get; set; }
+    public int NumberOfPlayers { get; set; }
+    public string? Notes { get; set; }
+}
+
+public class CheckInDto
+{
+    public string? Notes { get; set; }
+}
+
+public class CheckOutDto
+{
+    public string? Notes { get; set; }
+    public int? ActualPlayers { get; set; }
+}
+
+public class BookingConflictDto
+{
+    public Guid BookingId1 { get; set; }
+    public Guid BookingId2 { get; set; }
+    public string ConflictType { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public DateTime ConflictStartTime { get; set; }
+    public DateTime ConflictEndTime { get; set; }
+}
+
+public class ResolveConflictDto
+{
+    public string Resolution { get; set; } = string.Empty; // "cancel_first", "cancel_second", "modify_first", "modify_second"
+    public DateTime? NewStartTime { get; set; }
+    public DateTime? NewEndTime { get; set; }
+}

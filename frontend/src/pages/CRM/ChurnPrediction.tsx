@@ -52,7 +52,7 @@ import {
   ResponsiveContainer,
   Cell,
 } from 'recharts';
-import MainLayout from '../../components/Layout/MainLayout';
+import MainLayout from '../../components/layout/MainLayout';
 import PageHeader from '../../components/Common/PageHeader';
 import { crmService } from '../../services/crmService';
 

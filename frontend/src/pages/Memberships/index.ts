@@ -1,7 +1,7 @@
 // Membership module barrel exports
-export { PlanList } from './PlanList'
-export { MemberDirectory } from './MemberDirectory'
-export { MemberProfile } from './MemberProfile'
-export { FreezeRequests } from './FreezeRequests'
-export { UpgradeDowngrade } from './UpgradeDowngrade'
-export { MembershipAnalytics } from './MembershipAnalytics'
+export { default as PlanList } from './PlanList'
+export { default as MemberDirectory } from './MemberDirectory'
+export { default as MemberProfile } from './MemberProfile'
+export { default as FreezeRequests } from './FreezeRequests'
+export { default as UpgradeDowngrade } from './UpgradeDowngrade'
+export { default as MembershipAnalytics } from './MembershipAnalytics'

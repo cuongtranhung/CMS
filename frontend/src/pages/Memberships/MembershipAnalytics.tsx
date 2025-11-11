@@ -51,7 +51,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from 'recharts';
-import MainLayout from '../../components/Layout/MainLayout';
+import MainLayout from '../../components/layout/MainLayout';
 import PageHeader from '../../components/Common/PageHeader';
 import { membershipService } from '../../services/membershipService';
 

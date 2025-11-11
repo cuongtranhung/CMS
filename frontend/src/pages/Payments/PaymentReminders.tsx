@@ -44,7 +44,7 @@ import {
   Close,
   Visibility,
 } from '@mui/icons-material';
-import MainLayout from '../../components/Layout/MainLayout';
+import MainLayout from '../../components/layout/MainLayout';
 import PageHeader from '../../components/common/PageHeader';
 import paymentService from '../../services/paymentService';
 
