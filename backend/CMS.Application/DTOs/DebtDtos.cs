@@ -1,3 +1,5 @@
+using CMS.Core.Enums;
+
 namespace CMS.Application.DTOs;
 
 /// <summary>
@@ -18,7 +20,8 @@ public class DebtDto
     public DateTime DueDate { get; set; }
     public int DaysOverdue { get; set; }
     public bool IsOverdue { get; set; }
-    public string Status { get; set; } = string.Empty; // Pending, PartialPaid, Paid, Overdue
+    public DebtStatus Status { get; set; }
+    public string StatusName { get; set; } = string.Empty;
     public DateTime CreatedAt { get; set; }
     public DateTime? LastReminderSent { get; set; }
     public int ReminderCount { get; set; }
@@ -31,36 +34,11 @@ public class DebtQueryDto
 {
     public Guid? CustomerId { get; set; }
     public bool? IsOverdue { get; set; }
-    public string? Status { get; set; }
+    public DebtStatus? Status { get; set; }
     public DateTime? StartDate { get; set; }
     public DateTime? EndDate { get; set; }
     public int PageIndex { get; set; } = 1;
     public int PageSize { get; set; } = 20;
-}
-
-/// <summary>
-/// DTO cho aging report
-/// </summary>
-public class AgingReportDto
-{
-    public decimal TotalDebt { get; set; }
-    public int TotalCount { get; set; }
-    public AgingBucketDto Current { get; set; } = new(); // 0-30 days
-    public AgingBucketDto Bucket30 { get; set; } = new(); // 31-60 days
-    public AgingBucketDto Bucket60 { get; set; } = new(); // 61-90 days
-    public AgingBucketDto Bucket90Plus { get; set; } = new(); // 90+ days
-    public List<CustomerDebtSummaryDto> TopDebtors { get; set; } = new();
-}
-
-/// <summary>
-/// DTO cho aging bucket
-/// </summary>
-public class AgingBucketDto
-{
-    public string Range { get; set; } = string.Empty; // "0-30", "31-60", etc.
-    public decimal Amount { get; set; }
-    public int Count { get; set; }
-    public double Percentage { get; set; }
 }
 
 /// <summary>
@@ -81,7 +59,7 @@ public class CustomerDebtSummaryDto
 /// </summary>
 public class SendReminderDto
 {
-    public string Channel { get; set; } = "Email"; // Email, SMS, Both
+    public ReminderChannel Channel { get; set; } = ReminderChannel.Email;
     public string? CustomMessage { get; set; }
 }
 
@@ -131,3 +109,4 @@ public class ReminderResultDto
     public DateTime SentAt { get; set; }
     public string? Message { get; set; }
 }
+

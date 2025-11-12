@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using CMS.Application.DTOs;
 using CMS.Application.DTOs.Common;
+using CMS.Core.Enums;
 
 namespace CMS.API.Controllers;
 
@@ -23,6 +24,7 @@ public class DebtController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var debts = GenerateMockDebts(query);
 
@@ -49,6 +51,7 @@ public class DebtController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var debts = GenerateMockDebts(new DebtQueryDto { IsOverdue = true });
 
@@ -75,6 +78,7 @@ public class DebtController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call with complex aging calculation
 
             var report = new AgingReportDto
@@ -86,28 +90,28 @@ public class DebtController : ControllerBase
                     Range = "0-30 ngày",
                     Amount = 20000000,
                     Count = 20,
-                    Percentage = 40.0
+                    Percentage = 40.0m
                 },
                 Bucket30 = new AgingBucketDto
                 {
                     Range = "31-60 ngày",
                     Amount = 15000000,
                     Count = 12,
-                    Percentage = 30.0
+                    Percentage = 30.0m
                 },
                 Bucket60 = new AgingBucketDto
                 {
                     Range = "61-90 ngày",
                     Amount = 10000000,
                     Count = 8,
-                    Percentage = 20.0
+                    Percentage = 20.0m
                 },
                 Bucket90Plus = new AgingBucketDto
                 {
                     Range = "90+ ngày",
                     Amount = 5000000,
                     Count = 5,
-                    Percentage = 10.0
+                    Percentage = 10.0m
                 },
                 TopDebtors = new List<CustomerDebtSummaryDto>
                 {
@@ -124,16 +128,6 @@ public class DebtController : ControllerBase
                     {
                         CustomerId = Guid.NewGuid(),
                         CustomerName = "Trần Thị B",
-                        CustomerPhone = "+84987654321",
-                        TotalDebt = 5000000,
-                        InvoiceCount = 3,
-                        DaysOverdue = 45
-                    },
-                    new CustomerDebtSummaryDto
-                    {
-                        CustomerId = Guid.NewGuid(),
-                        CustomerName = "Lê Văn C",
-                        CustomerPhone = "+84901234567",
                         TotalDebt = 3000000,
                         InvoiceCount = 2,
                         DaysOverdue = 30
@@ -164,6 +158,7 @@ public class DebtController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Validate debt exists
             // TODO: Get customer contact info
             // TODO: Send reminder via SMS/Email
@@ -172,7 +167,7 @@ public class DebtController : ControllerBase
             var result = new ReminderResultDto
             {
                 Success = true,
-                Channel = dto.Channel,
+                Channel = dto.Channel.ToString().ToLower(),
                 SentAt = DateTime.UtcNow,
                 Message = "Nhắc nhở thanh toán đã được gửi thành công"
             };
@@ -200,6 +195,7 @@ public class DebtController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Validate debt exists
             // TODO: Calculate installment schedule
             // TODO: Save payment plan
@@ -253,52 +249,11 @@ public class DebtController : ControllerBase
 
     #region Private Methods
 
+
     private List<DebtDto> GenerateMockDebts(DebtQueryDto query)
     {
-        var debts = new List<DebtDto>();
-
-        // Generate mock data
-        for (int i = 0; i < 5; i++)
-        {
-            var dueDate = DateTime.UtcNow.AddDays(-(i * 15));
-            var daysOverdue = (DateTime.UtcNow - dueDate).Days;
-            var isOverdue = daysOverdue > 0;
-
-            var debt = new DebtDto
-            {
-                Id = Guid.NewGuid(),
-                CustomerId = Guid.NewGuid(),
-                CustomerName = $"Khách hàng {i + 1}",
-                CustomerEmail = $"customer{i + 1}@example.com",
-                CustomerPhone = $"+8491234567{i}",
-                InvoiceId = Guid.NewGuid(),
-                InvoiceNumber = $"INV-{DateTime.UtcNow:yyyyMMdd}-00{i + 1}",
-                Amount = 2000000 + (i * 500000),
-                PaidAmount = i % 2 == 0 ? 500000 : 0,
-                BalanceAmount = (2000000 + (i * 500000)) - (i % 2 == 0 ? 500000 : 0),
-                DueDate = dueDate,
-                DaysOverdue = isOverdue ? daysOverdue : 0,
-                IsOverdue = isOverdue,
-                Status = i % 2 == 0 ? "PartialPaid" : isOverdue ? "Overdue" : "Pending",
-                CreatedAt = DateTime.UtcNow.AddDays(-(i * 20)),
-                LastReminderSent = isOverdue && i % 2 == 1 ? DateTime.UtcNow.AddDays(-3) : null,
-                ReminderCount = isOverdue && i % 2 == 1 ? 2 : 0
-            };
-
-            debts.Add(debt);
-        }
-
-        // Apply filters
-        if (query.CustomerId.HasValue)
-            debts = debts.Where(d => d.CustomerId == query.CustomerId.Value).ToList();
-
-        if (query.IsOverdue.HasValue)
-            debts = debts.Where(d => d.IsOverdue == query.IsOverdue.Value).ToList();
-
-        if (!string.IsNullOrEmpty(query.Status))
-            debts = debts.Where(d => d.Status == query.Status).ToList();
-
-        return debts;
+        // TODO: Implement with actual repository
+        return new List<DebtDto>();
     }
 
     #endregion

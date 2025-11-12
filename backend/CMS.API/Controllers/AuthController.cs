@@ -27,6 +27,8 @@ namespace CMS.API.Controllers
         {
             try
             {
+                await Task.CompletedTask;
+                
                 // Find user by email
                 var user = await _context.Users
                     .FirstOrDefaultAsync(u => u.Email == request.Email && u.DeletedAt == null);
@@ -78,6 +80,8 @@ namespace CMS.API.Controllers
         {
             try
             {
+                await Task.CompletedTask;
+                
                 // Check if email already exists
                 var existingUser = await _context.Users
                     .FirstOrDefaultAsync(u => u.Email == request.Email && u.DeletedAt == null);
@@ -121,6 +125,8 @@ namespace CMS.API.Controllers
         {
             try
             {
+                await Task.CompletedTask;
+                
                 // Get user ID from JWT token
                 var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 

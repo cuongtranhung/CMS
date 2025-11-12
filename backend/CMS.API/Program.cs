@@ -37,6 +37,11 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddScoped<IVenueRepository, VenueRepository>();
 builder.Services.AddScoped<ICourtRepository, CourtRepository>();
 builder.Services.AddScoped<IBookingRepository, BookingRepository>();
+builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+builder.Services.AddScoped<IMembershipPlanRepository, MembershipPlanRepository>();
+builder.Services.AddScoped<ICourtMaintenanceRepository, CourtMaintenanceRepository>();
+builder.Services.AddScoped<ICourtPricingRepository, CourtPricingRepository>();
+builder.Services.AddScoped<IWaitlistRepository, WaitlistRepository>();
 
 // SignalR
 builder.Services.AddSignalR();

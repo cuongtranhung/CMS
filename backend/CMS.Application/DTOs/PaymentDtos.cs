@@ -109,3 +109,35 @@ public class RefundResultDto
     public string Reason { get; set; } = string.Empty;
     public DateTime RefundedAt { get; set; }
 }
+
+/// <summary>
+/// DTO cho Refund entity
+/// </summary>
+public class RefundEntityDto
+{
+    public Guid Id { get; set; }
+    public Guid PaymentId { get; set; }
+    public decimal OriginalAmount { get; set; }
+    public decimal RefundAmount { get; set; }
+    public decimal RefundFee { get; set; }
+    public string Reason { get; set; } = string.Empty;
+    public string? ApprovedBy { get; set; }
+    public DateTime? ApprovedAt { get; set; }
+    public string? ProcessedBy { get; set; }
+    public DateTime? ProcessedAt { get; set; }
+    public string? TransactionId { get; set; }
+    public string? Notes { get; set; }
+    public DateTime CreatedAt { get; set; }
+}
+
+/// <summary>
+/// DTO để tạo refund mới
+/// </summary>
+public class CreateRefundEntityDto
+{
+    public Guid PaymentId { get; set; }
+    public decimal RefundAmount { get; set; }
+    public decimal RefundFee { get; set; }
+    public string Reason { get; set; } = string.Empty;
+    public string? Notes { get; set; }
+}

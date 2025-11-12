@@ -3,3 +3,13 @@ DB_PORT=5432
 DB_NAME=Court_Management
 DB_USER=postgres
 DB_PASSWORD=@abcd1234
+
+SAO LƯU DỮ LIỆU:
+Bash(PGPASSWORD='@abcd1234' /usr/lib/postgresql/17/bin/pg_dump -h 103.57.221.139 -U postgres -d Court_Management -f backup_$(date +%Y%m%d_%H%M%S).sql)
+
+11/11
+- Triển khai 177 screen UI theo các file mockuo
+- Triển khai 243 API Endpoint theo thiết kế
+- Sửa lỗi từng Module
+
+12/11

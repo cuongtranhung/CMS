@@ -26,6 +26,7 @@ public class PaymentsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var payments = new List<PaymentDto>();
 
@@ -55,6 +56,7 @@ public class PaymentsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var payment = new PaymentDto
             {
@@ -98,6 +100,7 @@ public class PaymentsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var payments = new List<PaymentDto>
             {
@@ -138,6 +141,7 @@ public class PaymentsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var payments = new List<PaymentDto>();
 
@@ -164,6 +168,7 @@ public class PaymentsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var payments = new List<PaymentDto>();
 
@@ -192,6 +197,7 @@ public class PaymentsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var stats = new PaymentStatisticsDto
             {
@@ -245,6 +251,7 @@ public class PaymentsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Validate booking exists and amount
             // TODO: Process payment with gateway
             // TODO: Save to database
@@ -288,6 +295,7 @@ public class PaymentsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Validate payment exists and can be refunded
             // TODO: Process refund with gateway
             // TODO: Update payment status
@@ -328,6 +336,7 @@ public class PaymentsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Validate payment exists and can be cancelled
             // TODO: Update payment status
 
@@ -362,6 +371,7 @@ public class PaymentsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Validate all bookings exist
             // TODO: Calculate total amount
             // TODO: Process bulk payment

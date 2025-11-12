@@ -18,6 +18,13 @@ public class ApplicationDbContext : DbContext
     public DbSet<Membership> Memberships { get; set; }
     public DbSet<MembershipPlan> MembershipPlans { get; set; }
 
+    // Staff Management
+    public DbSet<Staff> Staff { get; set; }
+    public DbSet<Shift> Shifts { get; set; }
+    public DbSet<Attendance> Attendances { get; set; }
+    public DbSet<TimeOff> TimeOffs { get; set; }
+    public DbSet<Payroll> Payrolls { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -38,16 +45,19 @@ public class ApplicationDbContext : DbContext
         }
 
         // Global query filter for soft delete
-        // Note: User uses deleted_at instead of is_deleted
-        modelBuilder.Entity<User>().HasQueryFilter(e => e.DeletedAt == null);
-
+        // Note: Venue, Court, and User use deleted_at (configured in their respective Configuration classes)
         // Other entities use IsDeleted
-        modelBuilder.Entity<Venue>().HasQueryFilter(e => !e.IsDeleted);
-        modelBuilder.Entity<Court>().HasQueryFilter(e => !e.IsDeleted);
         modelBuilder.Entity<Booking>().HasQueryFilter(e => !e.IsDeleted);
         modelBuilder.Entity<Payment>().HasQueryFilter(e => !e.IsDeleted);
         modelBuilder.Entity<Membership>().HasQueryFilter(e => !e.IsDeleted);
         modelBuilder.Entity<MembershipPlan>().HasQueryFilter(e => !e.IsDeleted);
+
+        // Staff Management entities use IsDeleted
+        modelBuilder.Entity<Staff>().HasQueryFilter(e => !e.IsDeleted);
+        modelBuilder.Entity<Shift>().HasQueryFilter(e => !e.IsDeleted);
+        modelBuilder.Entity<Attendance>().HasQueryFilter(e => !e.IsDeleted);
+        modelBuilder.Entity<TimeOff>().HasQueryFilter(e => !e.IsDeleted);
+        modelBuilder.Entity<Payroll>().HasQueryFilter(e => !e.IsDeleted);
     }
 
     public override int SaveChanges()

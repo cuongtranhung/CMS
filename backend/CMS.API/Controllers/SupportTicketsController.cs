@@ -23,6 +23,7 @@ public class SupportTicketsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var tickets = GenerateMockTickets(query);
 
@@ -49,6 +50,7 @@ public class SupportTicketsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var ticket = new SupportTicketDto
             {
@@ -93,6 +95,7 @@ public class SupportTicketsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var ticket = new SupportTicketDto
             {
@@ -149,6 +152,7 @@ public class SupportTicketsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var ticket = new SupportTicketDto
             {
@@ -185,6 +189,7 @@ public class SupportTicketsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var reply = new TicketReplyDto
             {
@@ -222,6 +227,7 @@ public class SupportTicketsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var ticket = new SupportTicketDto
             {

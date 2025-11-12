@@ -23,6 +23,7 @@ public class CRMAnalyticsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call with date range filtering
             var analytics = GenerateMockAnalytics(query);
 

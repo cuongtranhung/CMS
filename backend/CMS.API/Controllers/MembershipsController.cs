@@ -100,6 +100,7 @@ public class MembershipsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var membership = await _membershipRepository.GetMembershipWithDetailsAsync(id);
             if (membership == null)
             {
@@ -124,6 +125,7 @@ public class MembershipsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var membership = await _membershipRepository.GetCurrentMembershipByUserAsync(userId);
             if (membership == null)
             {
@@ -148,6 +150,7 @@ public class MembershipsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // Kiểm tra xem user đã có membership active chưa
             var existingMembership = await _membershipRepository.GetCurrentMembershipByUserAsync(createDto.UserId);
             if (existingMembership != null && existingMembership.Status == MembershipStatus.Active)
@@ -206,6 +209,7 @@ public class MembershipsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var membership = await _membershipRepository.GetMembershipWithDetailsAsync(id);
             if (membership == null)
             {
@@ -239,6 +243,7 @@ public class MembershipsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var membership = await _membershipRepository.GetMembershipWithDetailsAsync(id);
             if (membership == null)
             {
@@ -297,6 +302,7 @@ public class MembershipsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var membership = await _membershipRepository.GetMembershipWithDetailsAsync(id);
             if (membership == null)
             {
@@ -335,6 +341,7 @@ public class MembershipsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var membership = await _membershipRepository.GetMembershipWithDetailsAsync(id);
             if (membership == null)
             {
@@ -403,6 +410,7 @@ public class MembershipsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var membership = await _membershipRepository.GetMembershipWithDetailsAsync(id);
             if (membership == null)
             {
@@ -471,6 +479,7 @@ public class MembershipsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var membership = await _membershipRepository.GetMembershipWithDetailsAsync(id);
             if (membership == null)
             {
@@ -507,6 +516,7 @@ public class MembershipsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var membership = await _membershipRepository.GetMembershipWithDetailsAsync(id);
             if (membership == null)
             {
@@ -559,6 +569,7 @@ public class MembershipsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var totalCount = await _membershipRepository.GetTotalMembershipsCountAsync();
             var activeCount = await _membershipRepository.GetActiveMembershipsCountAsync();
             var totalRevenue = await _membershipRepository.GetTotalRevenueAsync();
@@ -618,6 +629,7 @@ public class MembershipsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var memberships = await _membershipRepository.GetExpiringMembershipsAsync(days);
             var membershipDtos = memberships.Select(MapToDto).ToList();
 
@@ -638,6 +650,7 @@ public class MembershipsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var membership = await _membershipRepository.GetMembershipWithDetailsAsync(id);
             if (membership == null)
             {

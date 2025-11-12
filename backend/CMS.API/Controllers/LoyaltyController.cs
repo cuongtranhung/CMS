@@ -23,6 +23,7 @@ public class LoyaltyController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var points = new LoyaltyPointsDto
             {
@@ -62,6 +63,7 @@ public class LoyaltyController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var result = new PointsTransactionResultDto
             {
@@ -113,6 +115,7 @@ public class LoyaltyController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             // Validate user has enough points
             var result = new PointsTransactionResultDto
@@ -164,6 +167,7 @@ public class LoyaltyController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var result = new PointsTransactionResultDto
             {
@@ -215,6 +219,7 @@ public class LoyaltyController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var transactions = GenerateMockTransactions(userId, page, pageSize);
 
@@ -241,6 +246,7 @@ public class LoyaltyController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var tiers = GenerateMockTiers();
 
@@ -267,6 +273,7 @@ public class LoyaltyController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var tier = new LoyaltyTierDto
             {

@@ -27,6 +27,7 @@ public class VenuesController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var venues = await _venueRepository.GetAllAsync();
             var venueDtos = venues.Select(MapToDto);
 
@@ -47,6 +48,7 @@ public class VenuesController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var venues = await _venueRepository.GetVenuesByCityAsync(city);
             var venueDtos = venues.Select(MapToDto);
 
@@ -67,6 +69,7 @@ public class VenuesController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var venues = await _venueRepository.GetActiveVenuesAsync();
             var venueDtos = venues.Select(MapToDto);
 
@@ -87,6 +90,7 @@ public class VenuesController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var venue = await _venueRepository.GetByIdAsync(id);
 
             if (venue == null)
@@ -111,6 +115,7 @@ public class VenuesController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var venue = await _venueRepository.GetVenueWithCourtsAsync(id);
 
             if (venue == null)
@@ -135,21 +140,25 @@ public class VenuesController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var venue = new Venue
             {
+                TenantId = createDto.TenantId,
                 Name = createDto.Name,
-                Address = createDto.Address,
-                City = createDto.City,
-                District = createDto.District,
+                Slug = createDto.Slug,
+                Description = createDto.Description,
                 Phone = createDto.Phone,
                 Email = createDto.Email,
+                AddressLine1 = createDto.AddressLine1,
+                Ward = createDto.Ward,
+                District = createDto.District,
+                City = createDto.City,
                 Latitude = createDto.Latitude,
                 Longitude = createDto.Longitude,
-                Description = createDto.Description,
-                LogoUrl = createDto.LogoUrl,
-                OpeningTime = createDto.OpeningTime,
-                ClosingTime = createDto.ClosingTime,
-                IsActive = true
+                OpeningHours = createDto.OpeningHours,
+                Status = createDto.Status,
+                IsPubliclyListed = createDto.IsPubliclyListed,
+                PrimaryPhotoUrl = createDto.PrimaryPhotoUrl
             };
 
             var createdVenue = await _venueRepository.AddAsync(venue);
@@ -175,6 +184,7 @@ public class VenuesController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var venue = await _venueRepository.GetByIdAsync(id);
 
             if (venue == null)
@@ -183,18 +193,20 @@ public class VenuesController : ControllerBase
             }
 
             venue.Name = updateDto.Name;
-            venue.Address = updateDto.Address;
-            venue.City = updateDto.City;
-            venue.District = updateDto.District;
+            venue.Slug = updateDto.Slug;
+            venue.Description = updateDto.Description;
             venue.Phone = updateDto.Phone;
             venue.Email = updateDto.Email;
+            venue.AddressLine1 = updateDto.AddressLine1;
+            venue.Ward = updateDto.Ward;
+            venue.District = updateDto.District;
+            venue.City = updateDto.City;
             venue.Latitude = updateDto.Latitude;
             venue.Longitude = updateDto.Longitude;
-            venue.Description = updateDto.Description;
-            venue.LogoUrl = updateDto.LogoUrl;
-            venue.OpeningTime = updateDto.OpeningTime;
-            venue.ClosingTime = updateDto.ClosingTime;
-            venue.IsActive = updateDto.IsActive;
+            venue.OpeningHours = updateDto.OpeningHours;
+            venue.Status = updateDto.Status;
+            venue.IsPubliclyListed = updateDto.IsPubliclyListed;
+            venue.PrimaryPhotoUrl = updateDto.PrimaryPhotoUrl;
 
             await _venueRepository.UpdateAsync(venue);
 
@@ -215,6 +227,7 @@ public class VenuesController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var exists = await _venueRepository.ExistsAsync(id);
 
             if (!exists)
@@ -238,19 +251,25 @@ public class VenuesController : ControllerBase
         return new VenueDto
         {
             Id = venue.Id,
+            TenantId = venue.TenantId,
             Name = venue.Name,
-            Address = venue.Address,
-            City = venue.City,
-            District = venue.District,
+            Slug = venue.Slug,
+            Description = venue.Description,
             Phone = venue.Phone,
             Email = venue.Email,
+            AddressLine1 = venue.AddressLine1,
+            Ward = venue.Ward,
+            District = venue.District,
+            City = venue.City,
             Latitude = venue.Latitude,
             Longitude = venue.Longitude,
-            Description = venue.Description,
-            LogoUrl = venue.LogoUrl,
-            OpeningTime = venue.OpeningTime,
-            ClosingTime = venue.ClosingTime,
-            IsActive = venue.IsActive,
+            OpeningHours = venue.OpeningHours,
+            Status = venue.Status,
+            IsPubliclyListed = venue.IsPubliclyListed,
+            PublicListingId = venue.PublicListingId,
+            AvgRating = venue.AvgRating,
+            TotalReviews = venue.TotalReviews,
+            PrimaryPhotoUrl = venue.PrimaryPhotoUrl,
             CreatedAt = venue.CreatedAt,
             UpdatedAt = venue.UpdatedAt
         };

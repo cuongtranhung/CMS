@@ -23,6 +23,7 @@ public class SegmentsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var segments = GenerateMockSegments();
 
@@ -49,6 +50,7 @@ public class SegmentsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var segment = new CustomSegmentDto
             {
@@ -102,6 +104,7 @@ public class SegmentsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var result = new SegmentCustomersDto
             {
@@ -134,6 +137,7 @@ public class SegmentsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var segment = new CustomSegmentDto
             {
@@ -172,6 +176,7 @@ public class SegmentsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var segment = new CustomSegmentDto
             {
@@ -207,6 +212,7 @@ public class SegmentsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             return Ok(ApiResponse<object>.SuccessResponse(
                 new { id, deletedAt = DateTime.UtcNow },
@@ -231,6 +237,7 @@ public class SegmentsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var matrix = new RfmMatrixDto
             {
@@ -262,6 +269,7 @@ public class SegmentsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var startTime = DateTime.UtcNow;
 
             // TODO: Implement actual calculation logic

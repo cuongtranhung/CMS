@@ -3,17 +3,24 @@ import { Court, CourtStatus, CourtType } from '@/types'
 
 export interface CourtDto {
   id: string
+  tenantId: string
   venueId: string
   venueName: string
   name: string
-  courtNumber: string
-  type: CourtType
-  surface: number
-  status: CourtStatus
-  hasLighting: boolean
-  isIndoor: boolean
-  maxPlayers: number
-  features?: string
+  displayOrder: number
+  sportType: string
+  courtSurface: string | null
+  status: string
+  basePricePeak: number | null
+  basePriceOffPeak: number | null
+  isPubliclyBookable: boolean
+  publicDisplayName: string | null
+  publicDescription: string | null
+  courtNumber: string | null
+  hasLighting: boolean | null
+  isIndoor: boolean | null
+  maxPlayers: number | null
+  features: string | null
   createdAt: string
   updatedAt: string
 }

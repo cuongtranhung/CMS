@@ -22,6 +22,7 @@ public class PaymentSettingsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var settings = new PaymentSettingsDto
             {
@@ -164,6 +165,7 @@ public class PaymentSettingsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Validate settings
             // TODO: Update in database
 

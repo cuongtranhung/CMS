@@ -80,6 +80,7 @@ public class MembershipPlansController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var plan = await _planRepository.GetByIdAsync(id);
             if (plan == null)
             {
@@ -106,6 +107,7 @@ public class MembershipPlansController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var plans = await _planRepository.GetActivePlansAsync();
             var planDtos = new List<MembershipPlanDto>();
 
@@ -132,6 +134,7 @@ public class MembershipPlansController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var plans = await _planRepository.GetPublicPlansAsync();
             var planDtos = new List<MembershipPlanDto>();
 
@@ -158,6 +161,7 @@ public class MembershipPlansController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var plan = new MembershipPlan
             {
                 Name = createDto.Name,
@@ -196,6 +200,7 @@ public class MembershipPlansController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var plan = await _planRepository.GetByIdAsync(id);
             if (plan == null)
             {
@@ -235,6 +240,7 @@ public class MembershipPlansController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var plan = await _planRepository.GetByIdAsync(id);
             if (plan == null)
             {
@@ -269,6 +275,7 @@ public class MembershipPlansController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var plan = await _planRepository.GetByIdAsync(id);
             if (plan == null)
             {

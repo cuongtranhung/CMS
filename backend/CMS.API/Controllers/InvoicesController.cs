@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using CMS.Application.DTOs;
 using CMS.Application.DTOs.Common;
+using CMS.Core.Enums;
 
 namespace CMS.API.Controllers;
 
@@ -23,6 +24,7 @@ public class InvoicesController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var invoices = GenerateMockInvoices(query);
 
@@ -49,6 +51,7 @@ public class InvoicesController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var invoice = new InvoiceDto
             {
@@ -66,7 +69,7 @@ public class InvoicesController : ControllerBase
                 TotalAmount = 1650000,
                 PaidAmount = 0,
                 BalanceAmount = 1650000,
-                Status = "Sent",
+                Status = InvoiceStatus.Sent,
                 SentAt = DateTime.UtcNow,
                 CreatedAt = DateTime.UtcNow,
                 LineItems = new List<InvoiceLineItemDto>
@@ -117,6 +120,7 @@ public class InvoicesController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var invoices = new List<InvoiceDto>();
 
@@ -143,6 +147,7 @@ public class InvoicesController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Validate customer exists
             // TODO: Validate all bookings exist and belong to customer
             // TODO: Calculate totals
@@ -166,7 +171,7 @@ public class InvoicesController : ControllerBase
                 TotalAmount = totalAmount,
                 PaidAmount = 0,
                 BalanceAmount = totalAmount,
-                Status = "Draft",
+                Status = InvoiceStatus.Draft,
                 Notes = dto.Notes,
                 CreatedAt = DateTime.UtcNow,
                 LineItems = dto.BookingIds.Select((bookingId, index) => new InvoiceLineItemDto
@@ -205,6 +210,7 @@ public class InvoicesController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Validate invoice exists and status allows update
             // TODO: Update invoice
             // TODO: Recalculate totals if line items changed
@@ -238,6 +244,7 @@ public class InvoicesController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Validate invoice exists
             // TODO: Generate PDF
             // TODO: Send email with attachment
@@ -275,6 +282,7 @@ public class InvoicesController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Validate invoice exists
             // TODO: Validate payment exists
             // TODO: Update invoice status
@@ -282,7 +290,7 @@ public class InvoicesController : ControllerBase
             var invoice = new InvoiceDto
             {
                 Id = id,
-                Status = "Paid",
+                Status = InvoiceStatus.Paid,
                 PaidAmount = 1650000,
                 BalanceAmount = 0,
                 PaidAt = dto.PaidDate ?? DateTime.UtcNow,
@@ -312,6 +320,8 @@ public class InvoicesController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
+            
             // TODO: Validate invoice exists
             // TODO: Generate PDF
             // TODO: Return PDF file
@@ -333,57 +343,8 @@ public class InvoicesController : ControllerBase
 
     private List<InvoiceDto> GenerateMockInvoices(InvoiceQueryDto query)
     {
-        var invoices = new List<InvoiceDto>();
-
-        for (int i = 0; i < 3; i++)
-        {
-            var subTotal = 1500000m + (i * 500000);
-            var vatAmount = subTotal * 0.10m;
-            var totalAmount = subTotal + vatAmount;
-
-            invoices.Add(new InvoiceDto
-            {
-                Id = Guid.NewGuid(),
-                InvoiceNumber = $"INV-{DateTime.UtcNow:yyyyMMdd}-00{i + 1}",
-                CustomerId = Guid.NewGuid(),
-                CustomerName = $"Khách hàng {i + 1}",
-                CustomerEmail = $"customer{i + 1}@example.com",
-                CustomerPhone = $"+8491234567{i}",
-                InvoiceDate = DateTime.UtcNow.AddDays(-i * 3),
-                DueDate = DateTime.UtcNow.AddDays(7 - (i * 3)),
-                SubTotal = subTotal,
-                VatRate = 0.10m,
-                VatAmount = vatAmount,
-                TotalAmount = totalAmount,
-                PaidAmount = i == 0 ? totalAmount : 0,
-                BalanceAmount = i == 0 ? 0 : totalAmount,
-                Status = i == 0 ? "Paid" : i == 1 ? "Sent" : "Draft",
-                CreatedAt = DateTime.UtcNow.AddDays(-i * 3),
-                LineItems = new List<InvoiceLineItemDto>
-                {
-                    new InvoiceLineItemDto
-                    {
-                        Id = Guid.NewGuid(),
-                        Description = "Đặt sân Pickleball",
-                        Quantity = 1,
-                        UnitPrice = subTotal,
-                        Amount = subTotal
-                    }
-                }
-            });
-        }
-
-        // Apply filters
-        if (query.CustomerId.HasValue)
-            invoices = invoices.Where(i => i.CustomerId == query.CustomerId.Value).ToList();
-
-        if (!string.IsNullOrEmpty(query.Status))
-            invoices = invoices.Where(i => i.Status == query.Status).ToList();
-
-        if (query.Overdue.HasValue && query.Overdue.Value)
-            invoices = invoices.Where(i => i.DueDate < DateTime.UtcNow && i.BalanceAmount > 0).ToList();
-
-        return invoices;
+        // TODO: Implement with actual repository
+        return new List<InvoiceDto>();
     }
 
     private string GenerateInvoiceNumber()

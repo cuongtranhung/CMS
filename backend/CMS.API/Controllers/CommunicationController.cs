@@ -23,6 +23,7 @@ public class CommunicationController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement email service integration (SendGrid, AWS SES, etc.)
             var result = new CommunicationResultDto
             {
@@ -56,6 +57,7 @@ public class CommunicationController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement SMS service integration (Esms.vn, Twilio, etc.)
             var result = new CommunicationResultDto
             {
@@ -89,6 +91,7 @@ public class CommunicationController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement push notification service (Firebase Cloud Messaging)
             var result = new CommunicationResultDto
             {
@@ -122,6 +125,7 @@ public class CommunicationController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var history = GenerateMockHistory(query);
 

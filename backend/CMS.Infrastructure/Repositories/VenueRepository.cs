@@ -14,7 +14,7 @@ public class VenueRepository : Repository<Venue>, IVenueRepository
     public async Task<IEnumerable<Venue>> GetVenuesByCityAsync(string city)
     {
         return await _dbSet
-            .Where(v => v.City == city && v.IsActive)
+            .Where(v => v.City == city && v.Status == "active")
             .OrderBy(v => v.Name)
             .ToListAsync();
     }
@@ -22,7 +22,7 @@ public class VenueRepository : Repository<Venue>, IVenueRepository
     public async Task<IEnumerable<Venue>> GetActiveVenuesAsync()
     {
         return await _dbSet
-            .Where(v => v.IsActive)
+            .Where(v => v.Status == "active")
             .OrderBy(v => v.Name)
             .ToListAsync();
     }

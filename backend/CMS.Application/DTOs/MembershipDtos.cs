@@ -141,3 +141,105 @@ public class ProratedCalculationDto
     public bool IsUpgrade { get; set; }
     public string Description { get; set; } = string.Empty;
 }
+
+// New DTOs for MembershipFreezeRequest
+public class MembershipFreezeRequestDto
+{
+    public Guid Id { get; set; }
+    public Guid MembershipId { get; set; }
+    public DateTime RequestedStartDate { get; set; }
+    public DateTime RequestedEndDate { get; set; }
+    public int FreezeDays { get; set; }
+    public string Reason { get; set; } = string.Empty;
+    public FreezeRequestStatus Status { get; set; }
+    public string StatusName { get; set; } = string.Empty;
+    public Guid? ReviewedBy { get; set; }
+    public string? ReviewerName { get; set; }
+    public DateTime? ReviewedAt { get; set; }
+    public string? ReviewNotes { get; set; }
+    public DateTime? ActualStartDate { get; set; }
+    public DateTime? ActualEndDate { get; set; }
+    public DateTime CreatedAt { get; set; }
+}
+
+public class CreateFreezeRequestDto
+{
+    public DateTime RequestedStartDate { get; set; }
+    public DateTime RequestedEndDate { get; set; }
+    public string Reason { get; set; } = string.Empty;
+}
+
+public class ReviewFreezeRequestDto
+{
+    public bool Approve { get; set; }
+    public string? ReviewNotes { get; set; }
+    public DateTime? ActualStartDate { get; set; }
+    public DateTime? ActualEndDate { get; set; }
+}
+
+// New DTOs for MembershipUpgrade
+public class MembershipUpgradeDto
+{
+    public Guid Id { get; set; }
+    public Guid MembershipId { get; set; }
+    public Guid OldPlanId { get; set; }
+    public string OldPlanName { get; set; } = string.Empty;
+    public Guid NewPlanId { get; set; }
+    public string NewPlanName { get; set; } = string.Empty;
+    public UpgradeType Type { get; set; }
+    public string TypeName { get; set; } = string.Empty;
+    public DateTime EffectiveDate { get; set; }
+    public decimal OldPlanPrice { get; set; }
+    public decimal NewPlanPrice { get; set; }
+    public int DaysRemaining { get; set; }
+    public decimal ProratedAmount { get; set; }
+    public decimal AmountDue { get; set; }
+    public decimal CreditAmount { get; set; }
+    public bool IsPaid { get; set; }
+    public Guid? PaymentId { get; set; }
+    public string? Notes { get; set; }
+    public DateTime CreatedAt { get; set; }
+}
+
+// New DTOs for MembershipUsageLog
+public class MembershipUsageLogDto
+{
+    public Guid Id { get; set; }
+    public Guid MembershipId { get; set; }
+    public UsageLogType Type { get; set; }
+    public string TypeName { get; set; } = string.Empty;
+    public DateTime ActivityDate { get; set; }
+    public string Description { get; set; } = string.Empty;
+    public Guid? RelatedBookingId { get; set; }
+    public string? RelatedBookingCode { get; set; }
+    public decimal? DiscountApplied { get; set; }
+    public decimal? SavingsAmount { get; set; }
+    public int? PointsEarned { get; set; }
+    public int? PointsRedeemed { get; set; }
+    public DateTime CreatedAt { get; set; }
+}
+
+public class CreateUsageLogDto
+{
+    public UsageLogType Type { get; set; }
+    public DateTime ActivityDate { get; set; }
+    public string Description { get; set; } = string.Empty;
+    public Guid? RelatedBookingId { get; set; }
+    public Guid? RelatedUpgradeId { get; set; }
+    public Guid? RelatedFreezeRequestId { get; set; }
+    public decimal? DiscountApplied { get; set; }
+    public decimal? SavingsAmount { get; set; }
+    public int? PointsEarned { get; set; }
+    public int? PointsRedeemed { get; set; }
+    public string? Metadata { get; set; }
+}
+
+public class UsageLogQueryDto
+{
+    public Guid? MembershipId { get; set; }
+    public UsageLogType? Type { get; set; }
+    public DateTime? StartDate { get; set; }
+    public DateTime? EndDate { get; set; }
+    public int PageNumber { get; set; } = 1;
+    public int PageSize { get; set; } = 20;
+}

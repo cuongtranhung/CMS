@@ -50,3 +50,29 @@ public enum MembershipType
     Corporate = 5,   // Gói doanh nghiệp
     VIP = 6          // Gói VIP
 }
+
+public enum FreezeRequestStatus
+{
+    Pending = 1,
+    Approved = 2,
+    Rejected = 3,
+    Completed = 4
+}
+
+public enum UpgradeType
+{
+    Upgrade = 1,
+    Downgrade = 2
+}
+
+public enum UsageLogType
+{
+    Booking = 1,
+    GuestPass = 2,
+    Freeze = 3,
+    Unfreeze = 4,
+    Upgrade = 5,
+    Downgrade = 6,
+    Renewal = 7,
+    Cancellation = 8
+}

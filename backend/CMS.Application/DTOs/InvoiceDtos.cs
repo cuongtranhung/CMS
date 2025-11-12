@@ -1,3 +1,5 @@
+using CMS.Core.Enums;
+
 namespace CMS.Application.DTOs;
 
 /// <summary>
@@ -19,7 +21,8 @@ public class InvoiceDto
     public decimal TotalAmount { get; set; }
     public decimal PaidAmount { get; set; }
     public decimal BalanceAmount { get; set; }
-    public string Status { get; set; } = string.Empty; // Draft, Sent, Paid, Overdue, Cancelled
+    public InvoiceStatus Status { get; set; }
+    public string StatusName { get; set; } = string.Empty;
     public string? Notes { get; set; }
     public DateTime? SentAt { get; set; }
     public DateTime? PaidAt { get; set; }
@@ -84,7 +87,7 @@ public class UpdateInvoiceLineItemDto
 public class InvoiceQueryDto
 {
     public Guid? CustomerId { get; set; }
-    public string? Status { get; set; }
+    public InvoiceStatus? Status { get; set; }
     public DateTime? StartDate { get; set; }
     public DateTime? EndDate { get; set; }
     public bool? Overdue { get; set; }

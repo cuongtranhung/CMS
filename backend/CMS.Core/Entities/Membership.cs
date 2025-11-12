@@ -26,6 +26,9 @@ public class Membership : BaseEntity
     // Navigation properties
     public User User { get; set; } = null!;
     public MembershipPlan Plan { get; set; } = null!;
+    public ICollection<MembershipFreezeRequest> FreezeRequests { get; set; } = new List<MembershipFreezeRequest>();
+    public ICollection<MembershipUpgrade> Upgrades { get; set; } = new List<MembershipUpgrade>();
+    public ICollection<MembershipUsageLog> UsageLogs { get; set; } = new List<MembershipUsageLog>();
 }
 
 /// <summary>

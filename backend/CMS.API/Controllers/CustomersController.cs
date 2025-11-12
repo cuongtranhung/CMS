@@ -23,6 +23,7 @@ public class CustomersController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var customers = GenerateMockCustomers(query);
 
@@ -49,6 +50,7 @@ public class CustomersController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var customer = new CustomerDto
             {
@@ -100,6 +102,7 @@ public class CustomersController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var profile = new CustomerProfile360Dto
             {
@@ -193,6 +196,7 @@ public class CustomersController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var customer = new CustomerDto
             {
@@ -240,6 +244,7 @@ public class CustomersController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call
             var customer = new CustomerDto
             {
@@ -274,6 +279,7 @@ public class CustomersController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             // TODO: Implement repository call (soft delete)
             return Ok(ApiResponse<object>.SuccessResponse(
                 new { id, deletedAt = DateTime.UtcNow },
@@ -298,6 +304,7 @@ public class CustomersController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             if (string.IsNullOrWhiteSpace(q))
             {
                 return BadRequest(ApiResponse<IEnumerable<CustomerDto>>.ErrorResponse(

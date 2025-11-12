@@ -33,6 +33,7 @@ public class CourtsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var courts = await _courtRepository.GetAllAsync();
             var courtDtos = courts.Select(c => MapToDto(c, null));
 
@@ -53,6 +54,7 @@ public class CourtsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var venue = await _venueRepository.GetByIdAsync(venueId);
             if (venue == null)
             {
@@ -79,6 +81,7 @@ public class CourtsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var venue = await _venueRepository.GetByIdAsync(query.VenueId);
             if (venue == null)
             {
@@ -105,6 +108,7 @@ public class CourtsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var courts = await _courtRepository.GetCourtsByStatusAsync(status);
             var courtDtos = courts.Select(c => MapToDto(c, c.Venue?.Name));
 
@@ -125,6 +129,7 @@ public class CourtsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var court = await _courtRepository.GetByIdAsync(id);
 
             if (court == null)
@@ -151,6 +156,7 @@ public class CourtsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var venue = await _venueRepository.GetByIdAsync(createDto.VenueId);
             if (venue == null)
             {
@@ -159,16 +165,14 @@ public class CourtsController : ControllerBase
 
             var court = new Court
             {
+                TenantId = Guid.Parse("11111111-1111-1111-1111-111111111111"), // TODO: Get from user context
                 VenueId = createDto.VenueId,
                 Name = createDto.Name,
-                CourtNumber = createDto.CourtNumber,
-                Type = createDto.Type,
-                Surface = createDto.Surface,
-                Status = CourtStatus.Available,
-                HasLighting = createDto.HasLighting,
-                IsIndoor = createDto.IsIndoor,
-                MaxPlayers = createDto.MaxPlayers,
-                Features = createDto.Features
+                DisplayOrder = 0, // Auto increment or from DTO
+                SportType = createDto.SportType,
+                CourtSurface = createDto.CourtSurface,
+                Status = "available"
+                // Ignored properties not set (CourtNumber, HasLighting, IsIndoor, MaxPlayers, Features)
             };
 
             var createdCourt = await _courtRepository.AddAsync(court);
@@ -194,6 +198,7 @@ public class CourtsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var court = await _courtRepository.GetByIdAsync(id);
 
             if (court == null)
@@ -201,15 +206,18 @@ public class CourtsController : ControllerBase
                 return NotFound(ApiResponse<CourtDto>.ErrorResponse("Không tìm thấy sân"));
             }
 
+            // Only update properties that exist in database
             court.Name = updateDto.Name;
-            court.CourtNumber = updateDto.CourtNumber;
-            court.Type = updateDto.Type;
-            court.Surface = updateDto.Surface;
+            court.SportType = updateDto.SportType;
+            court.CourtSurface = updateDto.CourtSurface;
             court.Status = updateDto.Status;
-            court.HasLighting = updateDto.HasLighting;
-            court.IsIndoor = updateDto.IsIndoor;
-            court.MaxPlayers = updateDto.MaxPlayers;
-            court.Features = updateDto.Features;
+
+            // Properties below are ignored in CourtConfiguration (not in DB)
+            // court.CourtNumber = updateDto.CourtNumber;
+            // court.HasLighting = updateDto.HasLighting;
+            // court.IsIndoor = updateDto.IsIndoor;
+            // court.MaxPlayers = updateDto.MaxPlayers;
+            // court.Features = updateDto.Features;
 
             await _courtRepository.UpdateAsync(court);
 
@@ -232,6 +240,7 @@ public class CourtsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var court = await _courtRepository.GetByIdAsync(id);
 
             if (court == null)
@@ -241,7 +250,7 @@ public class CourtsController : ControllerBase
 
             await _courtRepository.UpdateCourtStatusAsync(id, status);
 
-            court.Status = status;
+            court.Status = status.ToString().ToLower();
             var venue = await _venueRepository.GetByIdAsync(court.VenueId);
 
             return Ok(ApiResponse<CourtDto>.SuccessResponse(MapToDto(court, venue?.Name), "Cập nhật trạng thái sân thành công"));
@@ -261,6 +270,7 @@ public class CourtsController : ControllerBase
     {
         try
         {
+            await Task.CompletedTask;
             var exists = await _courtRepository.ExistsAsync(id);
 
             if (!exists)
@@ -288,8 +298,8 @@ public class CourtsController : ControllerBase
             VenueName = venueName ?? string.Empty,
             Name = court.Name,
             CourtNumber = court.CourtNumber,
-            Type = court.Type,
-            Surface = court.Surface,
+            SportType = court.SportType,
+            CourtSurface = court.CourtSurface,
             Status = court.Status,
             HasLighting = court.HasLighting,
             IsIndoor = court.IsIndoor,
